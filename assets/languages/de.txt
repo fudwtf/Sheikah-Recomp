@@ -1,0 +1,1156 @@
+Loading game...	Spiel wird geladen...
+Combining mods: # of #	Mods werden kombiniert: # von #
+Preparing shaders	Shader werden vorbereitet
+about # s left	noch etwa # s
+Esc or B: play now	Esc oder B: jetzt spielen
+Ready	Bereit
+(Default)	(Standard)
+About	Über
+Adding a mod. See Mods in the menu (F#).	Mod wird hinzugefügt. Siehe Mods im Menü (F#).
+Archived Saves	Archivierte Spielstände
+Benchmark	Leistungstest
+Cancel	Abbrechen
+Close Sheikah Recomp?	Sheikah Recomp schließen?
+Close it	Schließen
+Close the pause menu and the test begins.	Schließe das Pausenmenü, dann beginnt der Test.
+Controller connected:	Controller verbunden:
+Controller disconnected:	Controller getrennt:
+Copy Profile	Profil kopieren
+Default: {0}	Standard: {0}
+Disable All	Alle ausschalten
+Done	Fertig
+Each profile has its own save and backups. Another one is used when the game loads.	Jedes Profil hat eigene Spielstände und Sicherungen. Ein anderes gilt, sobald das Spiel lädt.
+Enable All	Alle einschalten
+Figures	Figuren
+Frame rate cap restored	FPS-Grenze wiederhergestellt
+Frame rate held at # FPS (F# to release)	Bildrate bei # FPS gehalten (F# zum Lösen)
+Game Files	Spieldateien
+Gameplay	Im Spiel
+Installed Mods	Installierte Mods
+Key Bindings	Tastenbelegung
+Link cannot travel right now	Link kann gerade nicht reisen
+Load	Laden
+Load Now	Jetzt laden
+Load a save first	Lade zuerst einen Spielstand
+Load a save of the same difficulty to open the checkpoint	Lade einen Spielstand gleicher Schwierigkeit, um den Kontrollpunkt zu öffnen
+Load the game again now? Progress since your last save is lost.	Spiel jetzt neu laden? Der Fortschritt seit dem letzten Speichern geht verloren.
+Load the game again to use:	Spiel neu laden für:
+Manage Profile	Profil verwalten
+Mods are made by other people and are not checked here. Back up your saves before you try one, and turn mods off before you report a bug.	Mods stammen von anderen Leuten und werden hier nicht geprüft. Sichere deine Spielstände vor dem Ausprobieren und schalte Mods aus, bevor du einen Fehler meldest.
+Mods that change the same file are combined when the game starts. Where two want different things, the lower one wins.	Mods, die dieselbe Datei ändern, werden beim Start kombiniert. Bei Widersprüchen gewinnt der untere.
+Movement and Camera	Bewegung und Kamera
+Name of a new profile	Name des neuen Profils
+New Profile	Neues Profil
+No manual saves kept yet.	Noch keine manuellen Spielstände.
+No mods yet.	Noch keine Mods.
+No saves yet.	Noch keine Spielstände.
+Nothing found. Try another word, such as shadow, camera or save.	Nichts gefunden. Versuche ein anderes Wort wie Schatten, Kamera oder Speichern.
+Open	Öffnen
+Photo saved:	Foto gespeichert:
+Pick a cell, then press the new key or button. Esc cancels, Delete leaves a key empty.	Wähle ein Feld und drücke die neue Taste. Esc bricht ab, Entf leert das Feld.
+Pick a setting to see what it does.	Wähle eine Einstellung, um zu sehen, was sie tut.
+Picked	Gewählt
+Press...	Drücken...
+Profile	Profil
+Profiles	Profile
+Quit	Beenden
+Quit Game	Spiel beenden
+Quit the game? Progress since your last save is lost.	Spiel beenden? Der Fortschritt seit dem letzten Speichern geht verloren.
+Remove	Entfernen
+Rename	Umbenennen
+Replaces {0} file of {1}, which cannot be combined.	Ersetzt {0} Datei von {1}, nicht kombinierbar.
+Replaces {0} files of {1}, which cannot be combined.	Ersetzt {0} Dateien von {1}, nicht kombinierbar.
+Reset All Bindings	Belegung zurücksetzen
+Reset Page	Seite zurücksetzen
+Restore	Wiederherstellen
+Results	Ergebnisse
+Results so far (stopped)	Bisherige Ergebnisse (gestoppt)
+Save Slots	Speicherplätze
+Screenshot failed	Screenshot fehlgeschlagen
+Screenshot saved:	Screenshot gespeichert:
+Search figures	Figuren suchen
+Search settings	Einstellungen suchen
+Search settings (Ctrl+F)	Einstellungen suchen (Strg+F)
+Shortcuts	Tastenkürzel
+Slot	Platz
+Space	Leertaste
+Speed test finished. See the Tools page	Test beendet. Siehe Seite Werkzeuge
+Speed test stopped	Test gestoppt
+The checkpoint could not be read	Kontrollpunkt nicht lesbar
+The chest could not be made	Die Truhe konnte nicht erstellt werden
+The game's list of places is not ready yet	Die Ortsliste ist noch nicht bereit
+The map is not ready yet	Die Karte ist noch nicht bereit
+The test needs a loaded save with Link in the world.	Der Test braucht einen geladenen Spielstand mit Link in der Welt.
+This one cannot be left behind	Das kann nicht zurückgelassen werden
+To the start screen	Zum Startbildschirm
+Total Play Time	Gesamte Spielzeit
+by {0}	von {0}
+close	schließen
+code patches	Code-Patches
+page	Seite
+reset	zurücksetzen
+select	wählen
+{0} file combined with {1}.	{0} Datei mit {1} kombiniert.
+{0} files combined with {1}.	{0} Dateien mit {1} kombiniert.
+{1} replaces {0} of its files, which cannot be combined.	{1} ersetzt {0} seiner Dateien, nicht kombinierbar.
+Display	Anzeige
+Graphics Preset	Grafikvorgabe
+Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Setzt alle Grafikoptionen dieser Seite auf einmal, außer Raytracing. Niedrig ist für schwache PCs, Mittel entspricht der Wii U, Ultra und Extrem brauchen eine starke Karte.
+Low	Niedrig
+Medium	Mittel
+High	Hoch
+Ultra	Ultra
+Extreme	Extrem
+Handheld	Handheld
+Custom	Eigene
+Auto-Detect Settings	Automatisch erkennen
+Picks the graphics preset, anti-aliasing and FPS limit that suit your graphics card, processor and monitor.	Wählt Grafikvorgabe, Kantenglättung und FPS-Grenze passend zu Grafikkarte, Prozessor und Monitor.
+Use	Anwenden
+Transparent Menu	Durchsichtiges Menü
+On the Graphics page, so you can judge a change right away.	Auf der Grafikseite, damit du Änderungen sofort siehst.
+Fullscreen	Vollbild
+Same as pressing F# or Alt+Enter.	Wie F# oder Alt+Enter.
+Fullscreen Mode	Vollbildmodus
+Borderless leaves the monitor alone. Exclusive switches it to the size below.	Randlos lässt den Monitor, wie er ist. Exklusiv schaltet ihn auf die Größe unten.
+Automatic	Automatisch
+Borderless	Randlos
+Exclusive	Exklusiv
+Monitor	Monitor
+Where the game window appears.	Wo das Spielfenster erscheint.
+Graphics Card	Grafikkarte
+Automatic takes the fastest one in this PC.	Automatisch nimmt die schnellste in diesem PC.
+Resolution	Auflösung
+The size of the window, or of the picture in fullscreen.	Größe des Fensters oder des Bildes im Vollbild.
+Ultrawide Support	Ultrabreit
+Fills screens that are not #:# with a wider view. Off adds black bars.	Füllt Bildschirme, die nicht #:# sind, mit breiterer Sicht. Aus zeigt schwarze Balken.
+#:# Cutscenes	Zwischensequenzen in #:#
+Shows cutscenes framed at #:#, as they were made.	Zeigt Zwischensequenzen im Format #:#, wie sie gemacht wurden.
+Field of View	Sichtfeld
+Higher shows more around Link; #% is the Wii U's.	Höher zeigt mehr um Link herum; #% ist der Wert der Wii U.
+FPS Limit	FPS-Grenze
+Frames per second. Game speed stays right at every value.	Bilder pro Sekunde. Das Spieltempo stimmt bei jedem Wert.
+Monitor Refresh Rate	Bildwiederholrate
+Off	Aus
+On: no tearing. Fast: no tearing, less delay. Adaptive: like On, but late frames are not held back. Off: least delay, may tear.	Ein: kein Zerreißen. Schnell: kein Zerreißen, weniger Verzögerung. Adaptiv: wie Ein, späte Bilder werden nicht zurückgehalten. Aus: geringste Verzögerung, kann zerreißen.
+On	Ein
+Fast	Schnell
+Adaptive	Adaptiv
+FPS Counter	FPS-Anzeige
+Same as pressing F#.	Wie F#.
+Detailed	Ausführlich
+Image Quality	Bildqualität
+Anti-Aliasing	Kantenglättung
+Smooths jagged edges. FXAA is what the Wii U uses, SMAA is crisper, TAA is calmer in motion. DLAA is the best and needs a GeForce RTX.	Glättet Treppenkanten. FXAA nutzt die Wii U, SMAA ist schärfer, TAA ruhiger in Bewegung. DLAA ist am besten und braucht eine GeForce RTX.
+Upscaling	Hochskalierung
+Renders fewer pixels and rebuilds the rest for more FPS. The HUD is not affected.	Berechnet weniger Pixel und ergänzt den Rest für mehr FPS. Die Anzeige bleibt unberührt.
+Upscaling Quality	Qualität der Hochskalierung
+Quality looks best, Performance runs best. Native rebuilds at full size, for looks only. Dynamic adjusts itself while you play.	Qualität sieht am besten aus, Leistung läuft am schnellsten. Nativ arbeitet in voller Größe, nur für die Optik. Dynamisch passt sich beim Spielen an.
+Ultra Quality	Ultra-Qualität
+Quality	Qualität
+Balanced	Ausgewogen
+Performance	Leistung
+Ultra Performance	Ultra-Leistung
+Native	Nativ
+Dynamic	Dynamisch
+DLSS Model	DLSS-Modell
+The network behind DLSS and DLAA. K has the best picture. J smears less but shimmers more. M and L are newer: sharper at low levels, slower on RTX # and # cards.	Das Netz hinter DLSS und DLAA. K hat das beste Bild. J schmiert weniger, flimmert aber mehr. M und L sind neuer: schärfer auf niedrigen Stufen, langsamer auf RTX # und #.
+Resolution Scale	Auflösungsskala
+Size of the world compared with your window. Lower is faster, higher is finer.	Größe der Welt im Vergleich zum Fenster. Niedriger ist schneller, höher ist feiner.
+Sharpening	Schärfe
+Brings out fine detail in the world with AMD CAS.	Hebt feine Details der Welt mit AMD CAS hervor.
+Frame Generation	Bildgenerierung
+Adds generated frames between the real ones. Controls react slightly later.	Fügt erzeugte Bilder zwischen den echten ein. Die Steuerung reagiert etwas später.
+Frame Generation Multiplier	Bildgenerierungsfaktor
+#x adds one frame after each real one. #x and #x are for the GeForce RTX # series with DLSS.	#x fügt nach jedem echten Bild eines ein. #x und #x sind für die GeForce-RTX-#-Serie mit DLSS.
+Base FPS Limit	Basis-FPS-Grenze
+Limit for the frames the game makes itself. Automatic works it out from your FPS limit.	Grenze der Bilder, die das Spiel selbst berechnet. Automatisch leitet sie von deiner FPS-Grenze ab.
+Shortens the time from pressing a button to seeing it.	Verkürzt die Zeit vom Tastendruck bis zum Bild.
+On + Boost	Ein + Boost
+Async Shaders	Asynchrone Shader
+Keeps the game moving when it meets a new effect, which may pop in slightly late once. Off waits for it and hitches.	Das Spiel läuft weiter, wenn es einen neuen Effekt trifft, der einmal etwas später erscheinen kann. Aus wartet darauf und ruckelt.
+World	Welt
+Draw Distance	Sichtweite
+How far away plants, rocks, buildings and enemies are still shown.	Wie weit Pflanzen, Felsen, Gebäude und Gegner zu sehen sind.
+Medium (Default)	Mittel (Standard)
+Grass	Gras
+Off leaves the ground bare and saves a lot of work.	Aus lässt den Boden kahl und spart viel Arbeit.
+Distant Grass	Fernes Gras
+The flat grass beyond the detailed blades.	Das flache Gras hinter den detaillierten Halmen.
+Grass Distance	Grasweite
+How far from Link grass grows.	Wie weit um Link herum Gras wächst.
+Same as Draw Distance	Wie Sichtweite
+Stars	Sterne
+Makes the night sky richer.	Macht den Nachthimmel reicher.
+Anisotropic Filtering	Anisotrope Filterung
+Keeps roads and floors crisp when seen at an angle.	Hält Wege und Böden bei schrägem Blick scharf.
+Texture Quality	Texturqualität
+Swaps in finer textures sooner.	Zeigt feinere Texturen früher.
+Fog	Nebel
+Haze over far hills. Lower lets you see them better.	Dunst über fernen Hügeln. Niedriger zeigt sie besser.
+Lighting	Beleuchtung
+Shadow Quality	Schattenqualität
+Finer edges on sun shadows. Extreme slows down even fast cards.	Feinere Kanten bei Sonnenschatten. Extrem bremst auch schnelle Karten.
+Bloom	Bloom
+Glow around bright things. #% is the Wii U's amount.	Leuchten um helle Dinge. #% ist der Wert der Wii U.
+Depth of Field	Tiefenschärfe
+Softens what is far away.	Macht Fernes weicher.
+Map Blur	Kartenunschärfe
+The short blur when you open or zoom the map.	Die kurze Unschärfe beim Öffnen oder Zoomen der Karte.
+Ambient Occlusion	Umgebungsverdeckung
+Gentle darkness where surfaces meet and under leaves.	Sanfte Dunkelheit, wo Flächen sich treffen, und unter Blättern.
+Enhanced Ambient Occlusion	Erweiterte Umgebungsverdeckung
+A second, more detailed pass for grass and small objects.	Ein zweiter, genauerer Durchgang für Gras und kleine Dinge.
+Contact Shadows	Kontaktschatten
+Fills in the small shadows that the big shadow map misses.	Ergänzt kleine Schatten, die der großen Schattenkarte fehlen.
+Lens Flare	Linsenreflexe
+Glare when you look toward the sun.	Blendung beim Blick zur Sonne.
+Light Shafts	Lichtstrahlen
+Visible rays between trees and through windows.	Sichtbare Strahlen zwischen Bäumen und durch Fenster.
+Local Lights	Lokale Lichter
+Off keeps flames visible but they no longer light their surroundings.	Aus lässt Flammen sichtbar, doch sie beleuchten nichts mehr.
+Tone Mapping	Tonemapping
+The tone mapping that gives the game its look. Off is harsher.	Das Tonemapping, das dem Spiel seinen Look gibt. Aus wirkt härter.
+Ray Tracing	Raytracing
+Real light paths for the effects below. Demanding, and needs a card built for it.	Echte Lichtwege für die Effekte unten. Anspruchsvoll, braucht eine passende Karte.
+RT Shadows	RT-Schatten
+Crisp near the object, softer with distance, like outdoors.	Scharf am Objekt, weicher in der Ferne, wie draußen.
+RT Water Reflections	RT-Wasserspiegelungen
+Lakes and rivers mirror Link and what surrounds them.	Seen und Flüsse spiegeln Link und seine Umgebung.
+RT Surface Reflections	RT-Oberflächenspiegelungen
+Armour, blades and other shiny things pick up their surroundings.	Rüstungen, Klingen und Glänzendes spiegeln ihre Umgebung.
+RT Global Illumination	RT-Globale Beleuchtung
+Sunlit ground and walls pass light and colour on to the shade beside them.	Sonnige Böden und Wände geben Licht und Farbe an den Schatten daneben weiter.
+RT Off-Screen Reflections	RT-Spiegelungen außerhalb des Bildes
+Reflections can show things you just turned away from. Takes around # MB of video memory.	Spiegelungen zeigen auch, wovon du dich abgewandt hast. Braucht etwa # MB Grafikspeicher.
+RT Samples	RT-Strahlen
+Higher is cleaner and costs more.	Mehr ist sauberer und kostet mehr.
+RT Resolution	RT-Auflösung
+Full uses four times as many rays as Half.	Voll nutzt viermal so viele Strahlen wie Halb.
+Half	Halb
+Full	Voll
+RT Distance	RT-Reichweite
+Past this distance the ordinary shadows and reflections take over.	Dahinter übernehmen normale Schatten und Spiegelungen.
+Short	Kurz
+Long	Weit
+Colour	Farbe
+Colour Preset	Farbvorgabe
+Fills in the five sliders under it.	Füllt die fünf Regler darunter.
+Neutral	Neutral
+Sunset	Sonnenuntergang
+Moonlight	Mondlicht
+Vibrant	Kräftig
+Film	Film
+Faded	Verblasst
+Exposure	Belichtung
+Overall lightness of the world.	Gesamthelligkeit der Welt.
+Contrast	Kontrast
+Saturation	Sättigung
+All the way down is black and white.	Ganz unten ist Schwarz-Weiß.
+Temperature	Temperatur
+Left for colder blue, right for warmer orange.	Links kälteres Blau, rechts wärmeres Orange.
+Tint	Farbton
+Left for green, right for pink.	Links Grün, rechts Rosa.
+A colour table that recolours the picture. Yours go in the luts folder as .cube or .png.	Eine Farbtabelle, die das Bild umfärbt. Eigene kommen als .cube oder .png in den Ordner luts.
+None	Keine
+Frost	Frost
+Shore	Küste
+LUT Strength	LUT-Stärke
+Mix between the plain and the recoloured picture.	Mischung aus normalem und umgefärbtem Bild.
+LUT Folder	LUT-Ordner
+Put your .cube and .png files here. They are listed right away.	Lege deine .cube- und .png-Dateien hier ab. Sie erscheinen sofort.
+Colour Blind Mode	Farbenblindmodus
+Moves problem colours apart so they are easier to tell from each other.	Rückt schwierige Farben auseinander, damit sie leichter zu unterscheiden sind.
+Colour Blind Strength	Farbenblind-Stärke
+How far those colours are moved.	Wie weit diese Farben verschoben werden.
+Auto follows the HDR switch in Windows.	Auto folgt dem HDR-Schalter in Windows.
+Auto	Auto
+HDR Preset	HDR-Vorgabe
+Three sets of the values below. Off is the plain picture.	Drei Sätze der Werte unten. Aus ist das normale Bild.
+Preset #	Vorgabe #
+Save HDR Preset	HDR-Vorgabe speichern
+Stores the values below in the preset you chose last.	Legt die Werte unten in der zuletzt gewählten Vorgabe ab.
+Save	Speichern
+HDR Tone Mapping	HDR-Tonemapping
+How bright light is squeezed onto your screen. Extended holds more detail and colour in it than the game does.	Wie helles Licht auf deinen Bildschirm passt. Erweitert behält mehr Details und Farbe als das Spiel.
+Original	Original
+Extended	Erweitert
+Peak Brightness	Spitzenhelligkeit
+Set this to your monitor's peak brightness.	Stelle die Spitzenhelligkeit deines Monitors ein.
+Game Brightness	Spielhelligkeit
+Level of plain white in the world.	Stufe von normalem Weiß in der Welt.
+HUD Brightness	HUD-Helligkeit
+Level of plain white in menus and on the HUD.	Stufe von normalem Weiß in Menüs und Anzeige.
+SDR Gamma	SDR-Gamma
+Makes dark areas look as deep as on an ordinary screen.	Lässt dunkle Bereiche so tief wirken wie auf einem normalen Bildschirm.
+Colour Gamut	Farbraum
+BT.# allows stronger colours than BT.#.	BT.# erlaubt kräftigere Farben als BT.#.
+Highlights	Lichter
+#% is neutral.	#% ist neutral.
+Shadows	Schatten
+Highlight Saturation	Sättigung der Lichter
+Flare Reduction	Schleier verringern
+Deepens washed-out dark places. #% changes nothing.	Vertieft ausgewaschene dunkle Stellen. #% ändert nichts.
+Hue Correction	Farbtonkorrektur
+Pulls the tint of bright colours back toward the normal picture.	Holt den Ton heller Farben zum normalen Bild zurück.
+Highlight Blowout	Ausbleichen der Lichter
+How much very bright colours bleach out, as they do without HDR.	Wie stark sehr helle Farben ausbleichen, wie ohne HDR.
+SDR Blend	SDR-Mischung
+Below this level the picture is the normal one.	Unter dieser Stufe ist das Bild das normale.
+Original Colour Grading	Originale Farbgebung
+How strongly the game's colour styling is applied.	Wie stark der Farbstil des Spiels angewendet wird.
+HDR Bloom	HDR-Bloom
+Strength of the glow around bright things while HDR is on.	Stärke des Leuchtens um helle Dinge bei HDR.
+Volume	Lautstärke
+Master Volume	Gesamtlautstärke
+Everything together. #% is the Wii U's level.	Alles zusammen. #% ist der Pegel der Wii U.
+Sensor Volume	Sensorlautstärke
+How loud the Sheikah Sensor is.	Wie laut der Shiekah-Sensor ist.
+Music Volume	Musiklautstärke
+Only the music, not effects or voices.	Nur Musik, keine Effekte oder Stimmen.
+Audio Output	Audioausgabe
+Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	Womit du hörst. #.# muss auch in Windows eingestellt sein; #D-Kopfhörer passt zu allen.
+Stereo	Stereo
+#.# surround	#.#-Surround
+#D headphones	#D-Kopfhörer
+Reverb	Hall
+Echoes inside shrines, caves and halls.	Echos in Schreinen, Höhlen und Hallen.
+Movie Audio	Filmton
+Off plays the recorded movies silently.	Aus spielt aufgenommene Filme stumm ab.
+Mute in Background	Im Hintergrund stumm
+No sound while you use another program.	Kein Ton, während du ein anderes Programm benutzt.
+Controller	Controller
+Rumble	Vibration
+The controller shakes along with the action.	Der Controller bebt bei Action mit.
+Rumble Strength	Vibrationsstärke
+#% is normal.	#% ist normal.
+Free Camera Shortcut	Kürzel für freie Kamera
+Click both sticks together to turn the free camera on and off. Home on the keyboard always does. While it is on, F# or d-pad up changes the filter, [ and ] or d-pad left and right the hour, F# or d-pad down saves a picture.	Drücke beide Sticks zusammen, um die freie Kamera ein- und auszuschalten. Pos1 auf der Tastatur geht immer. Dabei ändert F# oder Steuerkreuz hoch den Filter, [ und ] oder Steuerkreuz links und rechts die Uhrzeit, F# oder Steuerkreuz runter speichert ein Bild.
+Guide Button Menu	Menü per Guide-Taste
+The Guide button opens this menu. Turn it off if Steam's menu opens at the same time. F# and holding - and + still open this menu.	Die Guide-Taste öffnet dieses Menü. Schalte es aus, wenn sich zugleich das Steam-Menü öffnet. F# oder - und + halten öffnen es weiterhin.
+Background Input	Eingabe im Hintergrund
+Keep playing by controller while you use another window.	Spiele mit dem Controller weiter, während du ein anderes Fenster nutzt.
+Disable Keyboard	Tastatur ausschalten
+Only the F keys still respond.	Nur die F-Tasten reagieren noch.
+D-Pad Movement	Bewegen mit Steuerkreuz
+The d-pad steers Link as well as the stick.	Das Steuerkreuz lenkt Link wie der Stick.
+Menu Wraparound	Umlaufende Menüs
+Going past the end of a game menu brings you to its other side.	Über das Ende eines Spielmenüs hinaus geht es auf der anderen Seite weiter.
+Xbox Menu Controls	Xbox-Menüsteuerung
+For this menu only: confirm at the bottom, back on the right, as on Xbox.	Nur in diesem Menü: Bestätigen unten, Zurück rechts, wie auf der Xbox.
+Dynamic Button Prompts	Dynamische Tastenhinweise
+On-screen prompts change with the buttons you assign.	Hinweise im Bild folgen deiner Belegung.
+Button Icons	Tastensymbole
+The buttons the game's prompts show. Automatic: Nintendo buttons for every controller, keys for the keyboard. Match Controller: the buttons printed on yours.	Die Tasten in den Hinweisen des Spiels. Automatisch: Nintendo-Tasten für jeden Controller, Tasten für die Tastatur. Wie Controller: die Beschriftung deines Controllers.
+Match Controller	Wie Controller
+Keyboard	Tastatur
+Button Layout	Tastenanordnung
+Where the four face buttons sit on the HUD diamond. Automatic: follows your bindings.	Wo die vier Tasten in der Raute der Anzeige sitzen. Automatisch: folgt deiner Belegung.
+Swap A/B	A/B tauschen
+Swap X/Y	X/Y tauschen
+Sticks	Sticks
+Left Stick Deadzone	Totzone links
+The dead zone. More stops Link from drifting by himself.	Die Totzone. Mehr verhindert, dass Link von selbst läuft.
+Right Stick Deadzone	Totzone rechts
+The dead zone. More stops the camera from drifting by itself.	Die Totzone. Mehr verhindert, dass die Kamera von selbst wandert.
+Right Stick Rotation	Drehung des rechten Sticks
+Corrects a right stick that is mounted sideways.	Korrigiert einen seitlich eingebauten rechten Stick.
+# degrees clockwise	# Grad im Uhrzeigersinn
+# degrees	# Grad
+# degrees counter-clockwise	# Grad gegen den Uhrzeigersinn
+Right Stick Debounce	Rechten Stick entprellen
+In menus, letting go of the stick no longer flips a page back.	In Menüs blättert das Loslassen des Sticks nicht mehr zurück.
+Camera Speed Override	Eigenes Kameratempo
+Sets your own right stick speed, beyond the game's fastest setting.	Eigenes Tempo für den rechten Stick, auch über dem Maximum des Spiels.
+Horizontal Camera Speed	Horizontales Kameratempo
+Vertical Camera Speed	Vertikales Kameratempo
+Mouse	Maus
+Mouse Look	Kamera mit Maus
+F# releases the pointer, and so does holding Left Alt.	F# gibt den Zeiger frei, linkes Alt halten auch.
+Mouse Sensitivity	Mausempfindlichkeit
+The camera turns exactly as far as the mouse moves, at any frame rate.	Die Kamera dreht genau so weit wie die Maus, bei jeder Bildrate.
+Vertical Mouse Sensitivity	Vertikale Mausempfindlichkeit
+Compared with the speed above.	Im Vergleich zum Tempo oben.
+Aiming Mouse Sensitivity	Mausempfindlichkeit beim Zielen
+With the bow drawn, compared with the speed above.	Mit gespanntem Bogen, im Vergleich zum Tempo oben.
+Invert Mouse Y	Maus-Y umkehren
+Leaves the stick as it is.	Der Stick bleibt, wie er ist.
+Mouse Bow Controls	Bogen mit Maus
+Right button draws, left button shoots. The shield then needs another key.	Rechte Taste spannt, linke schießt. Der Schild braucht dann eine andere Taste.
+Mouse in Menus	Maus in Menüs
+Point and click in the inventory, map and talks. When off, you use the movement keys there.	Im Inventar, auf der Karte und in Gesprächen zeigen und klicken. Wenn aus, nutzt du dort die Bewegungstasten.
+Motion	Bewegungssteuerung
+Motion Source	Bewegungsquelle
+What supplies motion for aiming and tilting. DSU is for apps like BetterJoy and DS#Windows.	Was Bewegung zum Zielen und Kippen liefert. DSU ist für Programme wie BetterJoy und DS#Windows.
+DSU address	DSU-Adresse
+Motion Device	Bewegungsgerät
+What is sending motion at the moment.	Was gerade Bewegung sendet.
+Gyro Sensitivity	Gyro-Empfindlichkeit
+Aim movement per controller movement.	Zielbewegung je Controllerbewegung.
+Vertical Gyro Sensitivity	Vertikale Gyro-Empfindlichkeit
+Invert Gyro	Gyro umkehren
+Reverses the chosen direction.	Kehrt die gewählte Richtung um.
+Vertical	Vertikal
+Horizontal	Horizontal
+Both	Beide
+Gyro Roll	Gyro-Rollen
+Rolling the controller like a wheel counts as turning it.	Den Controller wie ein Lenkrad drehen zählt als Drehen.
+Keyboard Shrine Tilt	Schreine kippen: Tastatur
+The tilt keys stand in for the gyro at tilting shrine devices.	Die Kipptasten ersetzen den Gyro bei Kippgeräten in Schreinen.
+Mouse Shrine Tilt	Schreine kippen: Maus
+Hold the tilt key and drag to turn a tilting device.	Halte die Kipptaste und ziehe, um ein Gerät zu drehen.
+Stick Shrine Tilt Speed	Kipptempo mit Stick
+For controllers without a gyro.	Für Controller ohne Gyro.
+Invert Stick Shrine Tilt	Stick-Kippen umkehren
+Reverses the chosen direction for tilting devices.	Kehrt die gewählte Richtung bei Kippgeräten um.
+Game Options	Spieloptionen
+Invert Camera Y	Kamera-Y umkehren
+Push up to look down, like flight controls. Works for stick and mouse.	Hoch drücken schaut runter, wie im Flugzeug. Für Stick und Maus.
+Invert Camera X	Kamera-X umkehren
+Push left to look right. Works for stick and mouse.	Links drücken schaut nach rechts. Für Stick und Maus.
+Camera Speed	Kameratempo
+Speed of the camera on the right stick.	Tempo der Kamera am rechten Stick.
+Slowest	Sehr langsam
+Slow	Langsam
+Normal	Normal
+Fastest	Sehr schnell
+Swap Jump Button	Sprungtaste tauschen
+Swaps jump and cancel.	Tauscht Springen und Abbrechen.
+Motion Aiming	Zielen mit Bewegung
+Move the controller to fine-tune bow and rune aim. Needs a controller with a gyro.	Bewege den Controller, um Bogen und Module fein zu zielen. Braucht einen Gyro.
+Lock Minimap to North	Minikarte nach Norden
+The minimap no longer spins with the camera.	Die Minikarte dreht sich nicht mehr mit der Kamera.
+HUD Mode	HUD-Modus
+Minimal drops the minimap, clock, weather, temperature and noise meter.	Minimal entfernt Minikarte, Uhr, Wetter, Temperatur und Geräuschanzeige.
+Pro	Pro
+Text Box Style	Stil der Textfelder
+Solid is easier to read over a busy scene.	Deckend ist vor bewegten Szenen besser lesbar.
+Transparent	Durchsichtig
+Solid	Deckend
+amiibo Rune	amiibo-Modul
+Shows the amiibo rune next to the other runes.	Zeigt das amiibo-Modul neben den anderen.
+Furigana	Furigana
+Small kana above kanji in Japanese text.	Kleine Kana über Kanji im japanischen Text.
+Reset Game Options	Spieloptionen zurücksetzen
+Puts this section back to how the game ships.	Setzt diesen Abschnitt auf den Stand des Spiels.
+General	Allgemein
+Skip Title Screen	Titelbild überspringen
+Skips the title screen when the game opens. Press anything to stay on the title.	Überspringt das Titelbild beim Öffnen. Drücke etwas, um dort zu bleiben.
+Text Speed	Texttempo
+How quickly lines are written out when someone talks.	Wie schnell Dialoge geschrieben werden.
+Instant	Sofort
+Fast Warp	Schnelles Teleportieren
+Leaves out the dissolve before the loading screen when you warp.	Lässt die Auflösung vor dem Laden beim Teleportieren weg.
+Ultrawide HUD	Ultrabreites HUD
+On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	Rückt auf breiten oder hohen Bildschirmen Herzen, Karte und Hinweise in die echten Ecken.
+HUD Scale	HUD-Größe
+Grows or shrinks everything drawn over the world. Off hides it all.	Vergrößert oder verkleinert alles über der Welt. Aus blendet es aus.
+Dynamic HUD	Dynamisches HUD
+Fades the HUD away while you roam and brings it back for # seconds after a hit.	Blendet das HUD beim Erkunden aus und nach einem Treffer # Sekunden ein.
+Menu Cursor Speed	Cursortempo
+Cursor speed on the inventory, map and system screens.	Cursortempo in Inventar, Karte und System.
+HD Text	HD-Text
+Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Zeichnet Buchstaben größer und sauberer. Etwas anders als das Original.
+HD Menu Icons	HD-Menüsymbole
+Redraws menu frames and icons larger and cleaner for big screens.	Zeichnet Rahmen und Symbole größer und sauberer.
+HUD Elements	HUD-Elemente
+Hearts	Herzen
+The heart row at the top left.	Die Herzreihe oben links.
+Stamina Wheel	Ausdauerrad
+The green wheel beside Link.	Das grüne Rad neben Link.
+Champion Abilities	Recken-Fähigkeiten
+The small icons below the hearts.	Die kleinen Symbole unter den Herzen.
+Minimap	Minikarte
+The round map. The full map always works.	Die runde Karte. Die große Karte geht immer.
+Sensors	Sensoren
+The gauges around the minimap: sensor, noise, temperature, forecast and time.	Die Anzeigen um die Minikarte: Sensor, Geräusch, Temperatur, Wetter und Zeit.
+Enemy Health Bars	Lebensbalken der Gegner
+The bar above an enemy you fight.	Der Balken über dem Gegner im Kampf.
+Enemy Alerts	Gegnerwarnungen
+The ? and ! when an enemy hears or sees Link.	Die ? und !, wenn ein Gegner Link hört oder sieht.
+Button Prompts	Tastenhinweise
+Hints such as Talk or Climb down.	Hinweise wie Reden oder Absteigen.
+Master Mode Icon	Symbol für Master-Modus
+The mark beside the hearts in Master Mode.	Die Marke neben den Herzen im Master-Modus.
+Keep Crouch After Camera	Geduckt nach der Kamera
+If Link was crouching when you opened the Camera rune, he still is when you close it.	War Link beim Öffnen der Kamera geduckt, ist er es danach noch.
+Day Length	Tageslänge
+Real minutes from one sunrise to the next. The Wii U takes #.	Echte Minuten von Sonnenaufgang zu Sonnenaufgang. Die Wii U braucht #.
+# minutes	# Minuten
+Mirror Mode	Spiegelmodus
+East becomes west. Controls flip along; menus and text do not.	Aus Osten wird Westen. Die Steuerung dreht mit; Menüs und Text nicht.
+Rain Frequency	Regenhäufigkeit
+How likely rain is in places that get rain. Weather set by the story is left alone.	Wie oft es regnet, wo es Regen gibt. Wetter der Geschichte bleibt.
+Never	Nie
+Always	Immer
+Storm Frequency	Gewitterhäufigkeit
+How likely thunderstorms are in places that get them.	Wie oft es gewittert, wo es Gewitter gibt.
+Rain Intensity	Regenstärke
+Shifts rain toward drizzle or downpour. Does not touch thunderstorms.	Von Niesel bis Wolkenbruch. Gewitter bleiben gleich.
+Light	Leicht
+Heavy	Stark
+Equipment	Ausrüstung
+Equip Full Sets	Ganze Sets anlegen
+Pick one piece of armour and Link changes into all matching pieces you have. Hold lock-on for just the one.	Wähle ein Rüstungsteil und Link zieht alle passenden Teile an. Halte Anvisieren für nur eines.
+Quick Menu Sorting	Sortieren im Schnellmenü
+Press Y while choosing a weapon, bow or shield to put them in order.	Drücke Y bei der Wahl von Waffe, Bogen oder Schild, um zu sortieren.
+Quick Menu Drop	Wegwerfen im Schnellmenü
+Press X while choosing gear to throw it away. B leaves without swapping.	Drücke X bei der Wahl, um Ausrüstung wegzuwerfen. B schließt ohne Wechsel.
+Chest Item Swap	Tausch an Truhen
+With a full pouch, pick something to trade for what is in the chest.	Bei voller Tasche: wähle, was du gegen den Inhalt der Truhe tauschst.
+Ground Item Swap	Tausch am Boden
+With a full pouch, pick something to trade for the gear on the ground.	Bei voller Tasche: wähle, was du gegen die Ausrüstung am Boden tauschst.
+Show Durability	Haltbarkeit anzeigen
+Shows the remaining uses on every weapon, bow and shield.	Zeigt die übrigen Einsätze von Waffen, Bögen und Schilden.
+Show Map Completion	Kartenfortschritt anzeigen
+The game normally hides this number until Ganon is beaten.	Das Spiel zeigt diese Zahl sonst erst nach dem Sieg über Ganon.
+Language	Sprache
+Text Language	Textsprache
+Limited to what your game files contain.	Nur, was deine Spieldateien enthalten.
+English	Englisch
+Spanish (Latin America)	Spanisch (Lateinamerika)
+French (Canada)	Französisch (Kanada)
+Voice Language	Sprachausgabe
+Limited to the voice files you have.	Nur die Sprachdateien, die du hast.
+Same as Text	Wie Text
+French	Französisch
+Accessibility	Barrierefreiheit
+Text Size	Textgröße
+Enlarges speech and sign boxes together with their words.	Vergrößert Sprech- und Schildfelder samt Text.
+Menu Scale	Menügröße
+Also changes the notes this program shows.	Ändert auch die Hinweise dieses Programms.
+Remember Last Page	Letzte Seite merken
+Off always starts on the first page.	Aus beginnt immer auf der ersten Seite.
+Information	Informationen
+Enemy Health Numbers	Lebenspunkte der Gegner
+A counter for the enemy in front of you.	Ein Zähler für den Gegner vor dir.
+Link Health Numbers	Lebenspunkte von Link
+Counted in quarter hearts.	In Viertelherzen gezählt.
+Korok Sensor	Krog-Sensor
+Lets you set the Sheikah Sensor to Koroks you have not met.	Stellt den Shiekah-Sensor auf noch nicht gefundene Krogs ein.
+Toggle Controls	Umschalt-Steuerung
+Toggle ZL	ZL umschalten
+Shield and lock-on: one press raises it, another lowers it.	Schild und Anvisieren: ein Druck hebt, ein weiterer senkt ihn.
+Toggle ZR	ZR umschalten
+Bow: one press draws, another fires.	Bogen: ein Druck spannt, ein weiterer schießt.
+Toggle Sprint	Sprint umschalten
+One press keeps Link running until he stops or you press again.	Ein Druck lässt Link rennen, bis er stoppt oder du wieder drückst.
+Crouch While Guarding	Ducken beim Blocken
+What the crouch button does behind a raised shield. Hold asks for a longer press.	Was die Ducken-Taste hinter erhobenem Schild tut. Halten verlangt längeres Drücken.
+Hold	Halten
+Scope While Guarding	Fernglas beim Blocken
+What the scope button does behind a raised shield. Hold asks for a longer press.	Was die Fernglas-Taste hinter erhobenem Schild tut. Halten verlangt längeres Drücken.
+Infinite Hearts	Unendlich Herzen
+Link takes no damage. Your number of hearts stays the same.	Link nimmt keinen Schaden. Die Zahl der Herzen bleibt gleich.
+Infinite Stamina	Unendliche Ausdauer
+Climb, swim and run without using stamina.	Klettern, schwimmen und rennen ohne Ausdauer.
+Infinite Arrows	Unendlich Pfeile
+Shooting does not use up arrows.	Schießen verbraucht keine Pfeile.
+Arrow Draw Speed	Bogentempo
+How fast Link draws the bow.	Wie schnell Link den Bogen spannt.
+Disable Bow	Bogen aus
+#x (Default)	#x (Standard)
+Durability	Haltbarkeit
+How long weapons, bows and shields last. Burning and throwing them still breaks them.	Wie lange Waffen, Bögen und Schilde halten. Feuer und Werfen zerstören sie trotzdem.
+One Hit	Ein Treffer
+x# (Default)	x# (Standard)
+Unbreakable	Unzerstörbar
+Infinite Urbosa's Fury	Urbosas Zorn unendlich
+Use it as often as you like, once you have the ability.	So oft du willst, sobald du die Fähigkeit hast.
+Infinite Revali's Gale	Revalis Sturm unendlich
+Infinite Daruk's Protection	Daruks Schutz unendlich
+Infinite Mipha's Grace	Miphas Gebet unendlich
+Motorcycle	Motorrad
+Infinite Motorcycle Energy	Unendlich Motorrad-Energie
+The Master Cycle Zero never runs out of fuel.	Dem Eponator Zero geht nie der Treibstoff aus.
+Spawn Motorcycle in All Regions	Motorrad in allen Regionen
+Also call the Master Cycle Zero in the Gerudo Desert and in Eldin.	Rufe den Eponator Zero auch in der Gerudo-Wüste und in Eldin.
+Other	Sonstiges
+Infinite amiibo	Unendlich amiibo
+Scan the same amiibo more than once a day.	Scanne dieselbe amiibo mehrmals am Tag.
+# Map Stamps Limit	Grenze von # Kartenstempeln
+Raises the limit of # stamps on the map. The original game may refuse a save that holds more than #.	Hebt die Grenze von # Stempeln an. Das Originalspiel lehnt Spielstände mit mehr als # eventuell ab.
+Master Mode Options	Optionen für Master-Modus
+#-Hit-Kill Protection	Schutz vor #-Treffer-Tod
+Strong attacks leave Link a sliver of health, as in Normal Mode.	Starke Angriffe lassen Link etwas Leben, wie im normalen Modus.
+No Ganon Stun Lock	Ganon nicht dauerbetäuben
+Ganon cannot be stunned over and over.	Ganon lässt sich nicht ständig betäuben.
+Health Regeneration	Gegner heilen sich
+Enemies heal when you leave them alone.	Gegner heilen sich, wenn du sie in Ruhe lässt.
+Randomized Guardian Fire Timing	Wächter schießen zufällig
+Guardians vary the moment they fire.	Wächter variieren den Moment des Schusses.
+#.#x Damage Multiplier	#.#-facher Schaden
+Who hits Link harder in Master Mode. Bosses includes Tests of Strength.	Wer Link im Master-Modus härter trifft. Bosse schließt Kraftproben ein.
+Bosses (Default)	Bosse (Standard)
+All Enemies	Alle Gegner
+Disabled	Ausgeschaltet
+Shorter Enemy Notice	Schnellere Gegner
+Enemies notice Link sooner.	Gegner bemerken Link früher.
+Prevent Random Spawns	Zufälliges Auftauchen verhindern
+Prevent Yiga Clan Spawns	Keine Yiga-Bande
+Yiga members no longer appear at random.	Yiga tauchen nicht mehr zufällig auf.
+Prevent Skeleton Spawns	Keine Skelette
+Stalkoblins, Stalmoblins and Stalizalfos no longer rise at night.	Stalkoblins, Stalmoblins und Stalizalfos steigen nachts nicht mehr auf.
+Prevent Keese Spawns	Keine Flederbeißer
+Keese no longer appear at random.	Flederbeißer tauchen nicht mehr zufällig auf.
+Prevent Chuchu Spawns	Keine Schleime
+Chuchus no longer appear at random.	Schleime tauchen nicht mehr zufällig auf.
+Prevent Octorok Spawns	Keine Oktoroks
+Octoroks no longer appear at random.	Oktoroks tauchen nicht mehr zufällig auf.
+Prevent Lizalfos Spawns	Keine Echsalfos
+Lizalfos no longer appear at random.	Echsalfos tauchen nicht mehr zufällig auf.
+Prevent Animal Spawns	Keine Tiere
+Animals, insects and fish no longer appear at random.	Tiere, Insekten und Fische tauchen nicht mehr zufällig auf.
+Save Data	Spielstände
+Create Backup	Sicherung erstellen
+Copies the save folder.	Kopiert den Speicherordner.
+Back up	Sichern
+Automatic Backups	Automatische Sicherungen
+One at every start of the game. The last # stay.	Eine bei jedem Start. Die letzten # bleiben.
+Archive Manual Saves	Manuelle Spielstände archivieren
+Each save you make yourself is archived instead of overwritten. Autosaves are not.	Was du selbst speicherst, wird archiviert statt überschrieben. Automatische nicht.
+Show Archived Saves	Archivierte anzeigen
+Lists the archived ones next to the normal slots.	Zeigt archivierte neben den normalen Plätzen.
+Import Save	Spielstand importieren
+Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Wähle einen Cemu-Speicherordner oder SaveMii-Dump. Dein jetziger Spielstand wird vorher gesichert. Der neue gilt, sobald das Spiel lädt.
+Choose folder...	Ordner wählen...
+Export Save	Spielstand exportieren
+Copies your save to a folder, laid out for Cemu and SaveMii.	Kopiert deinen Spielstand in einen Ordner, passend für Cemu und SaveMii.
+Save Folder	Speicherordner
+Opens the folder with your save files.	Öffnet den Ordner mit deinen Spielständen.
+Custom Save Folder	Eigener Speicherordner
+Keeps the saves of the Main profile in a folder of your choice, such as one on another drive. A save already in that folder is loaded. Your saves are not moved.	Hält die Spielstände des Hauptprofils in einem Ordner deiner Wahl, etwa auf einem anderen Laufwerk. Ein Spielstand dort wird geladen. Deine werden nicht verschoben.
+Reset Save Folder	Speicherordner zurücksetzen
+Goes back to the save folder inside the data folder.	Zurück zum Speicherordner im Datenordner.
+Reset	Zurücksetzen
+Backup Folder	Sicherungsordner
+Opens the folder with your backups.	Öffnet den Ordner mit deinen Sicherungen.
+Memory	Speicher
+Extended Memory	Erweiterter Speicher
+Gives the game about # GB of memory instead of its own # GB, for HD textures, big mods and long draw distances. Automatic turns it on with # GB of RAM or more.	Gibt dem Spiel etwa # GB Speicher statt # GB, für HD-Texturen, große Mods und weite Sicht. Automatisch schaltet ihn ab # GB RAM ein.
+Add Mods	Mods hinzufügen
+Add Mod	Mod hinzufügen
+A zip, #z, rar or bnp file. You can also drop a file or folder on the game window.	Eine zip-, #z-, rar- oder bnp-Datei. Du kannst auch eine Datei oder einen Ordner auf das Spielfenster ziehen.
+Choose file...	Datei wählen...
+Download UKMM File	UKMM-Datei laden
+Downloads the file named above from github.com and then adds the mod. It is kept for the next UKMM package.	Lädt die oben genannte Datei von github.com und fügt dann den Mod hinzu. Sie bleibt für das nächste UKMM-Paket.
+Download	Herunterladen
+Add Mod Folder	Mod-Ordner hinzufügen
+For mods you have already unpacked. The folder is copied.	Für bereits entpackte Mods. Der Ordner wird kopiert.
+Mods Folder	Mods-Ordner
+One folder per mod. Game files go in content, DLC files in aoc. .ips and .pchtxt patches and code mods made for Cemu work as they are.	Ein Ordner je Mod. Spieldateien in content, DLC-Dateien in aoc. .ips- und .pchtxt-Patches und Code-Mods für Cemu laufen unverändert.
+Refresh Mods	Mods aktualisieren
+For mods you put in the folder yourself. The list is read again.	Für Mods, die du selbst in den Ordner legst. Die Liste wird neu gelesen.
+Refresh	Aktualisieren
+Console	Konsole
+The key below Esc opens it in the game. Type help for the commands.	Die Taste unter Esc öffnet sie im Spiel. Gib help für die Befehle ein.
+Map App Server	Karten-App-Server
+Programs on this PC can follow Link's position. Read-only, and closed to other devices.	Programme auf diesem PC können Links Position folgen. Nur lesend, für andere Geräte gesperrt.
+Add to Steam	Zu Steam hinzufügen
+Puts the game in your Steam library. Close Steam first. Steam's own list is backed up.	Legt das Spiel in deine Steam-Bibliothek. Schließe Steam zuerst. Die Liste von Steam wird gesichert.
+Add	Hinzufügen
+Create Bug Report	Fehlerbericht erstellen
+Makes a zip with the log, your settings and your PC's details for a bug report. Your saves and game files are not in it.	Macht ein Zip mit Protokoll, Einstellungen und PC-Daten. Spielstände und Spieldateien sind nicht dabei.
+Create	Erstellen
+Screenshots Folder	Screenshot-Ordner
+Pictures from F# and the free camera.	Bilder von F# und der freien Kamera.
+Data Folder	Datenordner
+Settings, saves, screenshots, shader cache and log.	Einstellungen, Spielstände, Screenshots, Shader-Cache und Protokoll.
+Hide Loading Screen	Ladebildschirm ausblenden
+Shows the game now.	Zeigt das Spiel jetzt.
+Hide now	Ausblenden
+Start Screen	Startbildschirm
+Show Start Screen	Startbildschirm zeigen
+Off starts the game directly.	Aus startet das Spiel direkt.
+Start Screen Background	Hintergrund des Startbildschirms
+The picture behind the start screen and while the game loads, from the next start. A splash.png or splash.jpg of yours in the data folder always comes first.	Das Bild hinter Startbildschirm und Laden, ab dem nächsten Start. Ein eigenes splash.png oder splash.jpg im Datenordner hat immer Vorrang.
+Random Screenshot	Zufälliger Screenshot
+Last Save	Letzter Spielstand
+Loading Screen Picture	Bild beim Laden
+Off keeps the loading screen plain.	Aus lässt den Ladebildschirm schlicht.
+Shaders	Shader
+Precompile Shaders	Shader vorkompilieren
+At a start when some are missing, translates and compiles every shader of the game, so none stutters the first time it is drawn.	Kompiliert beim Start alle fehlenden Shader des Spiels, damit keiner beim ersten Erscheinen ruckelt.
+Rebuild Shaders	Shader neu bauen
+Makes every shader again at the next start. Use it if the picture has shader errors.	Baut beim nächsten Start alle Shader neu. Hilft bei Bildfehlern.
+Graphics	Grafik
+Audio	Audio
+Controls	Steuerung
+Game	Spiel
+Cheats	Cheats
+Saves	Spielstände
+Tools	Werkzeuge
+Button to finished picture: #.# ms.	Von der Taste zum fertigen Bild: #.# ms.
+Action	Aktion
+Key	Taste
+Second key	Zweite Taste
+Second button	Zweiter Knopf
+Interact	Interagieren
+A (right)	A (rechts)
+Jump	Springen
+X (top)	X (oben)
+Attack	Angreifen
+Mouse Left	Maus links
+Y (left)	Y (links)
+Shield Bash	Schildstoß
+Lower Shield	Schild senken
+Left Shift	Umschalt links
+B (bottom)	B (unten)
+Hop	Hüpfen
+Dodge	Ausweichen
+Sprint	Sprinten
+Shield / Lock On	Schild / Anvisieren
+Mouse Right	Maus rechts
+Scope	Fernglas
+Mouse Middle	Maus Mitte
+Right Stick Click	Rechter Stick (Druck)
+Crouch	Ducken
+Left Ctrl	Strg links
+Left Stick Click	Linker Stick (Druck)
+Bow	Bogen
+Paraglider	Parasegel
+Dismount	Absteigen
+Spur Horse	Pferd anspornen
+Soothe Horse	Pferd beruhigen
+Throw Weapon	Waffe werfen
+Take Photo	Foto machen
+Aim Rune	Modul zielen
+Use Rune	Modul benutzen
+Whistle	Pfeifen
+Down	Unten
+D-Pad Down	Steuerkreuz runter
+Swim Spin	Schwimmwirbel
+Throw Distance	Wurfweite
+Motorcycle Accelerate	Motorrad: Gas
+Motorcycle Brake	Motorrad: Bremse
+Motorcycle Jump	Motorrad: Sprung
+Inventory	Inventar
++ (Plus)	+ (Plus)
+Map	Karte
+- (Minus)	- (Minus)
+Select Rune	Modul wählen
+Up	Oben
+D-Pad Up	Steuerkreuz hoch
+Select Shield	Schild wählen
+Left	Links
+D-Pad Left	Steuerkreuz links
+Select Weapon	Waffe wählen
+Right	Rechts
+D-Pad Right	Steuerkreuz rechts
+Magnesis Pull	Magnetmodul: heranziehen
+Confirm	Bestätigen
+Hero's Path	Weg des Helden
+Sort / Sensor	Sortieren / Sensor
+Tab Left	Reiter links
+Tab Right	Reiter rechts
+Tab Left #	Reiter links #
+Tab Right #	Reiter rechts #
+Zoom	Zoom
+Previous Category	Vorige Kategorie
+Next Category	Nächste Kategorie
+Previous Weapon	Vorige Waffe
+Wheel Up	Rad hoch
+Next Weapon	Nächste Waffe
+Wheel Down	Rad runter
+Move Forward	Vorwärts
+Move Backward	Rückwärts
+Move Left	Nach links
+Move Right	Nach rechts
+Look Up	Hochschauen
+Look Down	Runterschauen
+Look Left	Nach links schauen
+Look Right	Nach rechts schauen
+Walk	Gehen
+Mouse Tilt (Hold)	Kippen mit Maus (halten)
+Tilt Forward	Nach vorn kippen
+Tilt Backward	Nach hinten kippen
+Tilt Left	Nach links kippen
+Tilt Right	Nach rechts kippen
+Twist Left	Nach links drehen
+Twist Right	Nach rechts drehen
+Reset Tilt	Kippen zurücksetzen
+Current amiibo	Aktuelle amiibo
+amiibo Folder	amiibo-Ordner
+No figure dumps yet. Put your own dumps (.bin) in the amiibo folder, then choose one here.	Noch keine Figuren-Dumps. Lege eigene Dumps (.bin) in den amiibo-Ordner und wähle dann hier einen.
+This amiibo dump could not be read	Dieser amiibo-Dump konnte nicht gelesen werden
+Cheat	Cheat
+Main	Haupt
+Profile Folder	Profilordner
+Backups	Sicherungen
+No backups yet.	Noch keine Sicherungen.
+# h # min	# Std. # Min.
+# DLC files	# DLC-Dateien
+# value in them is also changed by a mod above. This mod's are used.	# Wert darin wird auch von einem Mod darüber geändert. Der dieses Mods gilt.
+# DLC file	# DLC-Datei
+# values in them are also changed by a mod above. This mod's are used.	# Werte darin werden auch von einem Mod darüber geändert. Die dieses Mods gelten.
+Do it again	Noch einmal
+Done: # shaders, #-#-#	Fertig: # Shader, #-#-#
+Open folder	Ordner öffnen
+Counting the files...	Dateien werden gezählt...
+Locations	Orte
+All	Alle
+Duration	Dauer
+Warm-Up	Aufwärmen
+Unlimited FPS	Unbegrenzte FPS
+Rotate Camera	Kamera drehen
+Start Benchmark	Test starten
+Start	Starten
+F#, Guide, or hold - and +	F#, Guide, oder - und + halten
+This menu	Dieses Menü
+Home, or both sticks	Pos1, oder beide Sticks
+Free camera	Freie Kamera
+Toggle mouse capture	Maus fangen oder freigeben
+FPS counter	FPS-Anzeige
+# FPS lock	#-FPS-Grenze
+Screenshot	Screenshot
+Left Alt (hold)	Alt links (halten)
+Free the mouse	Maus freigeben
+Uses GPU	Nutzt die GPU
+Menus	Menüs
+# game file	# Spieldatei
+# game files	# Spieldateien
+# files	# Dateien
+Delete	Löschen
+Yes, delete it	Ja, löschen
+Menu Language	Menüsprache
+The language of this menu and its notes.	Die Sprache dieses Menüs und seiner Hinweise.
+Play	Spielen
+Settings	Einstellungen
+Resume	Fortsetzen
+Back	Zurück
+Mods	Mods
+Video memory with these settings: #.# of #.# GB	Grafikspeicher mit diesen Einstellungen: #.# von #.# GB
+Video memory in the game: about #.# of #.# GB	Grafikspeicher im Spiel: etwa #.# von #.# GB
+Note	Hinweis
+Nothing to back up yet.	Noch nichts zu sichern.
+Companion apps cannot connect: port # is in use	Begleit-Apps können sich nicht verbinden: Port # ist belegt
+Preparing graphics	Grafik wird vorbereitet
+Files of the DLC are missing. The game can stay on a loading screen. Copy the DLC folder again.	Dateien des DLC fehlen. Das Spiel kann in einem Ladebildschirm hängen bleiben. Kopiere den DLC-Ordner noch einmal.
+The game could not be saved. Another program may be using the save file.	Der Spielstand konnte nicht gespeichert werden. Vielleicht nutzt ein anderes Programm die Datei.
+Del	Entf
+Enter	Enter
+Escape	Escape
+about # min left	noch etwa # Min.
+The save folder {0} is missing. Your saves in the default folder are used.	Der Speicherordner {0} fehlt. Die Spielstände im Standardordner werden benutzt.
+Nothing can be written in that folder. Pick another one.	In diesen Ordner kann nichts geschrieben werden. Wähle einen anderen.
+The folder has no save yet. The game starts a new one there when it loads.	Der Ordner hat noch keinen Spielstand. Das Spiel beginnt dort einen neuen, sobald es lädt.
+The save in that folder is used when the game loads.	Der Spielstand in diesem Ordner gilt, sobald das Spiel lädt.
+The default folder is used when the game loads.	Der Standardordner gilt, sobald das Spiel lädt.
+There is no save to export yet.	Noch kein Spielstand zum Exportieren da.
+Could not export the save: {0}	Der Spielstand konnte nicht exportiert werden: {0}
+Exported to {0}. For Cemu, copy its user folder over mlc#/usr/save/#/#c#/user.	Exportiert nach {0}. Für Cemu den Ordner user daraus über mlc#/usr/save/#/#c#/user kopieren.
+No Breath of the Wild save found there. Pick the folder that holds # (Cemu: mlc#/usr/save/#/#c#/user).	Dort ist kein Spielstand von Breath of the Wild. Wähle den Ordner, in dem # liegt (Cemu: mlc#/usr/save/#/#c#/user).
+Could not copy the save.	Der Spielstand konnte nicht kopiert werden.
+Could not copy the save: {0}	Der Spielstand konnte nicht kopiert werden: {0}
+Save imported. It replaces the current one the next time Sheikah Recomp starts (the current save is backed up first).	Spielstand importiert. Er ersetzt den jetzigen beim nächsten Start von Sheikah Recomp (der jetzige wird vorher gesichert).
+Imported save is in place. The previous save was backed up.	Der importierte Spielstand ist da. Der vorige wurde gesichert.
+Backed up as {0}.	Gesichert als {0}.
+The backup from {0} is used when the game loads. The save you have now is backed up first.	Die Sicherung vom {0} gilt, sobald das Spiel lädt. Dein jetziger Spielstand wird vorher gesichert.
+manual	von Hand
+before import	vor dem Import
+That name is taken or cannot be used.	Der Name ist vergeben oder nicht erlaubt.
+Made {0}. It is used when the game loads.	{0} angelegt. Es gilt, sobald das Spiel lädt.
+Type the new name above first. It must not be taken.	Gib zuerst oben den neuen Namen ein. Er darf nicht vergeben sein.
+{0} is now called {1}.	{0} heißt jetzt {1}.
+This deletes the saves and backups of {0}. They go to the Recycle Bin.	Das löscht die Spielstände und Sicherungen von {0}. Sie kommen in den Papierkorb.
+{0} is in the Recycle Bin.	{0} liegt im Papierkorb.
+{0} is in the Trash.	{0} liegt im Papierkorb.
+{0} could not be deleted.	{0} konnte nicht gelöscht werden.
+Remove {0}? It goes to the Recycle Bin.	{0} entfernen? Der Mod kommt in den Papierkorb.
+{0} could not be removed. The game may be using it: turn the mod off, load the game again, then try once more.	{0} konnte nicht entfernt werden. Vielleicht benutzt das Spiel den Mod: Schalte ihn aus, lade das Spiel neu und versuche es noch einmal.
+Choose a checkpoint, then load any save of the same difficulty: the checkpoint opens in its place. Your slots stay as they are.	Wähle einen Kontrollpunkt und lade dann einen Spielstand gleicher Schwierigkeit: Stattdessen öffnet sich der Kontrollpunkt. Deine Plätze bleiben, wie sie sind.
+Now open Continue on the title screen or System, Load in the game, and pick any save.	Öffne jetzt Fortsetzen im Titelbildschirm oder System, Laden im Spiel und wähle einen beliebigen Spielstand.
+Slot #	Platz #
+Master Mode	Master-Modus
+Autosave	Automatisch gespeichert
+graphics card	Grafikkarte
+extended memory	erweiterter Speicher
+mods	Mods
+text language	Textsprache
+voice language	Sprachausgabe
+imported save	importierter Spielstand
+save profile	Profil
+save folder	Speicherordner
+# x #  (display)	# x #  (Bildschirm)
+# x #  (#:#, display)	# x #  (#:#, Bildschirm)
+This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	Dieser Monitor bietet gerade kein HDR. Schalte HDR zuerst in den Windows-Anzeigeeinstellungen ein.
+This graphics card cannot do ray tracing.	Diese Grafikkarte kann kein Raytracing.
+Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	Raytracing ist schwer: etwa die halbe Bildrate auf Mittelklassekarten. Zu langsam? Schalte es hier aus.
+Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	Raytracing ist an und senkt die Bildrate. Zu langsam? Schalte es im Startbildschirm aus.
+DLAA is off. {a}	DLAA ist aus. {a}
+This upscaler is off. {a}	Diese Hochskalierung ist aus. {a}
+It is off. {a}	Sie ist aus. {a}
+AMD FSR # runs instead. {a}	Stattdessen läuft AMD FSR #. {a}
+Dynamic upscaling turned this off, because it did not raise the FPS here.	Die dynamische Hochskalierung hat das ausgeschaltet, weil es hier keine FPS brachte.
+This does not raise the FPS here. Dynamic upscaling would turn it off.	Das bringt hier keine FPS. Die dynamische Hochskalierung würde es ausschalten.
+Your graphics card or driver does not offer it.	Deine Grafikkarte oder dein Treiber bietet das nicht.
+This graphics card or driver does not support it ({0}).	Diese Grafikkarte oder der Treiber unterstützt es nicht ({0}).
+The driver did not say what it needs ({0}).	Der Treiber hat nicht gemeldet, was nötig ist ({0}).
+The driver has no {0}.	Dem Treiber fehlt {0}.
+The driver lacks something it needs ({0}).	Dem Treiber fehlt etwas Nötiges ({0}).
+{0} is not beside the game.	{0} liegt nicht neben dem Spiel.
+{0} is not the expected version.	{0} hat nicht die erwartete Version.
+It needs a GeForce RTX card.	Es braucht eine GeForce-RTX-Karte.
+The NVIDIA driver has no DLSS support files.	Dem NVIDIA-Treiber fehlen die Dateien für DLSS.
+The NVIDIA driver is too old for it.	Der NVIDIA-Treiber ist zu alt dafür.
+It could not start ({0}).	Es konnte nicht starten ({0}).
+It could not start at this size ({0}).	Es konnte in dieser Größe nicht starten ({0}).
+It stopped working ({0}).	Es funktioniert nicht mehr ({0}).
+The driver refused it.	Der Treiber hat es abgelehnt.
+The driver refused it ({0}).	Der Treiber hat es abgelehnt ({0}).
+FSR # could not start (#).	FSR # konnte nicht starten (#).
+FSR # frame generation could not start (#).	Die Bildgenerierung von FSR # konnte nicht starten (#).
+FSR # stopped working (#).	FSR # funktioniert nicht mehr (#).
+This build was made without it.	Diese Fassung wurde ohne das gebaut.
+{0} is a UKMM package. Opening one takes a # KB file that is part of UKMM. It is downloaded once, from UKMM's page on GitHub, if you allow it.	{0} ist ein UKMM-Paket. Zum Öffnen braucht es eine Datei von # KB aus UKMM. Sie wird einmalig von der UKMM-Seite auf GitHub geladen, wenn du es erlaubst.
+{0} was not added: {a}	{0} wurde nicht hinzugefügt: {a}
+Adding {0}...	{0} wird hinzugefügt...
+Added {0}. It is used when the game loads.	{0} hinzugefügt. Gilt, sobald das Spiel lädt.
+Converting {0}: #%	{0} wird umgewandelt: #%
+it is a UKMM package, and converting it takes your game files, which were not found.	Es ist ein UKMM-Paket. Zum Umwandeln braucht es deine Spieldateien, und die wurden nicht gefunden.
+most of its files are of a kind that cannot be read here.	Die meisten Dateien darin sind von einer Art, die hier nicht gelesen werden kann.
+# of its files could not be converted. The log names them.	# Dateien daraus konnten nicht umgewandelt werden. Das Protokoll nennt sie.
+the mods folder cannot be written to.	In den Mod-Ordner kann nicht geschrieben werden.
+this folder is already in the mods folder.	Dieser Ordner liegt schon im Mod-Ordner.
+it could not be copied, the drive may be full.	Es konnte nicht kopiert werden, vielleicht ist das Laufwerk voll.
+there is nothing in it that this game can load.	Es ist nichts darin, was dieses Spiel laden kann.
+it could not be moved into the mods folder.	Es konnte nicht in den Mod-Ordner verschoben werden.
+it could not be unpacked.	Es konnte nicht entpackt werden.
+it could not be unpacked	Es konnte nicht entpackt werden
+it could not be unpacked. It may be damaged or have a password. Unpack it yourself and add the folder.	Es konnte nicht entpackt werden. Vielleicht ist es beschädigt oder hat ein Passwort. Entpacke es selbst und füge den Ordner hinzu.
+the program bsdtar was not found. Install it (libarchive), or unpack the mod yourself and add the folder.	Das Programm bsdtar wurde nicht gefunden. Installiere es (libarchive) oder entpacke den Mod selbst und füge den Ordner hinzu.
+Windows is too old to unpack it. Unpack it yourself and add the folder.	Windows ist zu alt, um es zu entpacken. Entpacke es selbst und füge den Ordner hinzu.
+Windows could not unpack it. It may be damaged, have a password, or be a kind this Windows cannot read. Unpack it yourself and add the folder.	Windows konnte es nicht entpacken. Vielleicht ist es beschädigt, hat ein Passwort oder ist von einer Art, die dieses Windows nicht lesen kann. Entpacke es selbst und füge den Ordner hinzu.
+UKMM's file could not be downloaded. Check your internet connection.	Die Datei von UKMM konnte nicht geladen werden. Prüfe deine Internetverbindung.
+The download was not complete or not the right file. Try again.	Der Download war unvollständig oder die falsche Datei. Versuche es noch einmal.
+UKMM's file could not be saved, the drive may be full.	Die Datei von UKMM konnte nicht gespeichert werden, vielleicht ist das Laufwerk voll.
+this is the mod's Switch version. Get its Wii U version.	Das ist die Switch-Fassung des Mods. Hol dir die Wii-U-Fassung.
+This is the mod's Switch version. Get its Wii U version.	Das ist die Switch-Fassung des Mods. Hol dir die Wii-U-Fassung.
+its list of files is empty.	Die Dateiliste ist leer.
+the drive may be full	Vielleicht ist das Laufwerk voll
+it is missing	Es fehlt
+it is damaged	Es ist beschädigt
+it is cut short	Es ist unvollständig
+This is an unopened UKMM package. Pick it with Add Mod Folder and it is converted.	Das ist ein ungeöffnetes UKMM-Paket. Wähle es mit „Mod-Ordner hinzufügen“, dann wird es umgewandelt.
+There is nothing to load in it: no content, romfs or aoc folder, no rules.txt and no patch files.	Hier gibt es nichts zu laden: kein Ordner content, romfs oder aoc, keine rules.txt und keine Patch-Dateien.
+Made with BCML. Its notes hold changes of a kind that cannot be read here ({0}). If something is missing, use the mod's normal download.	Mit BCML gemacht. Die Notizen enthalten Änderungen, die hier nicht gelesen werden können ({0}). Fehlt etwas, nimm den normalen Download des Mods.
+made for the Switch version, whose code cannot run here	Für die Switch-Fassung gemacht, deren Code hier nicht läuft
+not an IPS file	Keine IPS-Datei
+the file is cut short	Die Datei ist unvollständig
+address {0} is outside the game	Die Adresse {0} liegt außerhalb des Spiels
+line # does not start with an address	Zeile # beginnt nicht mit einer Adresse
+line # has text without a closing quote	In Zeile # fehlt das schließende Anführungszeichen
+line # has something that is not a byte	In Zeile # steht etwas, das kein Byte ist
+line # has half a byte	In Zeile # steht ein halbes Byte
+it changes only part of an instruction	Es ändert nur einen Teil eines Befehls
+its patch files change nothing	Die Patch-Dateien ändern nichts
+its patches could not be prepared	Die Patches konnten nicht vorbereitet werden
+Move Up	Nach oben
+Move Down	Nach unten
+Folder	Ordner
+Version	Version
+All files	Alle Dateien
+{0} is in the data folder.	{0} liegt im Datenordner.
+The report could not be written.	Der Bericht konnte nicht geschrieben werden.
+Steam was not found on this PC.	Steam wurde auf diesem PC nicht gefunden.
+Sign in to Steam once, then try again.	Melde dich einmal bei Steam an und versuche es dann noch einmal.
+Close Steam first (Steam menu, Exit). It would overwrite the change while it runs.	Schließe Steam zuerst (Menü Steam, Beenden). Sonst überschreibt es die Änderung.
+It is already in your Steam library.	Es ist schon in deiner Steam-Bibliothek.
+Steam's shortcut list has a form this version does not know, so nothing was changed.	Die Steam-Liste hat eine Form, die diese Version nicht kennt. Es wurde nichts geändert.
+Steam's shortcut list could not be backed up, so nothing was changed.	Die Steam-Liste konnte nicht gesichert werden. Es wurde nichts geändert.
+Steam's shortcut list could not be written.	Die Steam-Liste konnte nicht geschrieben werden.
+Steam's shortcut list could not be replaced.	Die Steam-Liste konnte nicht ersetzt werden.
+Added. Start Steam to see it in your library.	Hinzugefügt. Starte Steam, dann steht es in deiner Bibliothek.
+Picture settings chosen for this PC: {a} Change them with F#.	Bildeinstellungen für diesen PC gewählt: {a} Mit F# änderbar.
+{a} at up to # FPS, for {b} and a #x# screen.	{a} bei bis zu # FPS, für {b} und einen Bildschirm mit #x#.
+{a} with DLAA	{a} mit DLAA
+{a} with DLSS	{a} mit DLSS
+this PC	diesen PC
+The game's update (version #) was not found. Choose its folder in Sheikah Builder, or start with --update <folder>.	Das Update des Spiels (Version #) wurde nicht gefunden. Wähle seinen Ordner im Sheikah Builder oder starte mit --update <folder>.
+The game window could not be opened.	Das Spielfenster konnte nicht geöffnet werden.
+Vulkan could not be started. Install the newest driver for your graphics card.	Vulkan konnte nicht gestartet werden. Installiere den neuesten Treiber für deine Grafikkarte.
+Waiting for the game	Warten auf das Spiel
+No frames yet	Noch keine Bilder
+# real	# echt
+# draws	# Zeichenaufrufe
+#% low # FPS	#%-Tief # FPS
+delay #.# ms	Verzögerung #.# ms
+Memory #.# GB	Speicher #.# GB
+Video #.# of #.# GB	Grafik #.# von #.# GB
+Held at # (F#)	Bei # gehalten (F#)
+Dynamic #.#x	Dynamisch #.#x
+target # FPS	Ziel # FPS
+generated frames off, no gain	generierte Bilder aus, kein Gewinn
+Generated frames off, no gain	Generierte Bilder aus, kein Gewinn
+generated frames gain nothing	generierte Bilder bringen nichts
+Generated frames gain nothing	Generierte Bilder bringen nichts
+Health # / #	Leben # / #
+Travelling to {a}	Reiseziel: {a}
+where you were	dein letzter Ort
+those coordinates	die Koordinaten
+the spot	der gewählte Punkt
+Leave:	Verlassen:
+Move:	Bewegen:
+Up, down:	Hoch, runter:
+Fast, slow:	Schnell, langsam:
+Filter:	Filter:
+Hour:	Uhrzeit:
+Picture:	Bild:
+both stick clicks	beide Sticks drücken
+left stick	linker Stick
+d-pad up	Steuerkreuz hoch
+d-pad down	Steuerkreuz runter
+d-pad left, right	Steuerkreuz links, rechts
+add keyframe (#)	Kamerapunkt setzen (#)
+remove keyframe	Kamerapunkt entfernen
+keyframe (#)	Kamerapunkt (#)
+play path (#.#s)	Fahrt abspielen (#.# s)
+play (#.#s)	abspielen (#.# s)
+undo	rückgängig
+clear	alle löschen
+loop (On)	Schleife (An)
+loop (Off)	Schleife (Aus)
+speed	Tempo
+none	keiner
+monochrome	schwarz-weiß
+old photo	altes Foto
+punchy	kräftig
+late sun	Abendsonne
+frost	Frost
+Leave this one	Diesen dalassen
+Drop	Ablegen
+Sort	Sortieren
+No room. Choose what to leave behind.	Kein Platz. Wähle, was du dalässt.
+Hidden Koroks	Versteckte Krogs
+A Korok is near	Ein Krog ist nah
+Looking for Koroks.	Suche nach Krogs.
+Where I am	Wo ich bin
+All places	Alle Orte
+Internal resolution #%	Interne Auflösung #%
+{0}, Internal resolution #%	{0}, interne Auflösung #%
+Highest quality	Höchste Qualität
+Native size	Native Größe
+Highest performance	Höchste Leistung
+FSR # {a}	FSR # {a}
+DLSS {a}	DLSS {a}
+XeSS {a}	XeSS {a}
+Shadows {a}	Schatten {a}
+Draw distance {a}	Sichtweite {a}
+Uncapped	Ohne Grenze
+Frame rate #	Bildrate #
+Frame rate no limit	Bildrate ohne Grenze
+Camera sweep	Kameraschwenk
+#% Low	#%-Tief
+#.#% Low	#.#%-Tief
+Mean ms	Mittel ms
+#% under ms	#% unter ms
+Longest ms	Längstes ms
+Stutters	Ruckler
+Average FPS	FPS im Schnitt
+Peak Video Memory	Grafikspeicher max.
+Place	Ort
+Frames at # FPS or more: #.#%, # to #: #.#%, # to #: #.#%, under #: #.#%	Bilder mit # FPS oder mehr: #.#%, # bis #: #.#%, # bis #: #.#%, unter #: #.#%
+#.# to #.# ms per frame, usually #.# ms.	#.# bis #.# ms pro Bild, meist #.# ms.
+#.# to #.# ms per frame, usually #.# ms. The thin line is the saved run.	#.# bis #.# ms pro Bild, meist #.# ms. Die dünne Linie ist der gemerkte Lauf.
+Speed test	Leistungstest
+Speed test  # / #	Leistungstest  # / #
+Travelling...	Unterwegs...
+Letting it settle...	Kurz warten, bis alles ruhig ist...
+Going back...	Zurück zum Ausgangsort...
+Counting frames...	Bilder werden gezählt...
+Quick	Schnell
+Single	Einzeln
+Current	Aktuell
+Location	Ort
+Stop Benchmark	Leistungstest stoppen
+Stop	Stoppen
+Compare with a saved run	Mit gemerktem Lauf vergleichen
+Replace it	Ersetzen
+Keep this run	Diesen Lauf merken
+Later runs are now compared with this one.	Spätere Läufe werden jetzt mit diesem verglichen.
+Stop comparing	Nicht mehr vergleichen
+Forget it	Vergessen
+Results as text	Ergebnisse als Text
+Copy	Kopieren
+Copied.	Kopiert.
+Results as a table (CSV)	Ergebnisse als Tabelle (CSV)
+Saved {0}	Gespeichert: {0}
+The table could not be saved.	Die Tabelle konnte nicht gespeichert werden.
+Video memory in the game: about #.# of #.# GB. Near the limit: lower the resolution or the shadows if the game stutters.	Grafikspeicher im Spiel: etwa #.# von #.# GB. Fast an der Grenze: Senke Auflösung oder Schatten, wenn das Spiel ruckelt.
+Video memory: #.# of #.# GB. Almost full: lower the resolution or the shadows if the game stutters.	Grafikspeicher: #.# von #.# GB. Fast voll: Senke Auflösung oder Schatten, wenn das Spiel ruckelt.
+Reset amiibo Data	amiibo-Daten zurücksetzen
+The game's amiibo rune finds the figure on the reader. Your dump files are never changed.	Das amiibo-Modul im Spiel findet die Figur auf dem Leser. Deine Dump-Dateien werden nie verändert.
+Series	Reihe
+Placed	Aufgelegt
+Choose	Wählen
+Not found	Nicht gefunden
+Not set up	Nicht eingerichtet
+Update #.#.#	Update #.#.#
+#.# GB in all. The game reads these folders and never changes them.	#.# GB insgesamt. Das Spiel liest diese Ordner und verändert sie nie.
+Change Game Files	Spieldateien ändern
+Open Builder	Builder öffnen
+Uses CPU and GPU	Nutzt CPU und GPU
+Uses CPU	Nutzt CPU
+At the next start	Beim nächsten Start
+Never done	Noch nie
+DSU Server	DSU-Server
+Usually #.#.#.#:#.	Meist #.#.#.#:#.
+Keys and mouse	Tasten und Maus
+The controller's gyro	Der Gyro des Controllers
+The DSU server	Der DSU-Server
+Type help for the list of commands. Items you give stay in your save.	Gib help ein, um alle Befehle zu sehen. Gegebene Gegenstände bleiben im Spielstand.
+Command	Befehl
+English (UK)	Englisch (UK)
+Spanish	Spanisch
+German	Deutsch
+Italian	Italienisch
+Dutch	Niederländisch
+Russian	Russisch
+Japanese	Japanisch
+Mouse #	Maus #
+Key #	Taste #
+Axis #	Achse #
+Button #	Taste #
+Home	Home
+Capture	Aufnahme
+Left Trigger	Linker Trigger
+Right Trigger	Rechter Trigger
+Left Shoulder	Linke Schultertaste
+Right Shoulder	Rechte Schultertaste
+South (bottom)	Süd (unten)
+East (right)	Ost (rechts)
+West (left)	West (links)
+North (top)	Nord (oben)
+Back / Select	Back / Select
+Guide / Home	Guide / Home
+Misc / Capture	Extra / Aufnahme
+Touchpad	Touchpad
+Paddle R#	Paddel R#
+Paddle L#	Paddel L#
+Return	Eingabe
+Backspace	Rücktaste
+CapsLock	Feststelltaste
+Insert	Einfg
+PageUp	Bild auf
+PageDown	Bild ab
+End	Ende
+PrintScreen	Druck
+ScrollLock	Rollen
+Pause	Pause
+Left Alt	Alt links
+Right Alt	Alt rechts
+Right Shift	Umschalt rechts
+Right Ctrl	Strg rechts
+Keypad {a}	Ziffernblock {a}
+Breath of the Wild (Wii U v#.#.#), recompiled to native code. Graphics use Cemu's Latte layer (MPL-#.#) on Vulkan. Not affiliated with Nintendo. NVIDIA DLSS and Reflex are technologies of NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, copyright Intel Corporation, under Intel's XeSS licence. Colour tables from FreshLUTs (CC#). Notices are in THIRD_PARTY_NOTICES.md.	Breath of the Wild (Wii U v#.#.#), in nativen Code übersetzt. Die Grafik nutzt Cemus Latte-Schicht (MPL-#.#) auf Vulkan. Nicht mit Nintendo verbunden. NVIDIA DLSS und Reflex sind Technologien der NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, Copyright Intel Corporation, unter Intels XeSS-Lizenz. Farbtabellen von FreshLUTs (CC#). Hinweise stehen in THIRD_PARTY_NOTICES.md.
+its notes are damaged	Die Notizen darin sind beschädigt
+Preset {0}	Vorgabe {0}
+Protanopia	Protanopie
+Deuteranopia	Deuteranopie
+Tritanopia	Tritanopie
+Esc	Esc
+PgUp PgDn	Bild auf/ab
+Buttons	Tasten
+Key bindings remap keyboard controller	Tastenbelegung ändern Tastatur Controller
+Async shader compile is enabled but not supported by the graphics driver	Asynchrone Shader sind an, aber der Grafiktreiber unterstützt sie nicht
+Cemu will use synchronous compilation which can cause additional stutter	Cemu übersetzt sie synchron, das kann mehr Ruckler geben
+RADV_DEBUG=llvm set automatically to avoid crashing due to a driver bug. If possible update mesa to #.#.# or newer	RADV_DEBUG=llvm wurde automatisch gesetzt, um Abstürze durch einen Treiberfehler zu vermeiden. Aktualisiere mesa wenn möglich auf #.#.# oder neuer

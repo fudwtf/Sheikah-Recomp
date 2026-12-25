@@ -1,0 +1,249 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Sheikah Recomp",
+  "repo": "fudwtf/Sheikah-Recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of Breath of the Wild for Wii U: the base game's folder",
+      "help": "The extracted folder with code, content and meta in it.",
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "code/U-King.rpx" }
+    },
+    {
+      "id": "update",
+      "label": "The v1.5.0 update (v208): its folder",
+      "help": "From the same region as the base game. It also has code, content and meta in it.",
+      "role": "update",
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "code/U-King.rpx" }
+    },
+    {
+      "id": "dlc",
+      "label": "The DLC: its folder",
+      "help": "The Expansion Pass, from the same region as the base game.",
+      "role": "dlc",
+      "optional": true,
+      "formats": [{ "type": "folder" }],
+      "check": { "file": "content/0010/System/AocVersion.txt" }
+    },
+    {
+      "id": "dlss",
+      "label": "NVIDIA DLSS",
+      "role": "runtime",
+      "shared": "nvidia.dlss",
+      "optional": true,
+      "destination": "nvngx_dlss.dll"
+    }
+  ],
+  "prepare": {
+    "program": ["SheikahBuilder.exe", "SheikahRecomp-linux-x86_64.AppImage", "SheikahRecomp"],
+    "args": ["--prepare", "--base={input:game}", "--update={input:update}", "--dlc={input:dlc}"],
+    "label": "Building the game from your copy (15 to 30 minutes)",
+    "done": ["{data}/game/work/build.stamp"]
+  },
+  "start": {
+    "program": ["SheikahRecomp.exe", "SheikahRecomp-linux-x86_64.AppImage", "SheikahRecomp"],
+    "args": ["--play", "--base={input:game}", "--update={input:update}", "--dlc={input:dlc}"]
+  },
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/settings.ini" }] }
+  ],
+  "settings": [
+    {
+      "id": "fullscreen", "label": "Fullscreen", "group": "Graphics",
+      "choices": [
+        { "label": "Off", "set": { "fullscreen": "0" } },
+        { "label": "On", "set": { "fullscreen": "1" } }
+      ],
+      "defaults": { "fullscreen": "0" }
+    },
+    {
+      "id": "fps", "label": "FPS Limit", "group": "Graphics",
+      "help": "The Wii U ran at 30. Game speed stays right at every value.",
+      "choices": [
+        { "label": "30", "set": { "gfx.frame_rate": "30" } },
+        { "label": "60", "set": { "gfx.frame_rate": "60" } },
+        { "label": "72", "set": { "gfx.frame_rate": "72" } },
+        { "label": "80", "set": { "gfx.frame_rate": "80" } },
+        { "label": "90", "set": { "gfx.frame_rate": "90" } },
+        { "label": "120", "set": { "gfx.frame_rate": "120" } },
+        { "label": "144", "set": { "gfx.frame_rate": "144" } },
+        { "label": "165", "set": { "gfx.frame_rate": "165" } },
+        { "label": "240", "set": { "gfx.frame_rate": "240" } },
+        { "label": "360", "set": { "gfx.frame_rate": "360" } },
+        { "label": "Monitor Refresh Rate", "set": { "gfx.frame_rate": "-1" } },
+        { "label": "Off", "set": { "gfx.frame_rate": "0" } }
+      ],
+      "defaults": { "gfx.frame_rate": "60" }
+    },
+    {
+      "id": "vsync", "label": "VSync", "group": "Graphics",
+      "help": "On never tears. Fast has less delay. Adaptive does not hold back late frames.",
+      "choices": [
+        { "label": "On", "set": { "vsync": "1" } },
+        { "label": "Fast", "set": { "vsync": "2" } },
+        { "label": "Adaptive", "set": { "vsync": "3" } },
+        { "label": "Off", "set": { "vsync": "0" } }
+      ],
+      "defaults": { "vsync": "2" }
+    },
+    {
+      "id": "scale", "label": "Resolution Scale", "group": "Graphics",
+      "help": "Size of the world compared with your window. Lower is faster, higher is finer.",
+      "choices": [
+        { "label": "50%", "set": { "gfx.scale": "50" } },
+        { "label": "75%", "set": { "gfx.scale": "75" } },
+        { "label": "100%", "set": { "gfx.scale": "100" } },
+        { "label": "125%", "set": { "gfx.scale": "125" } },
+        { "label": "150%", "set": { "gfx.scale": "150" } },
+        { "label": "200%", "set": { "gfx.scale": "200" } }
+      ],
+      "defaults": { "gfx.scale": "100" }
+    },
+    {
+      "id": "upscaler", "label": "Upscaling", "group": "Graphics",
+      "help": "Renders fewer pixels and rebuilds the rest. DLSS needs a GeForce RTX card. FSR 3 and XeSS need a file from their makers.",
+      "choices": [
+        { "label": "Off", "set": { "gfx.upscaler": "0" } },
+        { "label": "AMD FSR 1", "set": { "gfx.upscaler": "1" } },
+        { "label": "AMD FSR 3", "set": { "gfx.upscaler": "2" } },
+        { "label": "NVIDIA DLSS", "set": { "gfx.upscaler": "3" } },
+        { "label": "Intel XeSS", "set": { "gfx.upscaler": "4" } }
+      ],
+      "defaults": { "gfx.upscaler": "0" }
+    },
+    {
+      "id": "upscale_quality", "label": "Upscaling Quality", "group": "Graphics",
+      "help": "Quality looks best, Performance runs best. Dynamic adjusts itself while you play.",
+      "choices": [
+        { "label": "Ultra Quality", "set": { "gfx.upscale_quality": "0" } },
+        { "label": "Quality", "set": { "gfx.upscale_quality": "1" } },
+        { "label": "Balanced", "set": { "gfx.upscale_quality": "2" } },
+        { "label": "Performance", "set": { "gfx.upscale_quality": "3" } },
+        { "label": "Ultra Performance", "set": { "gfx.upscale_quality": "5" } },
+        { "label": "Native", "set": { "gfx.upscale_quality": "4" } },
+        { "label": "Dynamic", "set": { "gfx.upscale_quality": "6" } }
+      ],
+      "defaults": { "gfx.upscale_quality": "1" }
+    },
+    {
+      "id": "aa", "label": "Anti-Aliasing", "group": "Graphics",
+      "help": "FXAA is what the Wii U uses, SMAA is crisper, TAA is calmer in motion.",
+      "choices": [
+        { "label": "Off", "set": { "gfx.aa": "0" } },
+        { "label": "FXAA", "set": { "gfx.aa": "1" } },
+        { "label": "SMAA", "set": { "gfx.aa": "2" } },
+        { "label": "TAA", "set": { "gfx.aa": "3" } }
+      ],
+      "defaults": { "gfx.aa": "1" }
+    },
+    {
+      "id": "shadows", "label": "Shadow Quality", "group": "Graphics",
+      "choices": [
+        { "label": "Low", "set": { "gfx.shadow_size": "0" } },
+        { "label": "Medium", "set": { "gfx.shadow_size": "1" } },
+        { "label": "High", "set": { "gfx.shadow_size": "2" } },
+        { "label": "Ultra", "set": { "gfx.shadow_size": "3" } },
+        { "label": "Extreme", "set": { "gfx.shadow_size": "4" } }
+      ],
+      "defaults": { "gfx.shadow_size": "1" }
+    },
+    {
+      "id": "draw_distance", "label": "Draw Distance", "group": "Graphics",
+      "help": "How far away plants, rocks, buildings and enemies are still shown.",
+      "choices": [
+        { "label": "Low", "set": { "gfx.draw_distance": "0" } },
+        { "label": "Medium", "set": { "gfx.draw_distance": "1" } },
+        { "label": "High", "set": { "gfx.draw_distance": "2" } },
+        { "label": "Ultra", "set": { "gfx.draw_distance": "3" } },
+        { "label": "Extreme", "set": { "gfx.draw_distance": "4" } }
+      ],
+      "defaults": { "gfx.draw_distance": "1" }
+    },
+    {
+      "id": "fov", "label": "Field of View", "group": "Graphics",
+      "help": "In percent. 100 is the Wii U's.",
+      "slider": { "key": "gfx.fov", "min": 70, "max": 150, "step": 10, "format": "%.0f" },
+      "defaults": { "gfx.fov": "100" }
+    },
+    {
+      "id": "hdr", "label": "HDR", "group": "Graphics",
+      "help": "Auto follows the HDR switch in Windows.",
+      "choices": [
+        { "label": "Auto", "set": { "hdr.mode": "0" } },
+        { "label": "On", "set": { "hdr.mode": "1" } },
+        { "label": "Off", "set": { "hdr.mode": "2" } }
+      ],
+      "defaults": { "hdr.mode": "0" }
+    },
+    {
+      "id": "volume", "label": "Master Volume", "group": "Audio",
+      "help": "In percent. 100 is the Wii U's level.",
+      "slider": { "key": "master_volume", "min": 0, "max": 200, "step": 5, "format": "%.0f" },
+      "defaults": { "master_volume": "100" }
+    },
+    {
+      "id": "music", "label": "Music Volume", "group": "Audio",
+      "slider": { "key": "music_volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" },
+      "defaults": { "music_volume": "100" }
+    },
+    {
+      "id": "rumble", "label": "Rumble", "group": "Controls",
+      "choices": [
+        { "label": "Off", "set": { "rumble": "0" } },
+        { "label": "On", "set": { "rumble": "1" } }
+      ],
+      "defaults": { "rumble": "1" }
+    },
+    {
+      "id": "button_icons", "label": "Button Icons", "group": "Controls",
+      "help": "The buttons the game's prompts show.",
+      "choices": [
+        { "label": "Match Controller", "set": { "button_icons": "6" } },
+        { "label": "Automatic", "set": { "button_icons": "0" } },
+        { "label": "Keyboard", "set": { "button_icons": "1" } },
+        { "label": "Nintendo", "set": { "button_icons": "4" } },
+        { "label": "Xbox", "set": { "button_icons": "2" } },
+        { "label": "PlayStation", "set": { "button_icons": "3" } },
+        { "label": "Steam Deck", "set": { "button_icons": "5" } }
+      ],
+      "defaults": { "button_icons": "6" }
+    },
+    {
+      "id": "invert_mouse", "label": "Invert Mouse Y", "group": "Controls",
+      "choices": [
+        { "label": "Off", "set": { "mouse_invert_y": "0" } },
+        { "label": "On", "set": { "mouse_invert_y": "1" } }
+      ],
+      "defaults": { "mouse_invert_y": "0" }
+    }
+  ],
+  "saves": ["{data}/save", "{data}/profiles", "{data}/settings.ini"],
+  "folders": {
+    "mods": [{ "path": "{data}/mods" }],
+    "logs": [{ "path": "{data}" }],
+    "screenshots": [{ "path": "{data}/screenshots" }]
+  },
+  "actions": [
+    { "id": "mods", "label": "Open Mods Folder", "help": "Each mod has a folder of its own in here.", "open": "mods" },
+    { "id": "screenshots", "label": "Open Screenshots Folder", "open": "screenshots" }
+  ],
+  "mods": {
+    "stores": { "gamebanana": 5866 },
+    "loader": "folder",
+    "starts_with": ["rules.txt", "content", "aoc", "romfs", "patches", "logs", "options", "Actor", "Pack", "Map", "Model", "UI", "Terrain", "Event", "Layout", "Sound"]
+  },
+  "looks": { "graphics": "vulkan" },
+  "system": {
+    "windows": { "version": "10", "graphics": { "vulkan": "1.1" }, "minimum": { "os": "Windows 10 or 11" } },
+    "linux": { "glibc": "2.39", "graphics": { "vulkan": "1.1" }, "minimum": { "os": "Linux with glibc 2.39 or newer (experimental)" } },
+    "minimum": {
+      "cpu": "A processor with AVX2",
+      "cpu_features": ["avx2"],
+      "gpu": "A graphics card with Vulkan"
+    },
+    "notes": "The first setup builds the game on your PC from your own copy. It takes 15 to 30 minutes, about 1 GB of memory per processor thread and about 3 GB of free space."
+  }
+}

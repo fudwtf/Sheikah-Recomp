@@ -1,0 +1,1156 @@
+Loading game...	ゲームを読み込み中...
+Combining mods: # of #	MODを統合中: # / #
+Preparing shaders	シェーダーを準備中
+about # s left	残り約#秒
+Esc or B: play now	EscまたはB: 今すぐ遊ぶ
+Ready	準備完了
+(Default)	(標準)
+About	このソフトについて
+Adding a mod. See Mods in the menu (F#).	MODを追加中です。メニュー(F#)のMODを見てください。
+Archived Saves	保管したセーブ
+Benchmark	速度テスト
+Cancel	キャンセル
+Close Sheikah Recomp?	Sheikah Recompを終了しますか?
+Close it	終了する
+Close the pause menu and the test begins.	ポーズメニューを閉じるとテストが始まります。
+Controller connected:	コントローラー接続:
+Controller disconnected:	コントローラー切断:
+Copy Profile	プロフィールを複製
+Default: {0}	標準: {0}
+Disable All	すべて無効
+Done	完了
+Each profile has its own save and backups. Another one is used when the game loads.	プロフィールごとにセーブとバックアップがあります。切り替えはゲームの読み込み時に反映されます。
+Enable All	すべて有効
+Figures	フィギュア
+Frame rate cap restored	FPS制限を戻しました
+Frame rate held at # FPS (F# to release)	#FPSに固定中(F#で解除)
+Game Files	ゲームファイル
+Gameplay	ゲーム中
+Installed Mods	導入済みMOD
+Key Bindings	キーとボタン
+Link cannot travel right now	今はリンクが移動できません
+Load	読み込む
+Load Now	今すぐ読み込む
+Load a save first	先にセーブを読み込んでください
+Load a save of the same difficulty to open the checkpoint	同じ難易度のセーブを読み込むとチェックポイントが開きます
+Load the game again now? Progress since your last save is lost.	今ゲームを読み込み直しますか?最後のセーブ以降の進行は失われます。
+Load the game again to use:	読み込み直しで反映されるもの:
+Manage Profile	プロフィールの管理
+Mods are made by other people and are not checked here. Back up your saves before you try one, and turn mods off before you report a bug.	MODは第三者が作ったもので、ここでは確認していません。試す前にセーブをバックアップし、不具合を報告する前にMODを無効にしてください。
+Mods that change the same file are combined when the game starts. Where two want different things, the lower one wins.	同じファイルを変えるMODは起動時に統合されます。内容が食い違うときは下のMODが優先です。
+Movement and Camera	移動とカメラ
+Name of a new profile	新しいプロフィール名
+New Profile	新規プロフィール
+No manual saves kept yet.	手動セーブの保管はまだありません。
+No mods yet.	MODはまだありません。
+No saves yet.	セーブはまだありません。
+Nothing found. Try another word, such as shadow, camera or save.	見つかりません。影、カメラ、セーブなど別の言葉を試してください。
+Open	開く
+Photo saved:	写真を保存しました:
+Pick a cell, then press the new key or button. Esc cancels, Delete leaves a key empty.	欄を選び、新しいキーかボタンを押してください。Escで中止、Deleteで空欄にします。
+Pick a setting to see what it does.	項目を選ぶと説明が出ます。
+Picked	選択中
+Press...	入力待ち...
+Profile	プロフィール
+Profiles	プロフィール一覧
+Quit	終了
+Quit Game	ゲームを終了
+Quit the game? Progress since your last save is lost.	ゲームを終了しますか?最後のセーブ以降の進行は失われます。
+Remove	外す
+Rename	名前を変更
+Replaces {0} file of {1}, which cannot be combined.	{1}の{0}ファイルを置き換えます。統合できません。
+Replaces {0} files of {1}, which cannot be combined.	{1}の{0}ファイルを置き換えます。統合できません。
+Reset All Bindings	割り当てをすべて戻す
+Reset Page	このページを戻す
+Restore	復元
+Results	結果
+Results so far (stopped)	途中までの結果(中止)
+Save Slots	セーブスロット
+Screenshot failed	スクリーンショット失敗
+Screenshot saved:	スクリーンショット保存:
+Search figures	フィギュアを検索
+Search settings	設定を検索
+Search settings (Ctrl+F)	設定を検索 (Ctrl+F)
+Shortcuts	ショートカット
+Slot	スロット
+Space	スペース
+Speed test finished. See the Tools page	テスト完了。ツールのページを見てください
+Speed test stopped	テストを中止しました
+The checkpoint could not be read	チェックポイントを読めません
+The chest could not be made	宝箱を作れませんでした
+The game's list of places is not ready yet	場所の一覧がまだ準備できていません
+The map is not ready yet	マップがまだ準備できていません
+The test needs a loaded save with Link in the world.	テストには、リンクがフィールドにいるセーブの読み込みが必要です。
+This one cannot be left behind	これは置いていけません
+To the start screen	スタート画面へ
+Total Play Time	合計プレイ時間
+by {0}	作者: {0}
+close	閉じる
+code patches	コードパッチ
+page	ページ
+reset	戻す
+select	決定
+{0} file combined with {1}.	{0}ファイルを{1}と統合しました。
+{0} files combined with {1}.	{0}ファイルを{1}と統合しました。
+{1} replaces {0} of its files, which cannot be combined.	{1}が{0}ファイルを置き換えます。統合できません。
+Display	画面
+Graphics Preset	画質プリセット
+Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	レイトレーシング以外の画質設定をまとめて変えます。低は非力なPC向け、中はWii U相当、最高と極限は高性能カード向けです。
+Low	低
+Medium	中
+High	高
+Ultra	最高
+Extreme	極限
+Handheld	携帯機
+Custom	カスタム
+Auto-Detect Settings	設定を自動検出
+Picks the graphics preset, anti-aliasing and FPS limit that suit your graphics card, processor and monitor.	グラフィックカード、CPU、モニターに合う画質、アンチエイリアス、FPS制限を選びます。
+Use	使う
+Transparent Menu	半透明メニュー
+On the Graphics page, so you can judge a change right away.	グラフィックのページで、変更をその場で確かめられます。
+Fullscreen	フルスクリーン
+Same as pressing F# or Alt+Enter.	F#またはAlt+Enterと同じです。
+Fullscreen Mode	フルスクリーン方式
+Borderless leaves the monitor alone. Exclusive switches it to the size below.	ボーダーレスはモニターを変えません。専用は下のサイズに切り替えます。
+Automatic	自動
+Borderless	ボーダーレス
+Exclusive	専用
+Monitor	モニター
+Where the game window appears.	ゲームウィンドウを出す場所です。
+Graphics Card	グラフィックカード
+Automatic takes the fastest one in this PC.	自動はこのPCで最速のものを使います。
+Resolution	解像度
+The size of the window, or of the picture in fullscreen.	ウィンドウ、またはフルスクリーン画面の大きさです。
+Ultrawide Support	ウルトラワイド対応
+Fills screens that are not #:# with a wider view. Off adds black bars.	#:#以外の画面を広い視野で埋めます。オフは黒帯が付きます。
+#:# Cutscenes	#:#ムービー
+Shows cutscenes framed at #:#, as they were made.	ムービーを本来の#:#で表示します。
+Field of View	視野角
+Higher shows more around Link; #% is the Wii U's.	大きいほどリンクの周りが広く見えます。#%がWii U相当です。
+FPS Limit	FPS制限
+Frames per second. Game speed stays right at every value.	1秒あたりのフレーム数です。どの値でもゲームの速さは変わりません。
+Monitor Refresh Rate	モニターのリフレッシュレート
+Off	オフ
+On: no tearing. Fast: no tearing, less delay. Adaptive: like On, but late frames are not held back. Off: least delay, may tear.	オン: ズレなし。高速: ズレなしで遅延が少なめ。適応: オンと同じで遅れたフレームを待ちません。オフ: 遅延最小、ズレることがあります。
+On	オン
+Fast	高速
+Adaptive	適応
+FPS Counter	FPS表示
+Same as pressing F#.	F#と同じです。
+Detailed	詳細
+Image Quality	映像品質
+Anti-Aliasing	アンチエイリアス
+Smooths jagged edges. FXAA is what the Wii U uses, SMAA is crisper, TAA is calmer in motion. DLAA is the best and needs a GeForce RTX.	ギザギザをなめらかにします。FXAAはWii Uと同じ、SMAAはくっきり、TAAは動きに強めです。DLAAが最良で、GeForce RTXが必要です。
+Upscaling	アップスケール
+Renders fewer pixels and rebuilds the rest for more FPS. The HUD is not affected.	描く画素を減らして残りを補い、FPSを上げます。HUDには影響しません。
+Upscaling Quality	アップスケール品質
+Quality looks best, Performance runs best. Native rebuilds at full size, for looks only. Dynamic adjusts itself while you play.	品質は最もきれい、パフォーマンスは最も速いです。ネイティブは原寸で画質だけを高めます。動的はプレイ中に自動で調整します。
+Ultra Quality	ウルトラ品質
+Quality	品質
+Balanced	バランス
+Performance	パフォーマンス
+Ultra Performance	ウルトラパフォーマンス
+Native	ネイティブ
+Dynamic	動的
+DLSS Model	DLSSモデル
+The network behind DLSS and DLAA. K has the best picture. J smears less but shimmers more. M and L are newer: sharper at low levels, slower on RTX # and # cards.	DLSSとDLAAのモデルです。Kが最もきれいです。Jは残像が少なく、ちらつきは多めです。MとLは新しく、低い設定でくっきりしますが、RTX #と#では重めです。
+Resolution Scale	解像度スケール
+Size of the world compared with your window. Lower is faster, higher is finer.	ウィンドウに対するフィールドの大きさです。低いほど速く、高いほど細かくなります。
+Sharpening	シャープネス
+Brings out fine detail in the world with AMD CAS.	AMD CASで細部を引き立てます。
+Frame Generation	フレーム生成
+Adds generated frames between the real ones. Controls react slightly later.	本来のフレームの間に生成フレームを加えます。操作の反応は少し遅れます。
+Frame Generation Multiplier	フレーム生成倍率
+#x adds one frame after each real one. #x and #x are for the GeForce RTX # series with DLSS.	#xは本来の1枚ごとに1枚加えます。#xと#xはDLSS使用時のGeForce RTX #シリーズ用です。
+Base FPS Limit	基本FPS制限
+Limit for the frames the game makes itself. Automatic works it out from your FPS limit.	ゲーム自身が描くフレームの上限です。自動はFPS制限から決めます。
+Shortens the time from pressing a button to seeing it.	ボタンを押してから画面に出るまでを短くします。
+On + Boost	オン + Boost
+Async Shaders	非同期シェーダー
+Keeps the game moving when it meets a new effect, which may pop in slightly late once. Off waits for it and hitches.	新しい効果が出ても止まりません。初回だけ少し遅れて出ることがあります。オフは待つため、カクつきます。
+World	フィールド
+Draw Distance	描画距離
+How far away plants, rocks, buildings and enemies are still shown.	草木、岩、建物、敵が見える距離です。
+Medium (Default)	中 (標準)
+Grass	草
+Off leaves the ground bare and saves a lot of work.	オフは地面だけになり、負荷が大きく減ります。
+Distant Grass	遠くの草
+The flat grass beyond the detailed blades.	細かい草の先にある平らな草です。
+Grass Distance	草の距離
+How far from Link grass grows.	リンクの周りに草が生える範囲です。
+Same as Draw Distance	描画距離と同じ
+Stars	星
+Makes the night sky richer.	夜空をより豊かにします。
+Anisotropic Filtering	異方性フィルタリング
+Keeps roads and floors crisp when seen at an angle.	斜めから見た道や床をくっきり保ちます。
+Texture Quality	テクスチャ品質
+Swaps in finer textures sooner.	細かいテクスチャに早く切り替えます。
+Fog	霧
+Haze over far hills. Lower lets you see them better.	遠くの丘にかかるかすみです。低いほどよく見えます。
+Lighting	光
+Shadow Quality	影の品質
+Finer edges on sun shadows. Extreme slows down even fast cards.	太陽の影の縁を細かくします。極限は高速なカードでも重くなります。
+Bloom	ブルーム
+Glow around bright things. #% is the Wii U's amount.	明るい物の周りの光です。#%がWii U相当です。
+Depth of Field	被写界深度
+Softens what is far away.	遠くをぼかします。
+Map Blur	マップのぼかし
+The short blur when you open or zoom the map.	マップを開いたときや拡大時の短いぼかしです。
+Ambient Occlusion	アンビエントオクルージョン
+Gentle darkness where surfaces meet and under leaves.	面が接する所や葉の下をやわらかく暗くします。
+Enhanced Ambient Occlusion	高度なアンビエントオクルージョン
+A second, more detailed pass for grass and small objects.	草や小物のための、より細かい2回目の処理です。
+Contact Shadows	接触影
+Fills in the small shadows that the big shadow map misses.	大きな影の処理から漏れる小さな影を補います。
+Lens Flare	レンズフレア
+Glare when you look toward the sun.	太陽を見たときのまぶしさです。
+Light Shafts	光の筋
+Visible rays between trees and through windows.	木々の間や窓から差す光です。
+Local Lights	周囲の明かり
+Off keeps flames visible but they no longer light their surroundings.	オフでは炎は見えますが、周りを照らしません。
+Tone Mapping	トーンマッピング
+The tone mapping that gives the game its look. Off is harsher.	ゲームらしい見た目を作る処理です。オフは硬い印象になります。
+Ray Tracing	レイトレーシング
+Real light paths for the effects below. Demanding, and needs a card built for it.	下の効果に本物の光の経路を使います。重く、対応カードが必要です。
+RT Shadows	RT 影
+Crisp near the object, softer with distance, like outdoors.	近くはくっきり、遠くはやわらかい、屋外のような影です。
+RT Water Reflections	RT 水面反射
+Lakes and rivers mirror Link and what surrounds them.	湖や川がリンクと周囲を映します。
+RT Surface Reflections	RT 表面反射
+Armour, blades and other shiny things pick up their surroundings.	防具や刃など光る物が周囲を映します。
+RT Global Illumination	RT グローバルイルミネーション
+Sunlit ground and walls pass light and colour on to the shade beside them.	日の当たる地面や壁の光と色が、隣の日陰に届きます。
+RT Off-Screen Reflections	RT 画面外反射
+Reflections can show things you just turned away from. Takes around # MB of video memory.	視界から外れた物も反射に映ります。ビデオメモリを約#MB使います。
+RT Samples	RT サンプル数
+Higher is cleaner and costs more.	多いほどきれいで、重くなります。
+RT Resolution	RT 解像度
+Full uses four times as many rays as Half.	フルはハーフの4倍の光線を使います。
+Half	ハーフ
+Full	フル
+RT Distance	RT 距離
+Past this distance the ordinary shadows and reflections take over.	これより先は通常の影と反射になります。
+Short	短い
+Long	長い
+Colour	色
+Colour Preset	色プリセット
+Fills in the five sliders under it.	下の5つのスライダーを設定します。
+Neutral	ニュートラル
+Sunset	夕焼け
+Moonlight	月明かり
+Vibrant	鮮やか
+Film	フィルム
+Faded	色あせ
+Exposure	露出
+Overall lightness of the world.	フィールド全体の明るさです。
+Contrast	コントラスト
+Saturation	彩度
+All the way down is black and white.	最小で白黒になります。
+Temperature	色温度
+Left for colder blue, right for warmer orange.	左は冷たい青、右は暖かいオレンジです。
+Tint	色合い
+Left for green, right for pink.	左は緑、右はピンクです。
+A colour table that recolours the picture. Yours go in the luts folder as .cube or .png.	画面の色を変える表です。自分の.cubeや.pngはlutsフォルダーに入れます。
+None	なし
+Frost	霜
+Shore	海辺
+LUT Strength	LUTの強さ
+Mix between the plain and the recoloured picture.	元の画面と色を変えた画面の混ぜ具合です。
+LUT Folder	LUTフォルダー
+Put your .cube and .png files here. They are listed right away.	.cubeと.pngをここに入れると、すぐ一覧に出ます。
+Colour Blind Mode	色覚サポート
+Moves problem colours apart so they are easier to tell from each other.	見分けにくい色を離して、区別しやすくします。
+Colour Blind Strength	色覚サポートの強さ
+How far those colours are moved.	色をどれだけ動かすかです。
+Auto follows the HDR switch in Windows.	自動はWindowsのHDR設定に従います。
+Auto	自動
+HDR Preset	HDRプリセット
+Three sets of the values below. Off is the plain picture.	下の値の組が3つあります。オフは通常の画面です。
+Preset #	プリセット#
+Save HDR Preset	HDRプリセットを保存
+Stores the values below in the preset you chose last.	下の値を最後に選んだプリセットに保存します。
+Save	保存
+HDR Tone Mapping	HDRトーンマッピング
+How bright light is squeezed onto your screen. Extended holds more detail and colour in it than the game does.	強い光を画面に収める方法です。拡張はゲームより細部と色を残します。
+Original	オリジナル
+Extended	拡張
+Peak Brightness	ピーク輝度
+Set this to your monitor's peak brightness.	モニターのピーク輝度に合わせます。
+Game Brightness	ゲームの明るさ
+Level of plain white in the world.	フィールドの標準的な白の明るさです。
+HUD Brightness	HUDの明るさ
+Level of plain white in menus and on the HUD.	メニューとHUDの標準的な白の明るさです。
+SDR Gamma	SDRガンマ
+Makes dark areas look as deep as on an ordinary screen.	暗い部分を通常の画面と同じ深さにします。
+Colour Gamut	色域
+BT.# allows stronger colours than BT.#.	BT.#はBT.#より強い色を出せます。
+Highlights	ハイライト
+#% is neutral.	#%が標準です。
+Shadows	シャドウ
+Highlight Saturation	ハイライトの彩度
+Flare Reduction	白っぽさの軽減
+Deepens washed-out dark places. #% changes nothing.	白っぽい暗部を引き締めます。#%で変化なしです。
+Hue Correction	色相補正
+Pulls the tint of bright colours back toward the normal picture.	明るい色の色合いを通常の画面に近づけます。
+Highlight Blowout	ハイライトの白飛び
+How much very bright colours bleach out, as they do without HDR.	とても明るい色が白くなる度合いです。HDRなしの見た目に近づきます。
+SDR Blend	SDRブレンド
+Below this level the picture is the normal one.	この明るさより下は通常の画面になります。
+Original Colour Grading	元の色調
+How strongly the game's colour styling is applied.	ゲームの色調をどれだけ強く使うかです。
+HDR Bloom	HDRブルーム
+Strength of the glow around bright things while HDR is on.	HDR時の、明るい物の周りの光の強さです。
+Volume	音量
+Master Volume	全体の音量
+Everything together. #% is the Wii U's level.	すべての音です。#%がWii U相当です。
+Sensor Volume	センサーの音量
+How loud the Sheikah Sensor is.	シーカーセンサーの音の大きさです。
+Music Volume	音楽の音量
+Only the music, not effects or voices.	音楽だけです。効果音と声は変わりません。
+Audio Output	音声出力
+Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	聞く機器を選びます。#.#はWindows側の設定も必要です。#Dヘッドホンはどのヘッドホンでも使えます。
+Stereo	ステレオ
+#.# surround	#.#サラウンド
+#D headphones	#Dヘッドホン
+Reverb	残響
+Echoes inside shrines, caves and halls.	祠、洞窟、広間での響きです。
+Movie Audio	ムービーの音
+Off plays the recorded movies silently.	オフは録画ムービーを無音で流します。
+Mute in Background	バックグラウンドで消音
+No sound while you use another program.	他のソフトの使用中は音を出しません。
+Controller	コントローラー
+Rumble	振動
+The controller shakes along with the action.	動きに合わせてコントローラーが振動します。
+Rumble Strength	振動の強さ
+#% is normal.	#%が標準です。
+Free Camera Shortcut	フリーカメラの操作
+Click both sticks together to turn the free camera on and off. Home on the keyboard always does. While it is on, F# or d-pad up changes the filter, [ and ] or d-pad left and right the hour, F# or d-pad down saves a picture.	両スティックを同時に押すとフリーカメラを切り替えます。キーボードのHomeはいつでも使えます。使用中はF#か十字上でフィルター、[ と ] か十字左右で時刻、F#か十字下で写真を保存します。
+Guide Button Menu	Guideボタンでメニュー
+The Guide button opens this menu. Turn it off if Steam's menu opens at the same time. F# and holding - and + still open this menu.	Guideボタンでこのメニューを開きます。Steamのメニューも同時に開くときはオフにしてください。F#や - と + の長押しでも開きます。
+Background Input	バックグラウンド入力
+Keep playing by controller while you use another window.	別のウィンドウの使用中もコントローラーで遊べます。
+Disable Keyboard	キーボードを無効化
+Only the F keys still respond.	Fキーだけが反応します。
+D-Pad Movement	十字ボタンで移動
+The d-pad steers Link as well as the stick.	十字ボタンでもスティックと同じように動けます。
+Menu Wraparound	メニューのループ
+Going past the end of a game menu brings you to its other side.	ゲームのメニューの端を越えると反対側に移ります。
+Xbox Menu Controls	Xbox式メニュー操作
+For this menu only: confirm at the bottom, back on the right, as on Xbox.	このメニューだけ、下で決定、右で戻るにします。
+Dynamic Button Prompts	ボタン表示の連動
+On-screen prompts change with the buttons you assign.	画面のボタン表示が割り当てに合わせて変わります。
+Button Icons	ボタンアイコン
+The buttons the game's prompts show. Automatic: Nintendo buttons for every controller, keys for the keyboard. Match Controller: the buttons printed on yours.	ゲームが表示するボタンです。自動: コントローラーは任天堂のボタン、キーボードはキー。コントローラーに合わせる: 手元の刻印どおり。
+Match Controller	コントローラーに合わせる
+Keyboard	キーボード
+Button Layout	ボタン配置
+Where the four face buttons sit on the HUD diamond. Automatic: follows your bindings.	HUDのひし形での4つのボタンの位置です。自動は割り当てに従います。
+Swap A/B	A/Bを入れ替え
+Swap X/Y	X/Yを入れ替え
+Sticks	スティック
+Left Stick Deadzone	左スティックの遊び
+The dead zone. More stops Link from drifting by himself.	デッドゾーンです。大きくするとリンクが勝手に動きません。
+Right Stick Deadzone	右スティックの遊び
+The dead zone. More stops the camera from drifting by itself.	デッドゾーンです。大きくするとカメラが勝手に動きません。
+Right Stick Rotation	右スティックの回転
+Corrects a right stick that is mounted sideways.	横向きに付いた右スティックを補正します。
+# degrees clockwise	時計回りに#度
+# degrees	#度
+# degrees counter-clockwise	反時計回りに#度
+Right Stick Debounce	右スティックの戻り対策
+In menus, letting go of the stick no longer flips a page back.	メニューでスティックを離しても、ページが戻りません。
+Camera Speed Override	カメラ速度の上書き
+Sets your own right stick speed, beyond the game's fastest setting.	右スティックの速さを、ゲームの上限を超えて決められます。
+Horizontal Camera Speed	カメラの横の速さ
+Vertical Camera Speed	カメラの縦の速さ
+Mouse	マウス
+Mouse Look	マウス視点
+F# releases the pointer, and so does holding Left Alt.	F#または左Altの長押しでポインターを放します。
+Mouse Sensitivity	マウス感度
+The camera turns exactly as far as the mouse moves, at any frame rate.	どのFPSでも、マウスの動きどおりにカメラが回ります。
+Vertical Mouse Sensitivity	マウスの縦感度
+Compared with the speed above.	上の速さとの比率です。
+Aiming Mouse Sensitivity	照準中のマウス感度
+With the bow drawn, compared with the speed above.	弓を引いているときの、上の速さとの比率です。
+Invert Mouse Y	マウスの上下反転
+Leaves the stick as it is.	スティックはそのままです。
+Mouse Bow Controls	マウスで弓
+Right button draws, left button shoots. The shield then needs another key.	右ボタンで引き、左ボタンで放ちます。盾には別のキーが必要です。
+Mouse in Menus	メニューでマウス
+Point and click in the inventory, map and talks. When off, you use the movement keys there.	ポーチ、マップ、会話をマウスで操作します。オフの場合は移動キーを使います。
+Motion	モーション
+Motion Source	モーションの入力元
+What supplies motion for aiming and tilting. DSU is for apps like BetterJoy and DS#Windows.	照準と傾け操作に使うものです。DSUはBetterJoyやDS#Windowsなどのアプリ用です。
+DSU address	DSUアドレス
+Motion Device	モーション機器
+What is sending motion at the moment.	今モーションを送っている機器です。
+Gyro Sensitivity	ジャイロ感度
+Aim movement per controller movement.	コントローラーの動きに対する照準の動きです。
+Vertical Gyro Sensitivity	ジャイロの縦感度
+Invert Gyro	ジャイロ反転
+Reverses the chosen direction.	選んだ方向を逆にします。
+Vertical	縦
+Horizontal	横
+Both	両方
+Gyro Roll	ジャイロのロール
+Rolling the controller like a wheel counts as turning it.	ハンドルのように傾けると、向きを変える操作になります。
+Keyboard Shrine Tilt	キーボードで傾け操作
+The tilt keys stand in for the gyro at tilting shrine devices.	傾け用キーが、祠の仕掛けでジャイロの代わりになります。
+Mouse Shrine Tilt	マウスで傾け操作
+Hold the tilt key and drag to turn a tilting device.	傾けキーを押しながらドラッグすると仕掛けが回ります。
+Stick Shrine Tilt Speed	スティックの傾け速度
+For controllers without a gyro.	ジャイロのないコントローラー用です。
+Invert Stick Shrine Tilt	スティックの傾け反転
+Reverses the chosen direction for tilting devices.	傾ける仕掛けで、選んだ方向を逆にします。
+Game Options	ゲーム設定
+Invert Camera Y	カメラ上下反転
+Push up to look down, like flight controls. Works for stick and mouse.	上に倒すと下を見ます。スティックとマウスの両方に効きます。
+Invert Camera X	カメラ左右反転
+Push left to look right. Works for stick and mouse.	左に倒すと右を見ます。スティックとマウスの両方に効きます。
+Camera Speed	カメラ速度
+Speed of the camera on the right stick.	右スティックでのカメラの速さです。
+Slowest	最も遅い
+Slow	遅い
+Normal	ふつう
+Fastest	最も速い
+Swap Jump Button	ジャンプボタン変更
+Swaps jump and cancel.	ジャンプとキャンセルを入れ替えます。
+Motion Aiming	モーション照準
+Move the controller to fine-tune bow and rune aim. Needs a controller with a gyro.	コントローラーを動かして弓やアイテムの照準を微調整します。ジャイロが必要です。
+Lock Minimap to North	ミニマップを北に固定
+The minimap no longer spins with the camera.	ミニマップがカメラと一緒に回りません。
+HUD Mode	HUDモード
+Minimal drops the minimap, clock, weather, temperature and noise meter.	最小はミニマップ、時計、天気、気温、音の表示を消します。
+Pro	プロ
+Text Box Style	会話枠のスタイル
+Solid is easier to read over a busy scene.	不透明は背景がにぎやかでも読みやすいです。
+Transparent	半透明
+Solid	不透明
+amiibo Rune	amiiboアイテム
+Shows the amiibo rune next to the other runes.	amiiboアイテムを他と並べて表示します。
+Furigana	ふりがな
+Small kana above kanji in Japanese text.	日本語の漢字の上に小さなかなを付けます。
+Reset Game Options	ゲーム設定を戻す
+Puts this section back to how the game ships.	この項目をゲームの初期状態に戻します。
+General	全般
+Skip Title Screen	タイトル画面を飛ばす
+Skips the title screen when the game opens. Press anything to stay on the title.	起動時のタイトル画面を飛ばします。何か押すと残ります。
+Text Speed	文字の速さ
+How quickly lines are written out when someone talks.	会話の文字が出る速さです。
+Instant	瞬時
+Fast Warp	高速ワープ
+Leaves out the dissolve before the loading screen when you warp.	ワープ時のロード前の消える演出を省きます。
+Ultrawide HUD	ウルトラワイドHUD
+On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	横長や縦長の画面で、ハートやマップを本当の隅に置きます。
+HUD Scale	HUDの大きさ
+Grows or shrinks everything drawn over the world. Off hides it all.	フィールドの上の表示を拡大、縮小します。オフですべて隠します。
+Dynamic HUD	自動HUD
+Fades the HUD away while you roam and brings it back for # seconds after a hit.	探索中はHUDを隠し、攻撃を受けると#秒間表示します。
+Menu Cursor Speed	カーソル速度
+Cursor speed on the inventory, map and system screens.	ポーチ、マップ、システム画面のカーソルの速さです。
+HD Text	HD文字
+Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	文字を大きくきれいに描き直します。元の字とは少し違います。
+HD Menu Icons	HDメニューアイコン
+Redraws menu frames and icons larger and cleaner for big screens.	メニューの枠とアイコンを大きくきれいに描き直します。
+HUD Elements	HUDの要素
+Hearts	ハート
+The heart row at the top left.	左上のハートの列です。
+Stamina Wheel	がんばりゲージ
+The green wheel beside Link.	リンクの横の緑の輪です。
+Champion Abilities	英傑の能力
+The small icons below the hearts.	ハートの下の小さなアイコンです。
+Minimap	ミニマップ
+The round map. The full map always works.	丸い地図です。全体マップはいつでも使えます。
+Sensors	センサー
+The gauges around the minimap: sensor, noise, temperature, forecast and time.	ミニマップ周りの、センサー、音、気温、天気、時刻です。
+Enemy Health Bars	敵の体力ゲージ
+The bar above an enemy you fight.	戦っている敵の上のゲージです。
+Enemy Alerts	敵の警戒表示
+The ? and ! when an enemy hears or sees Link.	敵がリンクに気づいたときの ? と ! です。
+Button Prompts	ボタンの案内
+Hints such as Talk or Climb down.	「話す」や「降りる」などの案内です。
+Master Mode Icon	マスターモードの印
+The mark beside the hearts in Master Mode.	マスターモードでハートの横に出る印です。
+Keep Crouch After Camera	撮影後もしゃがむ
+If Link was crouching when you opened the Camera rune, he still is when you close it.	しゃがんだままウツシエを開いたら、閉じた後もしゃがんでいます。
+Day Length	一日の長さ
+Real minutes from one sunrise to the next. The Wii U takes #.	日の出から次の日の出までの実時間(分)です。Wii Uは#分です。
+# minutes	#分
+Mirror Mode	ミラーモード
+East becomes west. Controls flip along; menus and text do not.	東が西になります。操作も反転し、メニューと文字は変わりません。
+Rain Frequency	雨の頻度
+How likely rain is in places that get rain. Weather set by the story is left alone.	雨が降る地域での降りやすさです。物語の天気は変わりません。
+Never	なし
+Always	いつも
+Storm Frequency	雷雨の頻度
+How likely thunderstorms are in places that get them.	雷雨のある地域での起こりやすさです。
+Rain Intensity	雨の強さ
+Shifts rain toward drizzle or downpour. Does not touch thunderstorms.	小雨から大雨まで変えます。雷雨には影響しません。
+Light	弱い
+Heavy	強い
+Equipment	装備
+Equip Full Sets	一式まとめて装備
+Pick one piece of armour and Link changes into all matching pieces you have. Hold lock-on for just the one.	防具を1つ選ぶと、持っている同じ一式に着替えます。注目を押しながらなら1つだけです。
+Quick Menu Sorting	クイックメニューの整頓
+Press Y while choosing a weapon, bow or shield to put them in order.	武器、弓、盾の選択中にYを押すと並べ替えます。
+Quick Menu Drop	クイックメニューで捨てる
+Press X while choosing gear to throw it away. B leaves without swapping.	選択中にXを押すと装備を捨てます。Bは変えずに閉じます。
+Chest Item Swap	宝箱で交換
+With a full pouch, pick something to trade for what is in the chest.	ポーチが一杯のとき、宝箱の中身と交換する物を選べます。
+Ground Item Swap	地面で交換
+With a full pouch, pick something to trade for the gear on the ground.	ポーチが一杯のとき、落ちている装備と交換する物を選べます。
+Show Durability	耐久値を表示
+Shows the remaining uses on every weapon, bow and shield.	武器、弓、盾の残り使用回数を出します。
+Show Map Completion	マップ達成率を表示
+The game normally hides this number until Ganon is beaten.	通常はガノンを倒すまで隠れている数字です。
+Language	言語
+Text Language	文字の言語
+Limited to what your game files contain.	ゲームファイルに入っている言語だけです。
+English	英語
+Spanish (Latin America)	スペイン語 (中南米)
+French (Canada)	フランス語 (カナダ)
+Voice Language	音声の言語
+Limited to the voice files you have.	手元の音声ファイルだけです。
+Same as Text	文字と同じ
+French	フランス語
+Accessibility	アクセシビリティ
+Text Size	文字の大きさ
+Enlarges speech and sign boxes together with their words.	会話や看板の枠を文字ごと大きくします。
+Menu Scale	メニューの大きさ
+Also changes the notes this program shows.	このソフトのお知らせの大きさも変わります。
+Remember Last Page	最後のページを記憶
+Off always starts on the first page.	オフは常に最初のページから始めます。
+Information	情報
+Enemy Health Numbers	敵の体力の数値
+A counter for the enemy in front of you.	目の前の敵の残り体力です。
+Link Health Numbers	リンクの体力の数値
+Counted in quarter hearts.	ハートの4分の1を1と数えます。
+Korok Sensor	コログセンサー
+Lets you set the Sheikah Sensor to Koroks you have not met.	シーカーセンサーを、まだ会っていないコログに合わせられます。
+Toggle Controls	切り替え操作
+Toggle ZL	ZLを切り替えに
+Shield and lock-on: one press raises it, another lowers it.	盾と注目: 1回で構え、もう1回で下ろします。
+Toggle ZR	ZRを切り替えに
+Bow: one press draws, another fires.	弓: 1回で引き、もう1回で放ちます。
+Toggle Sprint	ダッシュを切り替えに
+One press keeps Link running until he stops or you press again.	1回押すと、止まるかもう一度押すまで走ります。
+Crouch While Guarding	ガード中のしゃがみ
+What the crouch button does behind a raised shield. Hold asks for a longer press.	盾を構えている間のしゃがみボタンの動作です。長押しは長めに押す必要があります。
+Hold	長押し
+Scope While Guarding	ガード中の望遠鏡
+What the scope button does behind a raised shield. Hold asks for a longer press.	盾を構えている間の望遠鏡ボタンの動作です。長押しは長めに押す必要があります。
+Infinite Hearts	ハート無限
+Link takes no damage. Your number of hearts stays the same.	ダメージを受けません。ハートの数は変わりません。
+Infinite Stamina	がんばり無限
+Climb, swim and run without using stamina.	疲れずに登り、泳ぎ、走れます。
+Infinite Arrows	矢無限
+Shooting does not use up arrows.	撃っても矢が減りません。
+Arrow Draw Speed	弓を引く速さ
+How fast Link draws the bow.	リンクが弓を引く速さです。
+Disable Bow	弓を無効化
+#x (Default)	#x (標準)
+Durability	耐久力
+How long weapons, bows and shields last. Burning and throwing them still breaks them.	武器、弓、盾のもちです。燃えたり投げたりすると壊れます。
+One Hit	一撃
+x# (Default)	x# (標準)
+Unbreakable	壊れない
+Infinite Urbosa's Fury	ウルボザの怒り無限
+Use it as often as you like, once you have the ability.	能力を得た後は、何度でも使えます。
+Infinite Revali's Gale	リーバルの猛り無限
+Infinite Daruk's Protection	ダルケルの護り無限
+Infinite Mipha's Grace	ミファーの祈り無限
+Motorcycle	バイク
+Infinite Motorcycle Energy	バイクの燃料無限
+The Master Cycle Zero never runs out of fuel.	マスターバイク零式の燃料が切れません。
+Spawn Motorcycle in All Regions	全地域でバイクを召喚
+Also call the Master Cycle Zero in the Gerudo Desert and in Eldin.	ゲルド砂漠とオルディンでもマスターバイク零式を呼べます。
+Other	その他
+Infinite amiibo	amiibo無限
+Scan the same amiibo more than once a day.	同じamiiboを1日に何度も読み込めます。
+# Map Stamps Limit	マップのスタンプ上限#
+Raises the limit of # stamps on the map. The original game may refuse a save that holds more than #.	スタンプの上限#個を増やします。元のゲームは#個を超えるセーブを読めないことがあります。
+Master Mode Options	マスターモードの設定
+#-Hit-Kill Protection	#撃死の防止
+Strong attacks leave Link a sliver of health, as in Normal Mode.	強い攻撃でも、ノーマルモードのように体力が少し残ります。
+No Ganon Stun Lock	ガノンの連続気絶なし
+Ganon cannot be stunned over and over.	ガノンを何度も気絶させられません。
+Health Regeneration	敵の体力回復
+Enemies heal when you leave them alone.	放っておくと敵が回復します。
+Randomized Guardian Fire Timing	ガーディアンの発射をばらつかせる
+Guardians vary the moment they fire.	ガーディアンの撃つ間合いが変わります。
+#.#x Damage Multiplier	#.#倍ダメージ
+Who hits Link harder in Master Mode. Bosses includes Tests of Strength.	マスターモードで攻撃が強くなる相手です。ボスには力の試練を含みます。
+Bosses (Default)	ボス (標準)
+All Enemies	すべての敵
+Disabled	無効
+Shorter Enemy Notice	敵が早く気づく
+Enemies notice Link sooner.	敵がリンクに早く気づきます。
+Prevent Random Spawns	偶然の出現を防ぐ
+Prevent Yiga Clan Spawns	イーガ団を防ぐ
+Yiga members no longer appear at random.	イーガ団が偶然現れなくなります。
+Prevent Skeleton Spawns	骸骨を防ぐ
+Stalkoblins, Stalmoblins and Stalizalfos no longer rise at night.	スタルボコブリン、スタルモリブリン、スタルリザルフォスが夜に出なくなります。
+Prevent Keese Spawns	キースを防ぐ
+Keese no longer appear at random.	キースが偶然現れなくなります。
+Prevent Chuchu Spawns	チュチュを防ぐ
+Chuchus no longer appear at random.	チュチュが偶然現れなくなります。
+Prevent Octorok Spawns	オクタロックを防ぐ
+Octoroks no longer appear at random.	オクタロックが偶然現れなくなります。
+Prevent Lizalfos Spawns	リザルフォスを防ぐ
+Lizalfos no longer appear at random.	リザルフォスが偶然現れなくなります。
+Prevent Animal Spawns	動物を防ぐ
+Animals, insects and fish no longer appear at random.	動物、虫、魚が偶然現れなくなります。
+Save Data	セーブデータ
+Create Backup	バックアップを作成
+Copies the save folder.	セーブフォルダーをコピーします。
+Back up	作成
+Automatic Backups	自動バックアップ
+One at every start of the game. The last # stay.	起動のたびに1つ作り、最新の#個を残します。
+Archive Manual Saves	手動セーブを保管
+Each save you make yourself is archived instead of overwritten. Autosaves are not.	自分でしたセーブを上書きせずに保管します。オートセーブは対象外です。
+Show Archived Saves	保管したセーブを表示
+Lists the archived ones next to the normal slots.	通常のスロットと並べて表示します。
+Import Save	セーブを取り込む
+Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	CemuのセーブフォルダーかSaveMiiのデータを選びます。今のセーブは先にバックアップされます。ゲームの読み込み時に入れ替わります。
+Choose folder...	フォルダーを選択...
+Export Save	セーブを書き出す
+Copies your save to a folder, laid out for Cemu and SaveMii.	CemuとSaveMii用の形でフォルダーにコピーします。
+Save Folder	セーブフォルダー
+Opens the folder with your save files.	セーブファイルのフォルダーを開きます。
+Custom Save Folder	セーブ先の変更
+Keeps the saves of the Main profile in a folder of your choice, such as one on another drive. A save already in that folder is loaded. Your saves are not moved.	メインのセーブを、別のドライブなど好きなフォルダーに置きます。そこにセーブがあれば読み込みます。今のセーブは移動しません。
+Reset Save Folder	セーブ先を戻す
+Goes back to the save folder inside the data folder.	データフォルダー内のセーブフォルダーに戻します。
+Reset	戻す
+Backup Folder	バックアップフォルダー
+Opens the folder with your backups.	バックアップのフォルダーを開きます。
+Memory	メモリ
+Extended Memory	拡張メモリ
+Gives the game about # GB of memory instead of its own # GB, for HD textures, big mods and long draw distances. Automatic turns it on with # GB of RAM or more.	ゲームが使えるメモリを約#GBにします(本来は#GB)。HDテクスチャ、大きなMOD、長い描画距離向けです。自動はRAM #GB以上で有効です。
+Add Mods	MODの追加
+Add Mod	MODを追加
+A zip, #z, rar or bnp file. You can also drop a file or folder on the game window.	zip、#z、rar、bnpファイルです。ゲーム画面にファイルやフォルダーを落としても追加できます。
+Choose file...	ファイルを選択...
+Download UKMM File	UKMMファイルをダウンロード
+Downloads the file named above from github.com and then adds the mod. It is kept for the next UKMM package.	上のファイルをgithub.comからダウンロードし、MODを追加します。次のUKMMパッケージ用に残します。
+Download	ダウンロード
+Add Mod Folder	MODフォルダーを追加
+For mods you have already unpacked. The folder is copied.	展開済みのMOD用です。フォルダーをコピーします。
+Mods Folder	MODフォルダー
+One folder per mod. Game files go in content, DLC files in aoc. .ips and .pchtxt patches and code mods made for Cemu work as they are.	MODごとに1フォルダーです。ゲームのファイルはcontent、DLCはaocに入れます。.ipsと.pchtxtのパッチやCemu用のコードMODもそのまま動きます。
+Refresh Mods	MODを再読み込み
+For mods you put in the folder yourself. The list is read again.	自分でフォルダーに入れたMOD用です。一覧を読み直します。
+Refresh	再読み込み
+Console	コンソール
+The key below Esc opens it in the game. Type help for the commands.	ゲーム中にEscの下のキーで開きます。helpでコマンド一覧が出ます。
+Map App Server	マップアプリ用サーバー
+Programs on this PC can follow Link's position. Read-only, and closed to other devices.	このPCのソフトがリンクの位置を読めます。読み取り専用で、他の機器には開きません。
+Add to Steam	Steamに追加
+Puts the game in your Steam library. Close Steam first. Steam's own list is backed up.	Steamライブラリにゲームを加えます。先にSteamを閉じてください。Steamの一覧はバックアップされます。
+Add	追加
+Create Bug Report	不具合レポートを作成
+Makes a zip with the log, your settings and your PC's details for a bug report. Your saves and game files are not in it.	ログ、設定、PCの情報をzipにまとめます。セーブとゲームファイルは入りません。
+Create	作成
+Screenshots Folder	スクリーンショットフォルダー
+Pictures from F# and the free camera.	F#とフリーカメラの写真です。
+Data Folder	データフォルダー
+Settings, saves, screenshots, shader cache and log.	設定、セーブ、写真、シェーダーキャッシュ、ログです。
+Hide Loading Screen	ロード画面を隠す
+Shows the game now.	今すぐゲームを表示します。
+Hide now	隠す
+Start Screen	スタート画面
+Show Start Screen	スタート画面を表示
+Off starts the game directly.	オフはゲームを直接始めます。
+Start Screen Background	スタート画面の背景
+The picture behind the start screen and while the game loads, from the next start. A splash.png or splash.jpg of yours in the data folder always comes first.	スタート画面とロード中の画像です。次の起動から変わります。データフォルダーに自分のsplash.pngかsplash.jpgがあれば、それを優先します。
+Random Screenshot	ランダムな写真
+Last Save	最後のセーブ
+Loading Screen Picture	ロード画面の画像
+Off keeps the loading screen plain.	オフは無地のロード画面にします。
+Shaders	シェーダー
+Precompile Shaders	シェーダーを事前に準備
+At a start when some are missing, translates and compiles every shader of the game, so none stutters the first time it is drawn.	起動時に足りないシェーダーをすべて作り、初めて出る効果でカクつかないようにします。
+Rebuild Shaders	シェーダーを作り直す
+Makes every shader again at the next start. Use it if the picture has shader errors.	次の起動時にすべて作り直します。映像が乱れるときに使います。
+Graphics	グラフィック
+Audio	サウンド
+Controls	操作
+Game	ゲーム
+Cheats	チート
+Saves	セーブ
+Tools	ツール
+Button to finished picture: #.# ms.	ボタンから画面表示まで: #.# ms。
+Action	操作内容
+Key	キー
+Second key	第2キー
+Second button	第2ボタン
+Interact	調べる
+A (right)	A (右)
+Jump	ジャンプ
+X (top)	X (上)
+Attack	攻撃
+Mouse Left	マウス左
+Y (left)	Y (左)
+Shield Bash	盾アタック
+Lower Shield	盾を下ろす
+Left Shift	左Shift
+B (bottom)	B (下)
+Hop	ステップ
+Dodge	回避
+Sprint	ダッシュ
+Shield / Lock On	盾 / 注目
+Mouse Right	マウス右
+Scope	望遠鏡
+Mouse Middle	マウス中央
+Right Stick Click	右スティック押し込み
+Crouch	しゃがむ
+Left Ctrl	左Ctrl
+Left Stick Click	左スティック押し込み
+Bow	弓
+Paraglider	パラセール
+Dismount	降りる
+Spur Horse	馬を走らせる
+Soothe Horse	馬をなだめる
+Throw Weapon	武器を投げる
+Take Photo	写真を撮る
+Aim Rune	アイテムの照準
+Use Rune	アイテムを使う
+Whistle	口笛
+Down	下
+D-Pad Down	十字ボタン下
+Swim Spin	泳ぎ攻撃
+Throw Distance	投げる距離
+Motorcycle Accelerate	バイク: 加速
+Motorcycle Brake	バイク: ブレーキ
+Motorcycle Jump	バイク: ジャンプ
+Inventory	ポーチ
++ (Plus)	+ (プラス)
+Map	マップ
+- (Minus)	- (マイナス)
+Select Rune	アイテムを選ぶ
+Up	上
+D-Pad Up	十字ボタン上
+Select Shield	盾を選ぶ
+Left	左
+D-Pad Left	十字ボタン左
+Select Weapon	武器を選ぶ
+Right	右
+D-Pad Right	十字ボタン右
+Magnesis Pull	マグネキャッチ: 引き寄せ
+Confirm	決定
+Hero's Path	足跡モード
+Sort / Sensor	整頓 / センサー
+Tab Left	左のタブ
+Tab Right	右のタブ
+Tab Left #	左のタブ#
+Tab Right #	右のタブ#
+Zoom	ズーム
+Previous Category	前のカテゴリー
+Next Category	次のカテゴリー
+Previous Weapon	前の武器
+Wheel Up	ホイール上
+Next Weapon	次の武器
+Wheel Down	ホイール下
+Move Forward	前へ
+Move Backward	後ろへ
+Move Left	左へ
+Move Right	右へ
+Look Up	上を見る
+Look Down	下を見る
+Look Left	左を見る
+Look Right	右を見る
+Walk	歩く
+Mouse Tilt (Hold)	マウスで傾ける (長押し)
+Tilt Forward	前に傾ける
+Tilt Backward	後ろに傾ける
+Tilt Left	左に傾ける
+Tilt Right	右に傾ける
+Twist Left	左にひねる
+Twist Right	右にひねる
+Reset Tilt	傾きを戻す
+Current amiibo	現在のamiibo
+amiibo Folder	amiiboフォルダー
+No figure dumps yet. Put your own dumps (.bin) in the amiibo folder, then choose one here.	フィギュアのデータがまだありません。自分のデータ(.bin)をamiiboフォルダーに入れて、ここで選んでください。
+This amiibo dump could not be read	このamiiboデータを読み込めませんでした
+Cheat	チート
+Main	メイン
+Profile Folder	プロフィールフォルダー
+Backups	バックアップ
+No backups yet.	バックアップはまだありません。
+# h # min	#時間#分
+# DLC files	DLCファイル#個
+# value in them is also changed by a mod above. This mod's are used.	#個の値は上のMODも変えています。このMODの値を使います。
+# DLC file	DLCファイル#個
+# values in them are also changed by a mod above. This mod's are used.	#個の値は上のMODも変えています。このMODの値を使います。
+Do it again	作り直す
+Done: # shaders, #-#-#	完了: シェーダー#個、#-#-#
+Open folder	フォルダーを開く
+Counting the files...	ファイルを数えています...
+Locations	場所
+All	すべて
+Duration	時間
+Warm-Up	準備時間
+Unlimited FPS	FPS無制限
+Rotate Camera	カメラを回す
+Start Benchmark	テスト開始
+Start	開始
+F#, Guide, or hold - and +	F#、Guide、- と + の長押し
+This menu	このメニュー
+Home, or both sticks	Home、または両スティック
+Free camera	フリーカメラ
+Toggle mouse capture	マウスの固定を切り替え
+FPS counter	FPS表示
+# FPS lock	#FPSに固定
+Screenshot	スクリーンショット
+Left Alt (hold)	左Alt (長押し)
+Free the mouse	マウスを放す
+Uses GPU	GPUを使用
+Menus	メニュー
+# game file	ゲームファイル#個
+# game files	ゲームファイル#個
+# files	#ファイル
+Delete	削除
+Yes, delete it	はい、削除します
+Menu Language	メニューの言語
+The language of this menu and its notes.	このメニューとお知らせの言語です。
+Play	プレイ
+Settings	設定
+Resume	再開
+Back	戻る
+Mods	MOD
+Video memory with these settings: #.# of #.# GB	この設定でのビデオメモリ: #.# / #.# GB
+Video memory in the game: about #.# of #.# GB	ゲーム中のビデオメモリ: 約#.# / #.# GB
+Note	メモ
+Nothing to back up yet.	バックアップするものがまだありません。
+Companion apps cannot connect: port # is in use	連携アプリが接続できません: ポート#は使用中です
+Preparing graphics	グラフィックを準備中
+Files of the DLC are missing. The game can stay on a loading screen. Copy the DLC folder again.	DLCのファイルが足りません。ロード画面から進まなくなることがあります。DLCのフォルダーをもう一度コピーしてください。
+The game could not be saved. Another program may be using the save file.	セーブできませんでした。ほかのプログラムがファイルを使用している可能性があります。
+Del	Del
+Enter	Enter
+Escape	Escape
+about # min left	残り約#分
+The save folder {0} is missing. Your saves in the default folder are used.	セーブフォルダー{0}が見つかりません。標準フォルダーのセーブを使います。
+Nothing can be written in that folder. Pick another one.	そのフォルダーには書き込めません。別のフォルダーを選んでください。
+The folder has no save yet. The game starts a new one there when it loads.	そのフォルダーにはまだセーブがありません。ゲームの読み込み時に新しく始まります。
+The save in that folder is used when the game loads.	ゲームの読み込み時に、そのフォルダーのセーブを使います。
+The default folder is used when the game loads.	ゲームの読み込み時に、標準フォルダーを使います。
+There is no save to export yet.	書き出せるセーブがまだありません。
+Could not export the save: {0}	セーブを書き出せませんでした: {0}
+Exported to {0}. For Cemu, copy its user folder over mlc#/usr/save/#/#c#/user.	{0}に書き出しました。Cemuで使うには、中のuserフォルダーをmlc#/usr/save/#/#c#/userに上書きコピーします。
+No Breath of the Wild save found there. Pick the folder that holds # (Cemu: mlc#/usr/save/#/#c#/user).	Breath of the Wildのセーブが見つかりません。#が入っているフォルダーを選んでください (Cemu: mlc#/usr/save/#/#c#/user)。
+Could not copy the save.	セーブをコピーできませんでした。
+Could not copy the save: {0}	セーブをコピーできませんでした: {0}
+Save imported. It replaces the current one the next time Sheikah Recomp starts (the current save is backed up first).	セーブを取り込みました。次にSheikah Recompを起動したときに今のセーブと入れ替わります (今のセーブは先にバックアップされます)。
+Imported save is in place. The previous save was backed up.	取り込んだセーブに入れ替えました。前のセーブはバックアップしました。
+Backed up as {0}.	{0}としてバックアップしました。
+The backup from {0} is used when the game loads. The save you have now is backed up first.	ゲームの読み込み時に{0}のバックアップを使います。今のセーブは先にバックアップされます。
+manual	手動
+before import	取り込み前
+That name is taken or cannot be used.	その名前は使用中か、使えない名前です。
+Made {0}. It is used when the game loads.	{0}を作りました。ゲームの読み込み時に使われます。
+Type the new name above first. It must not be taken.	先に上の欄に新しい名前を入力してください。使用中の名前は使えません。
+{0} is now called {1}.	{0}の名前を{1}に変えました。
+This deletes the saves and backups of {0}. They go to the Recycle Bin.	{0}のセーブとバックアップを削除します。ごみ箱に移動します。
+{0} is in the Recycle Bin.	{0}をごみ箱に移動しました。
+{0} is in the Trash.	{0}をごみ箱に移動しました。
+{0} could not be deleted.	{0}を削除できませんでした。
+Remove {0}? It goes to the Recycle Bin.	{0}を外しますか? ごみ箱に移動します。
+{0} could not be removed. The game may be using it: turn the mod off, load the game again, then try once more.	{0}を外せませんでした。ゲームが使用中かもしれません。MODをオフにし、ゲームを読み込み直してからもう一度試してください。
+Choose a checkpoint, then load any save of the same difficulty: the checkpoint opens in its place. Your slots stay as they are.	チェックポイントを選び、同じ難易度のセーブを読み込むと、代わりにチェックポイントが開きます。スロットはそのまま残ります。
+Now open Continue on the title screen or System, Load in the game, and pick any save.	タイトル画面の「つづきから」か、ゲーム中のシステムのロードを開き、どれかセーブを選んでください。
+Slot #	スロット#
+Master Mode	マスターモード
+Autosave	オートセーブ
+graphics card	グラフィックカード
+extended memory	拡張メモリ
+mods	MOD
+text language	文字の言語
+voice language	音声の言語
+imported save	取り込んだセーブ
+save profile	プロフィール
+save folder	セーブフォルダー
+# x #  (display)	# x #  (画面)
+# x #  (#:#, display)	# x #  (#:#, 画面)
+This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	このモニターでは今HDRを使えません。先にWindowsのディスプレイ設定でHDRをオンにしてください。
+This graphics card cannot do ray tracing.	このグラフィックカードはレイトレーシングに対応していません。
+Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	レイトレーシングは重く、中級のカードではFPSが約半分になります。遅いときはここでオフにしてください。
+Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	レイトレーシングがオンなのでFPSが下がります。遅いときはスタート画面でオフにしてください。
+DLAA is off. {a}	DLAAはオフです。{a}
+This upscaler is off. {a}	このアップスケールはオフです。{a}
+It is off. {a}	オフです。{a}
+AMD FSR # runs instead. {a}	代わりにAMD FSR #を使います。{a}
+Dynamic upscaling turned this off, because it did not raise the FPS here.	ここではFPSが上がらないため、動的アップスケールがオフにしました。
+This does not raise the FPS here. Dynamic upscaling would turn it off.	ここではFPSが上がりません。動的アップスケールならオフにします。
+Your graphics card or driver does not offer it.	お使いのグラフィックカードかドライバーが対応していません。
+This graphics card or driver does not support it ({0}).	このグラフィックカードかドライバーは対応していません ({0})。
+The driver did not say what it needs ({0}).	必要なものをドライバーから取得できませんでした ({0})。
+The driver has no {0}.	ドライバーに{0}がありません。
+The driver lacks something it needs ({0}).	ドライバーに必要なものが足りません ({0})。
+{0} is not beside the game.	ゲームと同じ場所に{0}がありません。
+{0} is not the expected version.	{0}のバージョンが違います。
+It needs a GeForce RTX card.	GeForce RTXのカードが必要です。
+The NVIDIA driver has no DLSS support files.	NVIDIAドライバーにDLSS用のファイルがありません。
+The NVIDIA driver is too old for it.	NVIDIAドライバーが古すぎます。
+It could not start ({0}).	開始できませんでした ({0})。
+It could not start at this size ({0}).	このサイズでは開始できませんでした ({0})。
+It stopped working ({0}).	動作が止まりました ({0})。
+The driver refused it.	ドライバーに拒否されました。
+The driver refused it ({0}).	ドライバーに拒否されました ({0})。
+FSR # could not start (#).	FSR #を開始できませんでした (#)。
+FSR # frame generation could not start (#).	FSR #のフレーム生成を開始できませんでした (#)。
+FSR # stopped working (#).	FSR #の動作が止まりました (#)。
+This build was made without it.	このビルドには含まれていません。
+{0} is a UKMM package. Opening one takes a # KB file that is part of UKMM. It is downloaded once, from UKMM's page on GitHub, if you allow it.	{0}はUKMMパッケージです。開くにはUKMMに含まれる#KBのファイルが必要です。許可すると、GitHubのUKMMのページから一度だけダウンロードします。
+{0} was not added: {a}	{0}を追加できませんでした: {a}
+Adding {0}...	{0}を追加しています...
+Added {0}. It is used when the game loads.	{0}を追加しました。ゲームの読み込み時に使われます。
+Converting {0}: #%	{0}を変換中: #%
+it is a UKMM package, and converting it takes your game files, which were not found.	UKMMパッケージです。変換にはゲームファイルが必要ですが、見つかりませんでした。
+most of its files are of a kind that cannot be read here.	ほとんどのファイルが、ここでは読めない種類です。
+# of its files could not be converted. The log names them.	#個のファイルを変換できませんでした。ログに名前があります。
+the mods folder cannot be written to.	MODフォルダーに書き込めません。
+this folder is already in the mods folder.	このフォルダーはすでにMODフォルダーにあります。
+it could not be copied, the drive may be full.	コピーできませんでした。ドライブに空きがないかもしれません。
+there is nothing in it that this game can load.	このゲームで読み込めるものが入っていません。
+it could not be moved into the mods folder.	MODフォルダーに移動できませんでした。
+it could not be unpacked.	展開できませんでした。
+it could not be unpacked	展開できませんでした
+it could not be unpacked. It may be damaged or have a password. Unpack it yourself and add the folder.	展開できませんでした。壊れているか、パスワード付きかもしれません。自分で展開してフォルダーを追加してください。
+the program bsdtar was not found. Install it (libarchive), or unpack the mod yourself and add the folder.	bsdtarというプログラムが見つかりません。インストールする(libarchive)か、MODを自分で展開してフォルダーを追加してください。
+Windows is too old to unpack it. Unpack it yourself and add the folder.	Windowsが古いため展開できません。自分で展開してフォルダーを追加してください。
+Windows could not unpack it. It may be damaged, have a password, or be a kind this Windows cannot read. Unpack it yourself and add the folder.	Windowsで展開できませんでした。壊れているか、パスワード付きか、このWindowsで読めない種類かもしれません。自分で展開してフォルダーを追加してください。
+UKMM's file could not be downloaded. Check your internet connection.	UKMMのファイルをダウンロードできませんでした。インターネット接続を確かめてください。
+The download was not complete or not the right file. Try again.	ダウンロードが途中で切れたか、違うファイルでした。もう一度試してください。
+UKMM's file could not be saved, the drive may be full.	UKMMのファイルを保存できませんでした。ドライブに空きがないかもしれません。
+this is the mod's Switch version. Get its Wii U version.	これはMODのSwitch版です。Wii U版を入手してください。
+This is the mod's Switch version. Get its Wii U version.	これはMODのSwitch版です。Wii U版を入手してください。
+its list of files is empty.	ファイルの一覧が空です。
+the drive may be full	ドライブに空きがないかもしれません
+it is missing	ファイルがありません
+it is damaged	壊れています
+it is cut short	途中で切れています
+This is an unopened UKMM package. Pick it with Add Mod Folder and it is converted.	開いていないUKMMパッケージです。「MODフォルダーを追加」で選ぶと変換されます。
+There is nothing to load in it: no content, romfs or aoc folder, no rules.txt and no patch files.	読み込めるものがありません。content、romfs、aocのフォルダーも、rules.txtもパッチのファイルもありません。
+Made with BCML. Its notes hold changes of a kind that cannot be read here ({0}). If something is missing, use the mod's normal download.	BCMLで作られたMODです。ここでは読めない種類の変更が含まれています ({0})。足りないものがあれば、MODの通常版をダウンロードしてください。
+made for the Switch version, whose code cannot run here	Switch版用に作られていて、そのコードはここでは動きません
+not an IPS file	IPSファイルではありません
+the file is cut short	ファイルが途中で切れています
+address {0} is outside the game	アドレス{0}はゲームの範囲外です
+line # does not start with an address	#行目がアドレスで始まっていません
+line # has text without a closing quote	#行目の文字列に閉じる引用符がありません
+line # has something that is not a byte	#行目にバイトではないものがあります
+line # has half a byte	#行目のバイトが半分しかありません
+it changes only part of an instruction	命令の一部しか変えていません
+its patch files change nothing	パッチのファイルは何も変えていません
+its patches could not be prepared	パッチを準備できませんでした
+Move Up	上へ
+Move Down	下へ
+Folder	フォルダー
+Version	バージョン
+All files	すべてのファイル
+{0} is in the data folder.	{0}をデータフォルダーに保存しました。
+The report could not be written.	レポートを書き込めませんでした。
+Steam was not found on this PC.	このPCにSteamが見つかりません。
+Sign in to Steam once, then try again.	一度Steamにサインインしてから、もう一度試してください。
+Close Steam first (Steam menu, Exit). It would overwrite the change while it runs.	先にSteamを閉じてください (Steamメニューの終了)。起動したままだと変更が上書きされます。
+It is already in your Steam library.	すでにSteamライブラリにあります。
+Steam's shortcut list has a form this version does not know, so nothing was changed.	Steamのショートカット一覧がこのバージョンの知らない形式のため、何も変更しませんでした。
+Steam's shortcut list could not be backed up, so nothing was changed.	Steamのショートカット一覧をバックアップできなかったため、何も変更しませんでした。
+Steam's shortcut list could not be written.	Steamのショートカット一覧を書き込めませんでした。
+Steam's shortcut list could not be replaced.	Steamのショートカット一覧を置き換えられませんでした。
+Added. Start Steam to see it in your library.	追加しました。Steamを起動するとライブラリに表示されます。
+Picture settings chosen for this PC: {a} Change them with F#.	このPC向けの画質を選びました: {a} F#で変更できます。
+{a} at up to # FPS, for {b} and a #x# screen.	{a}で最大#FPS。{b}と#x#の画面向けです。
+{a} with DLAA	{a}とDLAA
+{a} with DLSS	{a}とDLSS
+this PC	このPC
+The game's update (version #) was not found. Choose its folder in Sheikah Builder, or start with --update <folder>.	ゲームの更新データ (バージョン#) が見つかりません。Sheikah Builderでフォルダーを選ぶか、--update <folder>を付けて起動してください。
+The game window could not be opened.	ゲームのウィンドウを開けませんでした。
+Vulkan could not be started. Install the newest driver for your graphics card.	Vulkanを開始できませんでした。グラフィックカードの最新ドライバーをインストールしてください。
+Waiting for the game	ゲームを待っています
+No frames yet	まだフレームがありません
+# real	実際#
+# draws	描画#
+#% low # FPS	下位#% #FPS
+delay #.# ms	遅延#.# ms
+Memory #.# GB	メモリ#.# GB
+Video #.# of #.# GB	ビデオ#.# / #.# GB
+Held at # (F#)	#に固定 (F#)
+Dynamic #.#x	動的#.#x
+target # FPS	目標#FPS
+generated frames off, no gain	生成フレームはオフ、効果なし
+Generated frames off, no gain	生成フレームはオフ、効果なし
+generated frames gain nothing	生成フレームの効果なし
+Generated frames gain nothing	生成フレームの効果なし
+Health # / #	体力 # / #
+Travelling to {a}	移動先: {a}
+where you were	元の場所
+those coordinates	指定の座標
+the spot	選んだ地点
+Leave:	終了:
+Move:	移動:
+Up, down:	上、下:
+Fast, slow:	速く、遅く:
+Filter:	フィルター:
+Hour:	時刻:
+Picture:	撮影:
+both stick clicks	両スティック押し込み
+left stick	左スティック
+d-pad up	十字ボタン上
+d-pad down	十字ボタン下
+d-pad left, right	十字ボタン左、右
+add keyframe (#)	キーフレームを追加 (#)
+remove keyframe	キーフレームを削除
+keyframe (#)	キーフレーム (#)
+play path (#.#s)	経路を再生 (#.#秒)
+play (#.#s)	再生 (#.#秒)
+undo	元に戻す
+clear	すべて消去
+loop (On)	ループ (オン)
+loop (Off)	ループ (オフ)
+speed	速さ
+none	なし
+monochrome	モノクロ
+old photo	古い写真
+punchy	くっきり
+late sun	夕日
+frost	霜
+Leave this one	これを置いていく
+Drop	置く
+Sort	整頓
+No room. Choose what to leave behind.	空きがありません。置いていくものを選んでください。
+Hidden Koroks	かくれたコログ
+A Korok is near	近くにコログがいる
+Looking for Koroks.	コログを探しています。
+Where I am	今いる場所
+All places	すべての場所
+Internal resolution #%	内部解像度#%
+{0}, Internal resolution #%	{0}、内部解像度#%
+Highest quality	最高品質
+Native size	ネイティブサイズ
+Highest performance	最高パフォーマンス
+FSR # {a}	FSR # {a}
+DLSS {a}	DLSS {a}
+XeSS {a}	XeSS {a}
+Shadows {a}	影 {a}
+Draw distance {a}	描画距離 {a}
+Uncapped	制限なし
+Frame rate #	FPS #
+Frame rate no limit	FPS制限なし
+Camera sweep	カメラ回転
+#% Low	下位#%
+#.#% Low	下位#.#%
+Mean ms	平均ms
+#% under ms	#%がこのms未満
+Longest ms	最長ms
+Stutters	カクつき
+Average FPS	平均FPS
+Peak Video Memory	最大ビデオメモリ
+Place	場所
+Frames at # FPS or more: #.#%, # to #: #.#%, # to #: #.#%, under #: #.#%	#FPS以上のフレーム: #.#%、#～#: #.#%、#～#: #.#%、#未満: #.#%
+#.# to #.# ms per frame, usually #.# ms.	1フレーム#.#～#.# ms、普段は#.# ms。
+#.# to #.# ms per frame, usually #.# ms. The thin line is the saved run.	1フレーム#.#～#.# ms、普段は#.# ms。細い線は保存したテストです。
+Speed test	速度テスト
+Speed test  # / #	速度テスト  # / #
+Travelling...	移動しています...
+Letting it settle...	落ち着くのを待っています...
+Going back...	元の場所に戻っています...
+Counting frames...	フレームを数えています...
+Quick	クイック
+Single	1か所
+Current	現在地
+Location	場所
+Stop Benchmark	テストを中止
+Stop	中止
+Compare with a saved run	保存したテストと比べる
+Replace it	置き換える
+Keep this run	このテストを保存
+Later runs are now compared with this one.	これからのテストはこれと比べます。
+Stop comparing	比較をやめる
+Forget it	忘れる
+Results as text	結果をテキストで
+Copy	コピー
+Copied.	コピーしました。
+Results as a table (CSV)	結果を表で (CSV)
+Saved {0}	保存しました: {0}
+The table could not be saved.	表を保存できませんでした。
+Video memory in the game: about #.# of #.# GB. Near the limit: lower the resolution or the shadows if the game stutters.	ゲーム中のビデオメモリ: 約#.# / #.# GB。上限に近いです。カクつくときは解像度か影を下げてください。
+Video memory: #.# of #.# GB. Almost full: lower the resolution or the shadows if the game stutters.	ビデオメモリ: #.# / #.# GB。ほぼいっぱいです。カクつくときは解像度か影を下げてください。
+Reset amiibo Data	amiiboのデータを戻す
+The game's amiibo rune finds the figure on the reader. Your dump files are never changed.	ゲームのamiiboアイテムがリーダーの上のフィギュアを見つけます。データのファイルは変更されません。
+Series	シリーズ
+Placed	置いています
+Choose	選ぶ
+Not found	見つかりません
+Not set up	未設定
+Update #.#.#	更新データ#.#.#
+#.# GB in all. The game reads these folders and never changes them.	合計#.# GB。ゲームはこれらのフォルダーを読むだけで、変更しません。
+Change Game Files	ゲームファイルを変更
+Open Builder	Builderを開く
+Uses CPU and GPU	CPUとGPUを使用
+Uses CPU	CPUを使用
+At the next start	次の起動時
+Never done	まだしていません
+DSU Server	DSUサーバー
+Usually #.#.#.#:#.	普通は#.#.#.#:#です。
+Keys and mouse	キーとマウス
+The controller's gyro	コントローラーのジャイロ
+The DSU server	DSUサーバー
+Type help for the list of commands. Items you give stay in your save.	helpと入力するとコマンドの一覧が出ます。出したアイテムはセーブに残ります。
+Command	コマンド
+English (UK)	英語 (イギリス)
+Spanish	スペイン語
+German	ドイツ語
+Italian	イタリア語
+Dutch	オランダ語
+Russian	ロシア語
+Japanese	日本語
+Mouse #	マウス#
+Key #	キー#
+Axis #	軸#
+Button #	ボタン#
+Home	Home
+Capture	キャプチャー
+Left Trigger	左トリガー
+Right Trigger	右トリガー
+Left Shoulder	左ショルダー
+Right Shoulder	右ショルダー
+South (bottom)	南 (下)
+East (right)	東 (右)
+West (left)	西 (左)
+North (top)	北 (上)
+Back / Select	Back / Select
+Guide / Home	Guide / Home
+Misc / Capture	その他 / キャプチャー
+Touchpad	タッチパッド
+Paddle R#	パドルR#
+Paddle L#	パドルL#
+Return	Enter
+Backspace	Backspace
+CapsLock	Caps Lock
+Insert	Insert
+PageUp	Page Up
+PageDown	Page Down
+End	End
+PrintScreen	Print Screen
+ScrollLock	Scroll Lock
+Pause	Pause
+Left Alt	左Alt
+Right Alt	右Alt
+Right Shift	右Shift
+Right Ctrl	右Ctrl
+Keypad {a}	テンキー{a}
+Breath of the Wild (Wii U v#.#.#), recompiled to native code. Graphics use Cemu's Latte layer (MPL-#.#) on Vulkan. Not affiliated with Nintendo. NVIDIA DLSS and Reflex are technologies of NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, copyright Intel Corporation, under Intel's XeSS licence. Colour tables from FreshLUTs (CC#). Notices are in THIRD_PARTY_NOTICES.md.	Breath of the Wild (Wii U v#.#.#) をネイティブコードに再コンパイルしたものです。描画はVulkan上でCemuのLatteレイヤー (MPL-#.#) を使います。任天堂とは関係ありません。NVIDIA DLSSとReflexはNVIDIA Corporationの技術です。AMD FidelityFX (MIT)。Intel XeSS、著作権Intel Corporation、IntelのXeSSライセンスに基づきます。カラーテーブルはFreshLUTs (CC#)。告知はTHIRD_PARTY_NOTICES.mdにあります。
+its notes are damaged	メモのデータが壊れています
+Preset {0}	プリセット{0}
+Protanopia	1型 (赤)
+Deuteranopia	2型 (緑)
+Tritanopia	3型 (青)
+Esc	Esc
+PgUp PgDn	PgUp PgDn
+Buttons	ボタン
+Key bindings remap keyboard controller	キー割り当て 変更 キーボード コントローラー
+Async shader compile is enabled but not supported by the graphics driver	非同期シェーダーはオンですが、グラフィックドライバーが対応していません
+Cemu will use synchronous compilation which can cause additional stutter	Cemuは同期でコンパイルするため、カクつきが増えることがあります
+RADV_DEBUG=llvm set automatically to avoid crashing due to a driver bug. If possible update mesa to #.#.# or newer	ドライバーの不具合による強制終了を防ぐため、RADV_DEBUG=llvmを自動で設定しました。できればmesaを#.#.#以降に更新してください

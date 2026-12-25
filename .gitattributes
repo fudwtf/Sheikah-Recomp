@@ -1,0 +1,4 @@
+*.patch -text
+*.seed binary
+*.profdata binary
+*.cube -text

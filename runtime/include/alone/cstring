@@ -1,0 +1,6 @@
+#pragma once
+#include <stddef.h>
+extern "C" {
+void* memcpy(void* __restrict to, const void* __restrict from, size_t size);
+void* memset(void* to, int value, size_t size);
+}

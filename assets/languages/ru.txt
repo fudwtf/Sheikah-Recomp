@@ -1,0 +1,1156 @@
+Loading game...	Загрузка игры...
+Combining mods: # of #	Объединение модов: # из #
+Preparing shaders	Подготовка шейдеров
+about # s left	осталось около # с
+Esc or B: play now	Esc или B: играть сейчас
+Ready	Готово
+(Default)	(по умолчанию)
+About	О программе
+Adding a mod. See Mods in the menu (F#).	Мод добавляется. См. раздел «Моды» в меню (F#).
+Archived Saves	Архив сохранений
+Benchmark	Тест скорости
+Cancel	Отмена
+Close Sheikah Recomp?	Закрыть Sheikah Recomp?
+Close it	Закрыть
+Close the pause menu and the test begins.	Закройте меню паузы, и тест начнётся.
+Controller connected:	Контроллер подключён:
+Controller disconnected:	Контроллер отключён:
+Copy Profile	Копировать профиль
+Default: {0}	По умолчанию: {0}
+Disable All	Выключить все
+Done	Готово
+Each profile has its own save and backups. Another one is used when the game loads.	У каждого профиля свои сохранения и копии. Другой профиль действует после загрузки игры.
+Enable All	Включить все
+Figures	Фигурки
+Frame rate cap restored	Предел FPS восстановлен
+Frame rate held at # FPS (F# to release)	Частота удерживается на # FPS (F# — отпустить)
+Game Files	Файлы игры
+Gameplay	В игре
+Installed Mods	Установленные моды
+Key Bindings	Клавиши и кнопки
+Link cannot travel right now	Линк сейчас не может переместиться
+Load	Загрузить
+Load Now	Загрузить сейчас
+Load a save first	Сначала загрузите сохранение
+Load a save of the same difficulty to open the checkpoint	Загрузите сохранение той же сложности, чтобы открыть контрольную точку
+Load the game again now? Progress since your last save is lost.	Загрузить игру заново? Всё после последнего сохранения будет потеряно.
+Load the game again to use:	Загрузите игру заново, чтобы применить:
+Manage Profile	Управление профилем
+Mods are made by other people and are not checked here. Back up your saves before you try one, and turn mods off before you report a bug.	Моды делают другие люди, здесь их не проверяют. Скопируйте сохранения перед пробой и выключите моды, прежде чем сообщать об ошибке.
+Mods that change the same file are combined when the game starts. Where two want different things, the lower one wins.	Моды, меняющие один файл, объединяются при запуске. Если они спорят, побеждает нижний.
+Movement and Camera	Движение и камера
+Name of a new profile	Имя нового профиля
+New Profile	Новый профиль
+No manual saves kept yet.	Ручных сохранений пока нет.
+No mods yet.	Модов пока нет.
+No saves yet.	Сохранений пока нет.
+Nothing found. Try another word, such as shadow, camera or save.	Ничего не найдено. Попробуйте другое слово: тень, камера, сохранение.
+Open	Открыть
+Photo saved:	Фото сохранено:
+Pick a cell, then press the new key or button. Esc cancels, Delete leaves a key empty.	Выберите ячейку и нажмите новую клавишу или кнопку. Esc отменяет, Delete оставляет пустой.
+Pick a setting to see what it does.	Выберите настройку, чтобы узнать, что она делает.
+Picked	Выбрано
+Press...	Нажмите...
+Profile	Профиль
+Profiles	Профили
+Quit	Выход
+Quit Game	Выйти из игры
+Quit the game? Progress since your last save is lost.	Выйти из игры? Всё после последнего сохранения будет потеряно.
+Remove	Убрать
+Rename	Переименовать
+Replaces {0} file of {1}, which cannot be combined.	Заменяет {0} файл мода {1}, объединить нельзя.
+Replaces {0} files of {1}, which cannot be combined.	Заменяет файлов: {0}, мод {1}, объединить нельзя.
+Reset All Bindings	Сбросить управление
+Reset Page	Сбросить страницу
+Restore	Восстановить
+Results	Результаты
+Results so far (stopped)	Результаты на данный момент (остановлено)
+Save Slots	Ячейки сохранений
+Screenshot failed	Снимок не удался
+Screenshot saved:	Снимок сохранён:
+Search figures	Поиск фигурок
+Search settings	Поиск настроек
+Search settings (Ctrl+F)	Поиск настроек (Ctrl+F)
+Shortcuts	Горячие клавиши
+Slot	Ячейка
+Space	Пробел
+Speed test finished. See the Tools page	Тест завершён. См. страницу «Инструменты»
+Speed test stopped	Тест остановлен
+The checkpoint could not be read	Контрольная точка не читается
+The chest could not be made	Не удалось создать сундук
+The game's list of places is not ready yet	Список мест ещё не готов
+The map is not ready yet	Карта ещё не готова
+The test needs a loaded save with Link in the world.	Для теста нужно загруженное сохранение с Линком в мире.
+This one cannot be left behind	Это нельзя оставить
+To the start screen	На начальный экран
+Total Play Time	Общее время игры
+by {0}	автор: {0}
+close	закрыть
+code patches	патчи кода
+page	страница
+reset	сброс
+select	выбрать
+{0} file combined with {1}.	{0} файл объединён с {1}.
+{0} files combined with {1}.	Объединено файлов: {0}, с модом {1}.
+{1} replaces {0} of its files, which cannot be combined.	{1} заменяет его файлов: {0}, объединить нельзя.
+Display	Экран
+Graphics Preset	Набор графики
+Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Меняет сразу все настройки графики на этой странице, кроме трассировки лучей. Низкий — для слабых ПК, Средний — как на Wii U, Ультра и Экстрим требуют мощной карты.
+Low	Низкий
+Medium	Средний
+High	Высокий
+Ultra	Ультра
+Extreme	Экстрим
+Handheld	Портативный
+Custom	Свой
+Auto-Detect Settings	Подобрать настройки
+Picks the graphics preset, anti-aliasing and FPS limit that suit your graphics card, processor and monitor.	Подбирает набор графики, сглаживание и предел FPS под вашу видеокарту, процессор и монитор.
+Use	Применить
+Transparent Menu	Прозрачное меню
+On the Graphics page, so you can judge a change right away.	На странице «Графика», чтобы сразу видеть изменения.
+Fullscreen	Полный экран
+Same as pressing F# or Alt+Enter.	То же, что F# или Alt+Enter.
+Fullscreen Mode	Режим полного экрана
+Borderless leaves the monitor alone. Exclusive switches it to the size below.	Без рамки не трогает монитор. Исключительный переключает его на размер ниже.
+Automatic	Авто
+Borderless	Без рамки
+Exclusive	Исключительный
+Monitor	Монитор
+Where the game window appears.	Где появляется окно игры.
+Graphics Card	Видеокарта
+Automatic takes the fastest one in this PC.	Авто выбирает самую быструю в этом ПК.
+Resolution	Разрешение
+The size of the window, or of the picture in fullscreen.	Размер окна или картинки на полном экране.
+Ultrawide Support	Сверхширокий экран
+Fills screens that are not #:# with a wider view. Off adds black bars.	Заполняет экраны не #:# более широким видом. Выкл. добавляет чёрные полосы.
+#:# Cutscenes	Ролики в #:#
+Shows cutscenes framed at #:#, as they were made.	Показывает ролики в кадре #:#, как задумано.
+Field of View	Угол обзора
+Higher shows more around Link; #% is the Wii U's.	Больше — видно больше вокруг Линка; #% как на Wii U.
+FPS Limit	Предел FPS
+Frames per second. Game speed stays right at every value.	Кадров в секунду. Скорость игры верна при любом значении.
+Monitor Refresh Rate	Частота монитора
+Off	Выкл.
+On: no tearing. Fast: no tearing, less delay. Adaptive: like On, but late frames are not held back. Off: least delay, may tear.	Вкл.: без разрывов. Быстро: без разрывов, меньше задержка. Адаптивно: как Вкл., но поздние кадры не задерживаются. Выкл.: минимальная задержка, возможны разрывы.
+On	Вкл.
+Fast	Быстро
+Adaptive	Адаптивно
+FPS Counter	Счётчик FPS
+Same as pressing F#.	То же, что F#.
+Detailed	Подробно
+Image Quality	Качество картинки
+Anti-Aliasing	Сглаживание
+Smooths jagged edges. FXAA is what the Wii U uses, SMAA is crisper, TAA is calmer in motion. DLAA is the best and needs a GeForce RTX.	Сглаживает ступеньки. FXAA — как на Wii U, SMAA чётче, TAA спокойнее в движении. DLAA лучше всех, нужна GeForce RTX.
+Upscaling	Масштабирование
+Renders fewer pixels and rebuilds the rest for more FPS. The HUD is not affected.	Рисует меньше пикселей и достраивает остальное ради FPS. Интерфейс не меняется.
+Upscaling Quality	Качество масштабирования
+Quality looks best, Performance runs best. Native rebuilds at full size, for looks only. Dynamic adjusts itself while you play.	Качество красивее, Скорость быстрее. Родное строит в полном размере, только для красоты. Динамическое подстраивается во время игры.
+Ultra Quality	Ультракачество
+Quality	Качество
+Balanced	Баланс
+Performance	Скорость
+Ultra Performance	Ультраскорость
+Native	Родное
+Dynamic	Динамическое
+DLSS Model	Модель DLSS
+The network behind DLSS and DLAA. K has the best picture. J smears less but shimmers more. M and L are newer: sharper at low levels, slower on RTX # and # cards.	Нейросеть для DLSS и DLAA. У K лучшая картинка. J меньше мажет, но больше мерцает. M и L новее: чётче на низких уровнях, медленнее на RTX # и #.
+Resolution Scale	Масштаб разрешения
+Size of the world compared with your window. Lower is faster, higher is finer.	Размер мира относительно окна. Меньше — быстрее, больше — чётче.
+Sharpening	Резкость
+Brings out fine detail in the world with AMD CAS.	Подчёркивает мелкие детали мира с помощью AMD CAS.
+Frame Generation	Генерация кадров
+Adds generated frames between the real ones. Controls react slightly later.	Добавляет созданные кадры между настоящими. Управление отвечает чуть позже.
+Frame Generation Multiplier	Множитель кадров
+#x adds one frame after each real one. #x and #x are for the GeForce RTX # series with DLSS.	#x добавляет один кадр после каждого настоящего. #x и #x — для GeForce RTX серии # с DLSS.
+Base FPS Limit	Базовый предел FPS
+Limit for the frames the game makes itself. Automatic works it out from your FPS limit.	Предел кадров, которые рисует сама игра. Авто считает его по вашему пределу FPS.
+Shortens the time from pressing a button to seeing it.	Сокращает время от нажатия до картинки.
+On + Boost	Вкл. + Boost
+Async Shaders	Асинхронные шейдеры
+Keeps the game moving when it meets a new effect, which may pop in slightly late once. Off waits for it and hitches.	Игра не останавливается при новом эффекте, он может один раз появиться чуть позже. Выкл. ждёт его, и игра дёргается.
+World	Мир
+Draw Distance	Дальность прорисовки
+How far away plants, rocks, buildings and enemies are still shown.	Как далеко видны растения, камни, здания и враги.
+Medium (Default)	Средний (по умолчанию)
+Grass	Трава
+Off leaves the ground bare and saves a lot of work.	Выкл. оставляет голую землю и сильно ускоряет игру.
+Distant Grass	Дальняя трава
+The flat grass beyond the detailed blades.	Плоская трава за подробными стеблями.
+Grass Distance	Дальность травы
+How far from Link grass grows.	Как далеко от Линка растёт трава.
+Same as Draw Distance	Как дальность прорисовки
+Stars	Звёзды
+Makes the night sky richer.	Делает ночное небо богаче.
+Anisotropic Filtering	Анизотропная фильтрация
+Keeps roads and floors crisp when seen at an angle.	Дороги и полы остаются чёткими под углом.
+Texture Quality	Качество текстур
+Swaps in finer textures sooner.	Раньше включает подробные текстуры.
+Fog	Туман
+Haze over far hills. Lower lets you see them better.	Дымка над дальними холмами. Меньше — их лучше видно.
+Lighting	Освещение
+Shadow Quality	Качество теней
+Finer edges on sun shadows. Extreme slows down even fast cards.	Чётче края теней от солнца. Экстрим замедляет даже быстрые карты.
+Bloom	Свечение
+Glow around bright things. #% is the Wii U's amount.	Ореол вокруг ярких предметов. #% — как на Wii U.
+Depth of Field	Глубина резкости
+Softens what is far away.	Смягчает далёкое.
+Map Blur	Размытие карты
+The short blur when you open or zoom the map.	Короткое размытие при открытии и приближении карты.
+Ambient Occlusion	Затенение
+Gentle darkness where surfaces meet and under leaves.	Мягкая тень на стыках поверхностей и под листвой.
+Enhanced Ambient Occlusion	Улучшенное затенение
+A second, more detailed pass for grass and small objects.	Второй, более подробный проход для травы и мелких предметов.
+Contact Shadows	Контактные тени
+Fills in the small shadows that the big shadow map misses.	Добавляет мелкие тени, которых нет в большой карте теней.
+Lens Flare	Блики объектива
+Glare when you look toward the sun.	Блики при взгляде на солнце.
+Light Shafts	Лучи света
+Visible rays between trees and through windows.	Видимые лучи между деревьями и из окон.
+Local Lights	Местный свет
+Off keeps flames visible but they no longer light their surroundings.	Выкл. оставляет огонь видимым, но он больше ничего не освещает.
+Tone Mapping	Тональная компрессия
+The tone mapping that gives the game its look. Off is harsher.	Придаёт игре её вид. Без неё картинка резче.
+Ray Tracing	Трассировка лучей
+Real light paths for the effects below. Demanding, and needs a card built for it.	Настоящий ход света для эффектов ниже. Тяжело, нужна подходящая карта.
+RT Shadows	Тени RT
+Crisp near the object, softer with distance, like outdoors.	Чёткие у предмета, мягче вдали, как на улице.
+RT Water Reflections	Отражения в воде RT
+Lakes and rivers mirror Link and what surrounds them.	Озёра и реки отражают Линка и всё вокруг.
+RT Surface Reflections	Отражения на поверхностях RT
+Armour, blades and other shiny things pick up their surroundings.	Доспехи, клинки и блестящие вещи отражают окружение.
+RT Global Illumination	Глобальное освещение RT
+Sunlit ground and walls pass light and colour on to the shade beside them.	Освещённые земля и стены передают свет и цвет соседней тени.
+RT Off-Screen Reflections	Отражения вне экрана RT
+Reflections can show things you just turned away from. Takes around # MB of video memory.	Отражения показывают и то, от чего вы отвернулись. Занимает около # МБ видеопамяти.
+RT Samples	Лучи RT
+Higher is cleaner and costs more.	Больше — чище и дороже.
+RT Resolution	Разрешение RT
+Full uses four times as many rays as Half.	Полное берёт вчетверо больше лучей, чем Половина.
+Half	Половина
+Full	Полное
+RT Distance	Дальность RT
+Past this distance the ordinary shadows and reflections take over.	Дальше работают обычные тени и отражения.
+Short	Близко
+Long	Далеко
+Colour	Цвет
+Colour Preset	Набор цвета
+Fills in the five sliders under it.	Заполняет пять ползунков под ним.
+Neutral	Нейтральный
+Sunset	Закат
+Moonlight	Лунный свет
+Vibrant	Сочный
+Film	Плёнка
+Faded	Выцветший
+Exposure	Экспозиция
+Overall lightness of the world.	Общая яркость мира.
+Contrast	Контраст
+Saturation	Насыщенность
+All the way down is black and white.	На минимуме — чёрно-белое.
+Temperature	Температура
+Left for colder blue, right for warmer orange.	Влево — холодный синий, вправо — тёплый оранжевый.
+Tint	Оттенок
+Left for green, right for pink.	Влево — зелёный, вправо — розовый.
+A colour table that recolours the picture. Yours go in the luts folder as .cube or .png.	Таблица, меняющая цвета картинки. Свои кладите в папку luts в виде .cube или .png.
+None	Нет
+Frost	Иней
+Shore	Берег
+LUT Strength	Сила LUT
+Mix between the plain and the recoloured picture.	Смесь обычной и перекрашенной картинки.
+LUT Folder	Папка LUT
+Put your .cube and .png files here. They are listed right away.	Кладите сюда файлы .cube и .png. Они появляются сразу.
+Colour Blind Mode	Режим для дальтоников
+Moves problem colours apart so they are easier to tell from each other.	Разводит сложные цвета, чтобы их было легче различать.
+Colour Blind Strength	Сила для дальтоников
+How far those colours are moved.	Насколько сдвигаются эти цвета.
+Auto follows the HDR switch in Windows.	Авто следует настройке HDR в Windows.
+Auto	Авто
+HDR Preset	Набор HDR
+Three sets of the values below. Off is the plain picture.	Три набора значений ниже. Выкл. — обычная картинка.
+Preset #	Набор #
+Save HDR Preset	Сохранить набор HDR
+Stores the values below in the preset you chose last.	Записывает значения ниже в последний выбранный набор.
+Save	Сохранить
+HDR Tone Mapping	Тональная компрессия HDR
+How bright light is squeezed onto your screen. Extended holds more detail and colour in it than the game does.	Как яркий свет умещается на экране. Расширенная хранит больше деталей и цвета, чем игра.
+Original	Исходная
+Extended	Расширенная
+Peak Brightness	Пиковая яркость
+Set this to your monitor's peak brightness.	Укажите пиковую яркость вашего монитора.
+Game Brightness	Яркость игры
+Level of plain white in the world.	Уровень обычного белого в мире.
+HUD Brightness	Яркость интерфейса
+Level of plain white in menus and on the HUD.	Уровень обычного белого в меню и интерфейсе.
+SDR Gamma	Гамма SDR
+Makes dark areas look as deep as on an ordinary screen.	Делает тёмные места такими же глубокими, как на обычном экране.
+Colour Gamut	Цветовой охват
+BT.# allows stronger colours than BT.#.	BT.# даёт более сильные цвета, чем BT.#.
+Highlights	Света
+#% is neutral.	#% — нейтрально.
+Shadows	Тени
+Highlight Saturation	Насыщенность светов
+Flare Reduction	Меньше засветки
+Deepens washed-out dark places. #% changes nothing.	Углубляет блёклые тёмные места. #% ничего не меняет.
+Hue Correction	Коррекция оттенка
+Pulls the tint of bright colours back toward the normal picture.	Возвращает оттенок ярких цветов к обычной картинке.
+Highlight Blowout	Выгорание светов
+How much very bright colours bleach out, as they do without HDR.	Насколько выцветают очень яркие цвета, как без HDR.
+SDR Blend	Смешение SDR
+Below this level the picture is the normal one.	Ниже этого уровня картинка обычная.
+Original Colour Grading	Исходные цвета
+How strongly the game's colour styling is applied.	Насколько сильно действует цветовой стиль игры.
+HDR Bloom	Свечение HDR
+Strength of the glow around bright things while HDR is on.	Сила ореола вокруг ярких предметов в HDR.
+Volume	Громкость
+Master Volume	Общая громкость
+Everything together. #% is the Wii U's level.	Всё вместе. #% — как на Wii U.
+Sensor Volume	Громкость датчика
+How loud the Sheikah Sensor is.	Громкость датчика шиика.
+Music Volume	Громкость музыки
+Only the music, not effects or voices.	Только музыка, без эффектов и голосов.
+Audio Output	Вывод звука
+Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	На чём вы слушаете. #.# нужно настроить и в Windows; Наушники #D подходят для любых.
+Stereo	Стерео
+#.# surround	Объёмный #.#
+#D headphones	Наушники #D
+Reverb	Эхо
+Echoes inside shrines, caves and halls.	Эхо в святилищах, пещерах и залах.
+Movie Audio	Звук роликов
+Off plays the recorded movies silently.	Выкл. показывает записанные ролики без звука.
+Mute in Background	Без звука в фоне
+No sound while you use another program.	Нет звука, пока вы в другой программе.
+Controller	Контроллер
+Rumble	Вибрация
+The controller shakes along with the action.	Контроллер дрожит вместе с событиями.
+Rumble Strength	Сила вибрации
+#% is normal.	#% — обычная.
+Free Camera Shortcut	Кнопки свободной камеры
+Click both sticks together to turn the free camera on and off. Home on the keyboard always does. While it is on, F# or d-pad up changes the filter, [ and ] or d-pad left and right the hour, F# or d-pad down saves a picture.	Нажмите оба стика вместе, чтобы включить или выключить свободную камеру. Home на клавиатуре работает всегда. При этом F# или крестовина вверх меняет фильтр, [ и ] или крестовина влево и вправо — час, F# или крестовина вниз сохраняет снимок.
+Guide Button Menu	Меню кнопкой Guide
+The Guide button opens this menu. Turn it off if Steam's menu opens at the same time. F# and holding - and + still open this menu.	Кнопка Guide открывает это меню. Выключите, если вместе с ним открывается меню Steam. F# и удержание - и + всё равно его открывают.
+Background Input	Ввод в фоне
+Keep playing by controller while you use another window.	Играйте с контроллера, пока открыто другое окно.
+Disable Keyboard	Отключить клавиатуру
+Only the F keys still respond.	Работают только клавиши F.
+D-Pad Movement	Ходьба крестовиной
+The d-pad steers Link as well as the stick.	Крестовина ведёт Линка, как стик.
+Menu Wraparound	Меню по кругу
+Going past the end of a game menu brings you to its other side.	За концом меню игры вы попадаете на другую сторону.
+Xbox Menu Controls	Меню как на Xbox
+For this menu only: confirm at the bottom, back on the right, as on Xbox.	Только в этом меню: подтверждение снизу, назад справа, как на Xbox.
+Dynamic Button Prompts	Меняющиеся подсказки
+On-screen prompts change with the buttons you assign.	Подсказки на экране следуют вашим кнопкам.
+Button Icons	Значки кнопок
+The buttons the game's prompts show. Automatic: Nintendo buttons for every controller, keys for the keyboard. Match Controller: the buttons printed on yours.	Кнопки в подсказках игры. Авто: кнопки Nintendo для любого контроллера, клавиши для клавиатуры. Как на контроллере: то, что напечатано на вашем.
+Match Controller	Как на контроллере
+Keyboard	Клавиатура
+Button Layout	Расположение кнопок
+Where the four face buttons sit on the HUD diamond. Automatic: follows your bindings.	Где стоят четыре кнопки в ромбе интерфейса. Авто: по вашим настройкам.
+Swap A/B	Поменять A/B
+Swap X/Y	Поменять X/Y
+Sticks	Стики
+Left Stick Deadzone	Мёртвая зона слева
+The dead zone. More stops Link from drifting by himself.	Мёртвая зона. Больше — Линк не идёт сам по себе.
+Right Stick Deadzone	Мёртвая зона справа
+The dead zone. More stops the camera from drifting by itself.	Мёртвая зона. Больше — камера не движется сама.
+Right Stick Rotation	Поворот правого стика
+Corrects a right stick that is mounted sideways.	Исправляет правый стик, стоящий боком.
+# degrees clockwise	# градусов по часовой
+# degrees	# градусов
+# degrees counter-clockwise	# градусов против часовой
+Right Stick Debounce	Дребезг правого стика
+In menus, letting go of the stick no longer flips a page back.	В меню отпускание стика больше не листает назад.
+Camera Speed Override	Своя скорость камеры
+Sets your own right stick speed, beyond the game's fastest setting.	Своя скорость правого стика, быстрее предела игры.
+Horizontal Camera Speed	Скорость по горизонтали
+Vertical Camera Speed	Скорость по вертикали
+Mouse	Мышь
+Mouse Look	Камера мышью
+F# releases the pointer, and so does holding Left Alt.	F# отпускает указатель, как и удержание левого Alt.
+Mouse Sensitivity	Чувствительность мыши
+The camera turns exactly as far as the mouse moves, at any frame rate.	Камера поворачивается ровно на движение мыши при любом FPS.
+Vertical Mouse Sensitivity	Вертикальная чувствительность мыши
+Compared with the speed above.	Относительно скорости выше.
+Aiming Mouse Sensitivity	Чувствительность прицела
+With the bow drawn, compared with the speed above.	С натянутым луком, относительно скорости выше.
+Invert Mouse Y	Инверсия Y мыши
+Leaves the stick as it is.	Стик не меняется.
+Mouse Bow Controls	Лук мышью
+Right button draws, left button shoots. The shield then needs another key.	Правая кнопка натягивает, левая стреляет. Щиту тогда нужна другая клавиша.
+Mouse in Menus	Мышь в меню
+Point and click in the inventory, map and talks. When off, you use the movement keys there.	Сумка, карта и разговоры мышью. Если выключено, там работают клавиши движения.
+Motion	Движение
+Motion Source	Источник движения
+What supplies motion for aiming and tilting. DSU is for apps like BetterJoy and DS#Windows.	Что даёт движение для прицела и наклона. DSU — для программ вроде BetterJoy и DS#Windows.
+DSU address	Адрес DSU
+Motion Device	Устройство движения
+What is sending motion at the moment.	Что сейчас передаёт движение.
+Gyro Sensitivity	Чувствительность гироскопа
+Aim movement per controller movement.	Сдвиг прицела на движение контроллера.
+Vertical Gyro Sensitivity	Вертикальная чувствительность гироскопа
+Invert Gyro	Инверсия гироскопа
+Reverses the chosen direction.	Меняет выбранное направление.
+Vertical	Вертикально
+Horizontal	Горизонтально
+Both	Оба
+Gyro Roll	Крен гироскопа
+Rolling the controller like a wheel counts as turning it.	Поворот контроллера, как руля, считается поворотом.
+Keyboard Shrine Tilt	Наклон клавиатурой
+The tilt keys stand in for the gyro at tilting shrine devices.	Клавиши наклона заменяют гироскоп в святилищах.
+Mouse Shrine Tilt	Наклон мышью
+Hold the tilt key and drag to turn a tilting device.	Удерживайте клавишу наклона и тяните, чтобы повернуть устройство.
+Stick Shrine Tilt Speed	Скорость наклона стиком
+For controllers without a gyro.	Для контроллеров без гироскопа.
+Invert Stick Shrine Tilt	Инверсия наклона стиком
+Reverses the chosen direction for tilting devices.	Меняет выбранное направление для наклонных устройств.
+Game Options	Настройки игры
+Invert Camera Y	Инверсия камеры Y
+Push up to look down, like flight controls. Works for stick and mouse.	Вверх смотрит вниз, как в самолёте. Для стика и мыши.
+Invert Camera X	Инверсия камеры X
+Push left to look right. Works for stick and mouse.	Влево смотрит вправо. Для стика и мыши.
+Camera Speed	Скорость камеры
+Speed of the camera on the right stick.	Скорость камеры на правом стике.
+Slowest	Очень медленно
+Slow	Медленно
+Normal	Обычно
+Fastest	Очень быстро
+Swap Jump Button	Сменить кнопку прыжка
+Swaps jump and cancel.	Меняет местами прыжок и отмену.
+Motion Aiming	Прицел движением
+Move the controller to fine-tune bow and rune aim. Needs a controller with a gyro.	Двигайте контроллер, чтобы точнее целиться из лука и рунами. Нужен гироскоп.
+Lock Minimap to North	Карта на север
+The minimap no longer spins with the camera.	Мини-карта больше не вращается с камерой.
+HUD Mode	Вид интерфейса
+Minimal drops the minimap, clock, weather, temperature and noise meter.	Минимум убирает мини-карту, часы, погоду, температуру и шум.
+Pro	Про
+Text Box Style	Стиль диалогов
+Solid is easier to read over a busy scene.	Плотный легче читать на пёстром фоне.
+Transparent	Прозрачный
+Solid	Плотный
+amiibo Rune	Руна amiibo
+Shows the amiibo rune next to the other runes.	Показывает руну amiibo рядом с другими.
+Furigana	Фуригана
+Small kana above kanji in Japanese text.	Маленькая кана над кандзи в японском тексте.
+Reset Game Options	Сбросить настройки игры
+Puts this section back to how the game ships.	Возвращает этот раздел к виду из игры.
+General	Общее
+Skip Title Screen	Пропуск заставки
+Skips the title screen when the game opens. Press anything to stay on the title.	Пропускает титульный экран. Нажмите что-нибудь, чтобы остаться на нём.
+Text Speed	Скорость текста
+How quickly lines are written out when someone talks.	Как быстро пишутся разговоры.
+Instant	Сразу
+Fast Warp	Быстрое перемещение
+Leaves out the dissolve before the loading screen when you warp.	Убирает растворение перед загрузкой.
+Ultrawide HUD	Широкий интерфейс
+On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	На широких и высоких экранах ставит сердца, карту и подсказки в настоящие углы.
+HUD Scale	Размер интерфейса
+Grows or shrinks everything drawn over the world. Off hides it all.	Увеличивает или уменьшает всё поверх мира. Выкл. прячет всё.
+Dynamic HUD	Живой интерфейс
+Fades the HUD away while you roam and brings it back for # seconds after a hit.	Прячет интерфейс в пути и возвращает на # секунд после удара.
+Menu Cursor Speed	Скорость курсора
+Cursor speed on the inventory, map and system screens.	Скорость курсора в сумке, на карте и в системе.
+HD Text	Текст HD
+Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Рисует буквы крупнее и чище. Немного иначе, чем в оригинале.
+HD Menu Icons	Значки меню HD
+Redraws menu frames and icons larger and cleaner for big screens.	Рисует рамки и значки крупнее и чище.
+HUD Elements	Части интерфейса
+Hearts	Сердца
+The heart row at the top left.	Ряд сердец слева вверху.
+Stamina Wheel	Круг выносливости
+The green wheel beside Link.	Зелёный круг рядом с Линком.
+Champion Abilities	Способности чемпионов
+The small icons below the hearts.	Маленькие значки под сердцами.
+Minimap	Мини-карта
+The round map. The full map always works.	Круглая карта. Большая работает всегда.
+Sensors	Датчики
+The gauges around the minimap: sensor, noise, temperature, forecast and time.	Шкалы у мини-карты: датчик, шум, температура, прогноз и время.
+Enemy Health Bars	Здоровье врагов
+The bar above an enemy you fight.	Полоса над врагом в бою.
+Enemy Alerts	Тревога врагов
+The ? and ! when an enemy hears or sees Link.	Знаки ? и !, когда враг слышит или видит Линка.
+Button Prompts	Подсказки кнопок
+Hints such as Talk or Climb down.	Подсказки вроде «Говорить» или «Слезть».
+Master Mode Icon	Значок режима мастера
+The mark beside the hearts in Master Mode.	Знак у сердец в режиме мастера.
+Keep Crouch After Camera	Сидеть после камеры
+If Link was crouching when you opened the Camera rune, he still is when you close it.	Если Линк сидел, когда вы открыли камеру, он сидит и после.
+Day Length	Длина дня
+Real minutes from one sunrise to the next. The Wii U takes #.	Настоящие минуты от рассвета до рассвета. На Wii U их #.
+# minutes	# минут
+Mirror Mode	Зеркальный режим
+East becomes west. Controls flip along; menus and text do not.	Восток становится западом. Управление тоже; меню и текст — нет.
+Rain Frequency	Частота дождя
+How likely rain is in places that get rain. Weather set by the story is left alone.	Как часто идёт дождь там, где он бывает. Погода сюжета не меняется.
+Never	Никогда
+Always	Всегда
+Storm Frequency	Частота гроз
+How likely thunderstorms are in places that get them.	Как часто бывают грозы там, где они возможны.
+Rain Intensity	Сила дождя
+Shifts rain toward drizzle or downpour. Does not touch thunderstorms.	От мороси до ливня. Гроз не касается.
+Light	Слабый
+Heavy	Сильный
+Equipment	Снаряжение
+Equip Full Sets	Надевать весь набор
+Pick one piece of armour and Link changes into all matching pieces you have. Hold lock-on for just the one.	Выберите одну вещь, и Линк наденет весь набор, что у вас есть. Удерживайте захват, чтобы надеть только её.
+Quick Menu Sorting	Сортировка в быстром меню
+Press Y while choosing a weapon, bow or shield to put them in order.	Нажмите Y при выборе оружия, лука или щита, чтобы упорядочить их.
+Quick Menu Drop	Выброс из быстрого меню
+Press X while choosing gear to throw it away. B leaves without swapping.	Нажмите X при выборе, чтобы выбросить вещь. B закрывает без замены.
+Chest Item Swap	Обмен у сундука
+With a full pouch, pick something to trade for what is in the chest.	Если сумка полна, выберите, что отдать за содержимое сундука.
+Ground Item Swap	Обмен на земле
+With a full pouch, pick something to trade for the gear on the ground.	Если сумка полна, выберите, что отдать за вещь на земле.
+Show Durability	Показывать прочность
+Shows the remaining uses on every weapon, bow and shield.	Показывает оставшиеся удары оружия, луков и щитов.
+Show Map Completion	Показывать заполнение карты
+The game normally hides this number until Ganon is beaten.	Обычно игра скрывает это число до победы над Ганоном.
+Language	Язык
+Text Language	Язык текста
+Limited to what your game files contain.	Только те, что есть в файлах игры.
+English	Английский
+Spanish (Latin America)	Испанский (Латинская Америка)
+French (Canada)	Французский (Канада)
+Voice Language	Язык озвучки
+Limited to the voice files you have.	Только те голоса, что у вас есть.
+Same as Text	Как у текста
+French	Французский
+Accessibility	Доступность
+Text Size	Размер текста
+Enlarges speech and sign boxes together with their words.	Увеличивает окна речи и табличек вместе со словами.
+Menu Scale	Размер меню
+Also changes the notes this program shows.	Меняет и сообщения этой программы.
+Remember Last Page	Помнить страницу
+Off always starts on the first page.	Выкл. всегда открывает первую страницу.
+Information	Сведения
+Enemy Health Numbers	Здоровье врагов числом
+A counter for the enemy in front of you.	Счётчик для врага перед вами.
+Link Health Numbers	Здоровье Линка числом
+Counted in quarter hearts.	В четвертях сердца.
+Korok Sensor	Датчик короков
+Lets you set the Sheikah Sensor to Koroks you have not met.	Позволяет настроить датчик шиика на ненайденных короков.
+Toggle Controls	Переключатели
+Toggle ZL	ZL переключает
+Shield and lock-on: one press raises it, another lowers it.	Щит и захват: нажатие поднимает, ещё одно опускает.
+Toggle ZR	ZR переключает
+Bow: one press draws, another fires.	Лук: нажатие натягивает, ещё одно стреляет.
+Toggle Sprint	Бег переключает
+One press keeps Link running until he stops or you press again.	Нажатие заставляет Линка бежать, пока он не встанет или вы не нажмёте снова.
+Crouch While Guarding	Присесть за щитом
+What the crouch button does behind a raised shield. Hold asks for a longer press.	Что делает кнопка приседания за поднятым щитом. Удержание требует долгого нажатия.
+Hold	Удержание
+Scope While Guarding	Труба за щитом
+What the scope button does behind a raised shield. Hold asks for a longer press.	Что делает кнопка подзорной трубы за поднятым щитом. Удержание требует долгого нажатия.
+Infinite Hearts	Бесконечные сердца
+Link takes no damage. Your number of hearts stays the same.	Линк не получает урона. Число сердец не меняется.
+Infinite Stamina	Бесконечная выносливость
+Climb, swim and run without using stamina.	Лазайте, плавайте и бегайте без усталости.
+Infinite Arrows	Бесконечные стрелы
+Shooting does not use up arrows.	Стрельба не тратит стрелы.
+Arrow Draw Speed	Скорость лука
+How fast Link draws the bow.	Как быстро Линк натягивает лук.
+Disable Bow	Лук отключён
+#x (Default)	#x (по умолчанию)
+Durability	Прочность
+How long weapons, bows and shields last. Burning and throwing them still breaks them.	Сколько служат оружие, луки и щиты. Огонь и броски их всё равно ломают.
+One Hit	Один удар
+x# (Default)	x# (по умолчанию)
+Unbreakable	Неразрушимо
+Infinite Urbosa's Fury	Гнев Урбосы без конца
+Use it as often as you like, once you have the ability.	Сколько угодно раз, когда способность получена.
+Infinite Revali's Gale	Вихрь Ревали без конца
+Infinite Daruk's Protection	Защита Дарука без конца
+Infinite Mipha's Grace	Молитва Мифы без конца
+Motorcycle	Мотоцикл
+Infinite Motorcycle Energy	Бесконечная энергия мотоцикла
+The Master Cycle Zero never runs out of fuel.	У «Повелителя Зеро» никогда не кончается топливо.
+Spawn Motorcycle in All Regions	Мотоцикл во всех краях
+Also call the Master Cycle Zero in the Gerudo Desert and in Eldin.	Вызывайте «Повелителя Зеро» и в пустыне Герудо, и в Элдине.
+Other	Другое
+Infinite amiibo	Бесконечные amiibo
+Scan the same amiibo more than once a day.	Сканируйте одну фигурку много раз в день.
+# Map Stamps Limit	Предел # меток на карте
+Raises the limit of # stamps on the map. The original game may refuse a save that holds more than #.	Поднимает предел в # меток. Исходная игра может не принять сохранение, где их больше #.
+Master Mode Options	Режим мастера
+#-Hit-Kill Protection	Защита от смерти с # удара
+Strong attacks leave Link a sliver of health, as in Normal Mode.	Сильные атаки оставляют Линку каплю здоровья, как в обычном режиме.
+No Ganon Stun Lock	Без вечного оглушения Ганона
+Ganon cannot be stunned over and over.	Ганона нельзя оглушать раз за разом.
+Health Regeneration	Лечение врагов
+Enemies heal when you leave them alone.	Враги лечатся, если их не трогать.
+Randomized Guardian Fire Timing	Случайный огонь стражей
+Guardians vary the moment they fire.	Стражи меняют миг выстрела.
+#.#x Damage Multiplier	Множитель урона #.#x
+Who hits Link harder in Master Mode. Bosses includes Tests of Strength.	Кто бьёт сильнее в режиме мастера. Боссы включают испытания силы.
+Bosses (Default)	Боссы (по умолчанию)
+All Enemies	Все враги
+Disabled	Выключено
+Shorter Enemy Notice	Зоркие враги
+Enemies notice Link sooner.	Враги замечают Линка раньше.
+Prevent Random Spawns	Без случайных появлений
+Prevent Yiga Clan Spawns	Без клана Йига
+Yiga members no longer appear at random.	Йига больше не появляются случайно.
+Prevent Skeleton Spawns	Без скелетов
+Stalkoblins, Stalmoblins and Stalizalfos no longer rise at night.	Сталкоблины, сталмоблины и сталзальфосы не встают по ночам.
+Prevent Keese Spawns	Без кизов
+Keese no longer appear at random.	Кизы больше не появляются случайно.
+Prevent Chuchu Spawns	Без чучу
+Chuchus no longer appear at random.	Чучу больше не появляются случайно.
+Prevent Octorok Spawns	Без октороков
+Octoroks no longer appear at random.	Октороки больше не появляются случайно.
+Prevent Lizalfos Spawns	Без лизальфосов
+Lizalfos no longer appear at random.	Лизальфосы больше не появляются случайно.
+Prevent Animal Spawns	Без животных
+Animals, insects and fish no longer appear at random.	Звери, насекомые и рыбы больше не появляются случайно.
+Save Data	Сохранения игры
+Create Backup	Создать копию
+Copies the save folder.	Копирует папку сохранений.
+Back up	Копировать
+Automatic Backups	Автокопии
+One at every start of the game. The last # stay.	По одной при каждом запуске. Остаются последние #.
+Archive Manual Saves	Архив ручных сохранений
+Each save you make yourself is archived instead of overwritten. Autosaves are not.	Каждое ваше сохранение уходит в архив, а не перезаписывается. Автосохранения — нет.
+Show Archived Saves	Показывать архив
+Lists the archived ones next to the normal slots.	Показывает архивные рядом с обычными ячейками.
+Import Save	Импорт сохранения
+Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Выберите папку Cemu или SaveMii. Нынешнее сохранение сначала копируется. Новое действует после загрузки игры.
+Choose folder...	Выбрать папку...
+Export Save	Экспорт сохранения
+Copies your save to a folder, laid out for Cemu and SaveMii.	Копирует сохранение в папку в виде для Cemu и SaveMii.
+Save Folder	Папка сохранений
+Opens the folder with your save files.	Открывает папку с вашими сохранениями.
+Custom Save Folder	Своя папка сохранений
+Keeps the saves of the Main profile in a folder of your choice, such as one on another drive. A save already in that folder is loaded. Your saves are not moved.	Хранит сохранения основного профиля в выбранной папке, например на другом диске. Сохранение, которое там уже есть, загружается. Ваши не переносятся.
+Reset Save Folder	Обычная папка
+Goes back to the save folder inside the data folder.	Возвращает папку сохранений внутри папки данных.
+Reset	Сбросить
+Backup Folder	Папка копий
+Opens the folder with your backups.	Открывает папку с копиями.
+Memory	Память
+Extended Memory	Расширенная память
+Gives the game about # GB of memory instead of its own # GB, for HD textures, big mods and long draw distances. Automatic turns it on with # GB of RAM or more.	Даёт игре около # ГБ памяти вместо # ГБ: для HD-текстур, больших модов и дальней прорисовки. Авто включает её от # ГБ ОЗУ.
+Add Mods	Добавить моды
+Add Mod	Добавить мод
+A zip, #z, rar or bnp file. You can also drop a file or folder on the game window.	Файл zip, #z, rar или bnp. Можно и бросить файл или папку на окно игры.
+Choose file...	Выбрать файл...
+Download UKMM File	Скачать файл UKMM
+Downloads the file named above from github.com and then adds the mod. It is kept for the next UKMM package.	Скачивает названный выше файл с github.com и добавляет мод. Файл остаётся для следующих пакетов UKMM.
+Download	Скачать
+Add Mod Folder	Добавить папку мода
+For mods you have already unpacked. The folder is copied.	Для уже распакованных модов. Папка копируется.
+Mods Folder	Папка модов
+One folder per mod. Game files go in content, DLC files in aoc. .ips and .pchtxt patches and code mods made for Cemu work as they are.	По папке на мод. Файлы игры в content, файлы DLC в aoc. Патчи .ips и .pchtxt и моды кода для Cemu работают как есть.
+Refresh Mods	Обновить моды
+For mods you put in the folder yourself. The list is read again.	Для модов, которые вы сами положили в папку. Список читается заново.
+Refresh	Обновить
+Console	Консоль
+The key below Esc opens it in the game. Type help for the commands.	Клавиша под Esc открывает её в игре. Наберите help, чтобы увидеть команды.
+Map App Server	Сервер карты
+Programs on this PC can follow Link's position. Read-only, and closed to other devices.	Программы на этом ПК могут следить за местом Линка. Только чтение, закрыто для других устройств.
+Add to Steam	Добавить в Steam
+Puts the game in your Steam library. Close Steam first. Steam's own list is backed up.	Добавляет игру в библиотеку Steam. Сначала закройте Steam. Список Steam копируется.
+Add	Добавить
+Create Bug Report	Отчёт об ошибке
+Makes a zip with the log, your settings and your PC's details for a bug report. Your saves and game files are not in it.	Собирает zip с журналом, настройками и данными ПК. Сохранений и файлов игры в нём нет.
+Create	Создать
+Screenshots Folder	Папка снимков
+Pictures from F# and the free camera.	Снимки от F# и свободной камеры.
+Data Folder	Папка данных
+Settings, saves, screenshots, shader cache and log.	Настройки, сохранения, снимки, кэш шейдеров и журнал.
+Hide Loading Screen	Скрыть загрузку
+Shows the game now.	Показывает игру сейчас.
+Hide now	Скрыть
+Start Screen	Начальный экран
+Show Start Screen	Показывать начальный экран
+Off starts the game directly.	Выкл. сразу запускает игру.
+Start Screen Background	Фон начального экрана
+The picture behind the start screen and while the game loads, from the next start. A splash.png or splash.jpg of yours in the data folder always comes first.	Картинка на начальном экране и при загрузке, со следующего запуска. Ваш splash.png или splash.jpg в папке данных всегда важнее.
+Random Screenshot	Случайный снимок
+Last Save	Последнее сохранение
+Loading Screen Picture	Картинка загрузки
+Off keeps the loading screen plain.	Выкл. оставляет экран загрузки простым.
+Shaders	Шейдеры
+Precompile Shaders	Готовить шейдеры заранее
+At a start when some are missing, translates and compiles every shader of the game, so none stutters the first time it is drawn.	При запуске, если каких-то нет, собирает все шейдеры игры, чтобы ни один не дёргал картинку в первый раз.
+Rebuild Shaders	Пересобрать шейдеры
+Makes every shader again at the next start. Use it if the picture has shader errors.	Собирает все шейдеры заново при следующем запуске. Помогает при ошибках картинки.
+Graphics	Графика
+Audio	Звук
+Controls	Управление
+Game	Игра
+Cheats	Читы
+Saves	Сохранения
+Tools	Инструменты
+Button to finished picture: #.# ms.	От кнопки до готовой картинки: #.# мс.
+Action	Действие
+Key	Клавиша
+Second key	Вторая клавиша
+Second button	Вторая кнопка
+Interact	Действовать
+A (right)	A (справа)
+Jump	Прыжок
+X (top)	X (сверху)
+Attack	Атака
+Mouse Left	Мышь левая
+Y (left)	Y (слева)
+Shield Bash	Удар щитом
+Lower Shield	Опустить щит
+Left Shift	Левый Shift
+B (bottom)	B (снизу)
+Hop	Подскок
+Dodge	Уклонение
+Sprint	Бег
+Shield / Lock On	Щит / Захват
+Mouse Right	Мышь правая
+Scope	Подзорная труба
+Mouse Middle	Мышь средняя
+Right Stick Click	Нажать правый стик
+Crouch	Присесть
+Left Ctrl	Левый Ctrl
+Left Stick Click	Нажать левый стик
+Bow	Лук
+Paraglider	Параплан
+Dismount	Спешиться
+Spur Horse	Подгонять коня
+Soothe Horse	Успокоить коня
+Throw Weapon	Бросить оружие
+Take Photo	Сделать фото
+Aim Rune	Целиться руной
+Use Rune	Применить руну
+Whistle	Свист
+Down	Вниз
+D-Pad Down	Крестовина вниз
+Swim Spin	Удар в воде
+Throw Distance	Дальность броска
+Motorcycle Accelerate	Мотоцикл: газ
+Motorcycle Brake	Мотоцикл: тормоз
+Motorcycle Jump	Мотоцикл: прыжок
+Inventory	Сумка
++ (Plus)	+ (Плюс)
+Map	Карта
+- (Minus)	- (Минус)
+Select Rune	Выбрать руну
+Up	Вверх
+D-Pad Up	Крестовина вверх
+Select Shield	Выбрать щит
+Left	Влево
+D-Pad Left	Крестовина влево
+Select Weapon	Выбрать оружие
+Right	Вправо
+D-Pad Right	Крестовина вправо
+Magnesis Pull	Магнит: притянуть
+Confirm	Подтвердить
+Hero's Path	Путь героя
+Sort / Sensor	Сортировка / Датчик
+Tab Left	Вкладка влево
+Tab Right	Вкладка вправо
+Tab Left #	Вкладка влево #
+Tab Right #	Вкладка вправо #
+Zoom	Масштаб
+Previous Category	Прошлый раздел
+Next Category	Следующий раздел
+Previous Weapon	Прошлое оружие
+Wheel Up	Колесо вверх
+Next Weapon	Следующее оружие
+Wheel Down	Колесо вниз
+Move Forward	Вперёд
+Move Backward	Назад
+Move Left	Идти влево
+Move Right	Идти вправо
+Look Up	Смотреть вверх
+Look Down	Смотреть вниз
+Look Left	Смотреть влево
+Look Right	Смотреть вправо
+Walk	Шаг
+Mouse Tilt (Hold)	Наклон мышью (держать)
+Tilt Forward	Наклон вперёд
+Tilt Backward	Наклон назад
+Tilt Left	Наклон влево
+Tilt Right	Наклон вправо
+Twist Left	Поворот влево
+Twist Right	Поворот вправо
+Reset Tilt	Сброс наклона
+Current amiibo	Текущая amiibo
+amiibo Folder	Папка amiibo
+No figure dumps yet. Put your own dumps (.bin) in the amiibo folder, then choose one here.	Копий фигурок пока нет. Положите свои копии (.bin) в папку amiibo и выберите одну здесь.
+This amiibo dump could not be read	Не удалось прочитать этот дамп amiibo
+Cheat	Чит
+Main	Основной
+Profile Folder	Папка профиля
+Backups	Копии
+No backups yet.	Копий пока нет.
+# h # min	# ч # мин
+# DLC files	Файлов DLC: #
+# value in them is also changed by a mod above. This mod's are used.	Значений: #, их меняет и мод выше. Действует значение этого мода.
+# DLC file	Файл DLC: #
+# values in them are also changed by a mod above. This mod's are used.	Значений: #, их меняет и мод выше. Действуют значения этого мода.
+Do it again	Сделать снова
+Done: # shaders, #-#-#	Готово: шейдеров #, #-#-#
+Open folder	Открыть папку
+Counting the files...	Подсчёт файлов...
+Locations	Места
+All	Все
+Duration	Длительность
+Warm-Up	Разогрев
+Unlimited FPS	FPS без предела
+Rotate Camera	Вращать камеру
+Start Benchmark	Начать тест
+Start	Начать
+F#, Guide, or hold - and +	F#, Guide или держать - и +
+This menu	Это меню
+Home, or both sticks	Home или оба стика
+Free camera	Свободная камера
+Toggle mouse capture	Захват мыши
+FPS counter	Счётчик FPS
+# FPS lock	Предел # FPS
+Screenshot	Снимок экрана
+Left Alt (hold)	Левый Alt (держать)
+Free the mouse	Отпустить мышь
+Uses GPU	Нагружает видеокарту
+Menus	Меню
+# game file	Файл игры: #
+# game files	Файлов игры: #
+# files	Файлов: #
+Delete	Удалить
+Yes, delete it	Да, удалить
+Menu Language	Язык меню
+The language of this menu and its notes.	Язык этого меню и его сообщений.
+Play	Играть
+Settings	Настройки
+Resume	Продолжить
+Back	Назад
+Mods	Моды
+Video memory with these settings: #.# of #.# GB	Видеопамять с этими настройками: #.# из #.# ГБ
+Video memory in the game: about #.# of #.# GB	Видеопамять в игре: около #.# из #.# ГБ
+Note	Заметка
+Nothing to back up yet.	Копировать пока нечего.
+Companion apps cannot connect: port # is in use	Приложения-спутники не могут подключиться: порт # занят
+Preparing graphics	Подготовка графики
+Files of the DLC are missing. The game can stay on a loading screen. Copy the DLC folder again.	Не хватает файлов DLC. Игра может зависнуть на экране загрузки. Скопируйте папку DLC заново.
+The game could not be saved. Another program may be using the save file.	Не удалось сохранить игру. Возможно, файл занят другой программой.
+Del	Del
+Enter	Enter
+Escape	Escape
+about # min left	осталось около # мин
+The save folder {0} is missing. Your saves in the default folder are used.	Папка сохранений {0} не найдена. Используются сохранения из обычной папки.
+Nothing can be written in that folder. Pick another one.	В эту папку нельзя записывать. Выберите другую.
+The folder has no save yet. The game starts a new one there when it loads.	В папке ещё нет сохранения. Игра начнёт там новое после загрузки.
+The save in that folder is used when the game loads.	Сохранение из этой папки действует после загрузки игры.
+The default folder is used when the game loads.	Обычная папка действует после загрузки игры.
+There is no save to export yet.	Экспортировать пока нечего.
+Could not export the save: {0}	Не удалось экспортировать сохранение: {0}
+Exported to {0}. For Cemu, copy its user folder over mlc#/usr/save/#/#c#/user.	Экспортировано в {0}. Для Cemu скопируйте оттуда папку user поверх mlc#/usr/save/#/#c#/user.
+No Breath of the Wild save found there. Pick the folder that holds # (Cemu: mlc#/usr/save/#/#c#/user).	Сохранения Breath of the Wild там нет. Выберите папку, в которой лежит # (Cemu: mlc#/usr/save/#/#c#/user).
+Could not copy the save.	Не удалось скопировать сохранение.
+Could not copy the save: {0}	Не удалось скопировать сохранение: {0}
+Save imported. It replaces the current one the next time Sheikah Recomp starts (the current save is backed up first).	Сохранение импортировано. Оно заменит нынешнее при следующем запуске Sheikah Recomp (нынешнее сначала копируется).
+Imported save is in place. The previous save was backed up.	Импортированное сохранение на месте. Прежнее скопировано.
+Backed up as {0}.	Копия сохранена как {0}.
+The backup from {0} is used when the game loads. The save you have now is backed up first.	Копия от {0} действует после загрузки игры. Нынешнее сохранение сначала копируется.
+manual	вручную
+before import	перед импортом
+That name is taken or cannot be used.	Это имя занято или не подходит.
+Made {0}. It is used when the game loads.	Профиль {0} создан. Он действует после загрузки игры.
+Type the new name above first. It must not be taken.	Сначала введите выше новое имя. Оно не должно быть занято.
+{0} is now called {1}.	{0} теперь называется {1}.
+This deletes the saves and backups of {0}. They go to the Recycle Bin.	Сохранения и копии профиля {0} будут удалены. Они попадут в корзину.
+{0} is in the Recycle Bin.	{0} теперь в корзине.
+{0} is in the Trash.	{0} теперь в корзине.
+{0} could not be deleted.	Не удалось удалить {0}.
+Remove {0}? It goes to the Recycle Bin.	Убрать {0}? Мод попадёт в корзину.
+{0} could not be removed. The game may be using it: turn the mod off, load the game again, then try once more.	Не удалось убрать {0}. Возможно, мод занят игрой: выключите его, загрузите игру заново и попробуйте ещё раз.
+Choose a checkpoint, then load any save of the same difficulty: the checkpoint opens in its place. Your slots stay as they are.	Выберите контрольную точку, затем загрузите любое сохранение той же сложности: вместо него откроется контрольная точка. Ваши ячейки не изменятся.
+Now open Continue on the title screen or System, Load in the game, and pick any save.	Теперь откройте «Продолжить» на титульном экране или «Система», «Загрузить» в игре и выберите любое сохранение.
+Slot #	Ячейка #
+Master Mode	Режим мастера
+Autosave	Автосохранение
+graphics card	видеокарта
+extended memory	расширенная память
+mods	моды
+text language	язык текста
+voice language	язык озвучки
+imported save	импортированное сохранение
+save profile	профиль
+save folder	папка сохранений
+# x #  (display)	# x #  (экран)
+# x #  (#:#, display)	# x #  (#:#, экран)
+This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	Сейчас HDR на этом мониторе недоступен. Сначала включите HDR в настройках экрана Windows.
+This graphics card cannot do ray tracing.	Эта видеокарта не умеет трассировку лучей.
+Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	Трассировка лучей тяжёлая: на средних картах FPS падает примерно вдвое. Медленно? Выключите её здесь.
+Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	Трассировка лучей включена и снижает FPS. Медленно? Выключите её на начальном экране.
+DLAA is off. {a}	DLAA выключено. {a}
+This upscaler is off. {a}	Это масштабирование выключено. {a}
+It is off. {a}	Выключено. {a}
+AMD FSR # runs instead. {a}	Вместо него работает AMD FSR #. {a}
+Dynamic upscaling turned this off, because it did not raise the FPS here.	Динамическое масштабирование выключило это: здесь оно не прибавляло FPS.
+This does not raise the FPS here. Dynamic upscaling would turn it off.	Здесь это не прибавляет FPS. Динамическое масштабирование выключило бы это.
+Your graphics card or driver does not offer it.	Ваша видеокарта или драйвер этого не умеет.
+This graphics card or driver does not support it ({0}).	Эта видеокарта или драйвер это не поддерживает ({0}).
+The driver did not say what it needs ({0}).	Драйвер не сообщил, что нужно ({0}).
+The driver has no {0}.	В драйвере нет {0}.
+The driver lacks something it needs ({0}).	В драйвере не хватает нужного ({0}).
+{0} is not beside the game.	{0} нет рядом с игрой.
+{0} is not the expected version.	{0} не той версии.
+It needs a GeForce RTX card.	Нужна карта GeForce RTX.
+The NVIDIA driver has no DLSS support files.	В драйвере NVIDIA нет файлов для DLSS.
+The NVIDIA driver is too old for it.	Драйвер NVIDIA слишком старый.
+It could not start ({0}).	Не удалось запустить ({0}).
+It could not start at this size ({0}).	Не удалось запустить при таком размере ({0}).
+It stopped working ({0}).	Перестало работать ({0}).
+The driver refused it.	Драйвер отказал.
+The driver refused it ({0}).	Драйвер отказал ({0}).
+FSR # could not start (#).	FSR # не удалось запустить (#).
+FSR # frame generation could not start (#).	Генерацию кадров FSR # не удалось запустить (#).
+FSR # stopped working (#).	FSR # перестал работать (#).
+This build was made without it.	Эта сборка сделана без этого.
+{0} is a UKMM package. Opening one takes a # KB file that is part of UKMM. It is downloaded once, from UKMM's page on GitHub, if you allow it.	{0} — пакет UKMM. Чтобы его открыть, нужен файл на # КБ из состава UKMM. Он скачивается один раз со страницы UKMM на GitHub, если вы разрешите.
+{0} was not added: {a}	{0} не добавлен: {a}
+Adding {0}...	Добавление {0}...
+Added {0}. It is used when the game loads.	Добавлено: {0}. Действует после загрузки игры.
+Converting {0}: #%	Преобразование {0}: #%
+it is a UKMM package, and converting it takes your game files, which were not found.	это пакет UKMM. Для преобразования нужны файлы игры, а они не найдены.
+most of its files are of a kind that cannot be read here.	большинство его файлов такого типа, который здесь не читается.
+# of its files could not be converted. The log names them.	Не удалось преобразовать файлов: #. Они названы в журнале.
+the mods folder cannot be written to.	в папку модов нельзя записывать.
+this folder is already in the mods folder.	эта папка уже в папке модов.
+it could not be copied, the drive may be full.	не удалось скопировать, возможно, диск заполнен.
+there is nothing in it that this game can load.	в нём нет ничего, что эта игра может загрузить.
+it could not be moved into the mods folder.	не удалось переместить в папку модов.
+it could not be unpacked.	не удалось распаковать.
+it could not be unpacked	не удалось распаковать
+it could not be unpacked. It may be damaged or have a password. Unpack it yourself and add the folder.	не удалось распаковать. Возможно, он повреждён или с паролем. Распакуйте его сами и добавьте папку.
+the program bsdtar was not found. Install it (libarchive), or unpack the mod yourself and add the folder.	программа bsdtar не найдена. Установите её (libarchive) или распакуйте мод сами и добавьте папку.
+Windows is too old to unpack it. Unpack it yourself and add the folder.	Windows слишком старая, чтобы распаковать его. Распакуйте его сами и добавьте папку.
+Windows could not unpack it. It may be damaged, have a password, or be a kind this Windows cannot read. Unpack it yourself and add the folder.	Windows не удалось распаковать его. Возможно, он повреждён, с паролем или такого типа, который эта Windows не читает. Распакуйте его сами и добавьте папку.
+UKMM's file could not be downloaded. Check your internet connection.	Не удалось скачать файл UKMM. Проверьте подключение к интернету.
+The download was not complete or not the right file. Try again.	Файл скачан не полностью или это не тот файл. Попробуйте ещё раз.
+UKMM's file could not be saved, the drive may be full.	Не удалось сохранить файл UKMM, возможно, диск заполнен.
+this is the mod's Switch version. Get its Wii U version.	это версия мода для Switch. Возьмите версию для Wii U.
+This is the mod's Switch version. Get its Wii U version.	Это версия мода для Switch. Возьмите версию для Wii U.
+its list of files is empty.	его список файлов пуст.
+the drive may be full	возможно, диск заполнен
+it is missing	не хватает файла
+it is damaged	он повреждён
+it is cut short	он обрывается
+This is an unopened UKMM package. Pick it with Add Mod Folder and it is converted.	Это неоткрытый пакет UKMM. Выберите его через «Добавить папку мода», и он будет преобразован.
+There is nothing to load in it: no content, romfs or aoc folder, no rules.txt and no patch files.	Загружать нечего: нет ни папок content, romfs или aoc, ни rules.txt, ни файлов патчей.
+Made with BCML. Its notes hold changes of a kind that cannot be read here ({0}). If something is missing, use the mod's normal download.	Сделано в BCML. В его заметках есть изменения, которые здесь не читаются ({0}). Если чего-то не хватает, возьмите обычную загрузку мода.
+made for the Switch version, whose code cannot run here	сделано для версии Switch, её код здесь не работает
+not an IPS file	это не файл IPS
+the file is cut short	файл обрывается
+address {0} is outside the game	адрес {0} вне игры
+line # does not start with an address	строка # не начинается с адреса
+line # has text without a closing quote	в строке # нет закрывающей кавычки
+line # has something that is not a byte	в строке # есть что-то, кроме байтов
+line # has half a byte	в строке # неполный байт
+it changes only part of an instruction	он меняет только часть команды
+its patch files change nothing	его файлы патчей ничего не меняют
+its patches could not be prepared	не удалось подготовить его патчи
+Move Up	Выше
+Move Down	Ниже
+Folder	Папка
+Version	Версия
+All files	Все файлы
+{0} is in the data folder.	{0} лежит в папке данных.
+The report could not be written.	Не удалось записать отчёт.
+Steam was not found on this PC.	Steam не найден на этом ПК.
+Sign in to Steam once, then try again.	Войдите один раз в Steam и попробуйте снова.
+Close Steam first (Steam menu, Exit). It would overwrite the change while it runs.	Сначала закройте Steam (меню Steam, Выход). Иначе он перезапишет изменение.
+It is already in your Steam library.	Игра уже есть в библиотеке Steam.
+Steam's shortcut list has a form this version does not know, so nothing was changed.	Список ярлыков Steam имеет незнакомый этой версии вид, поэтому ничего не изменено.
+Steam's shortcut list could not be backed up, so nothing was changed.	Не удалось скопировать список ярлыков Steam, поэтому ничего не изменено.
+Steam's shortcut list could not be written.	Не удалось записать список ярлыков Steam.
+Steam's shortcut list could not be replaced.	Не удалось заменить список ярлыков Steam.
+Added. Start Steam to see it in your library.	Добавлено. Запустите Steam, и игра появится в библиотеке.
+Picture settings chosen for this PC: {a} Change them with F#.	Настройки графики выбраны для этого ПК: {a} Меняются в меню F#.
+{a} at up to # FPS, for {b} and a #x# screen.	{a} до # FPS для {b} и экрана #x#.
+{a} with DLAA	{a} с DLAA
+{a} with DLSS	{a} с DLSS
+this PC	этого ПК
+The game's update (version #) was not found. Choose its folder in Sheikah Builder, or start with --update <folder>.	Обновление игры (версия #) не найдено. Выберите его папку в Sheikah Builder или запустите с --update <folder>.
+The game window could not be opened.	Не удалось открыть окно игры.
+Vulkan could not be started. Install the newest driver for your graphics card.	Не удалось запустить Vulkan. Установите новейший драйвер видеокарты.
+Waiting for the game	Ожидание игры
+No frames yet	Кадров пока нет
+# real	# настоящих
+# draws	# вызовов отрисовки
+#% low # FPS	низ #% # FPS
+delay #.# ms	задержка #.# мс
+Memory #.# GB	Память #.# ГБ
+Video #.# of #.# GB	Видео #.# из #.# ГБ
+Held at # (F#)	Держится # (F#)
+Dynamic #.#x	Динамическое #.#x
+target # FPS	цель # FPS
+generated frames off, no gain	сгенерированные кадры выключены, прироста нет
+Generated frames off, no gain	Сгенерированные кадры выключены, прироста нет
+generated frames gain nothing	сгенерированные кадры ничего не дают
+Generated frames gain nothing	Сгенерированные кадры ничего не дают
+Health # / #	Здоровье # / #
+Travelling to {a}	Пункт назначения: {a}
+where you were	прежнее место
+those coordinates	заданные координаты
+the spot	выбранная точка
+Leave:	Выйти:
+Move:	Движение:
+Up, down:	Вверх, вниз:
+Fast, slow:	Быстро, медленно:
+Filter:	Фильтр:
+Hour:	Время:
+Picture:	Снимок:
+both stick clicks	нажать оба стика
+left stick	левый стик
+d-pad up	крестовина вверх
+d-pad down	крестовина вниз
+d-pad left, right	крестовина влево, вправо
+add keyframe (#)	добавить точку (#)
+remove keyframe	убрать точку
+keyframe (#)	точка (#)
+play path (#.#s)	проиграть путь (#.# с)
+play (#.#s)	проиграть (#.# с)
+undo	отменить
+clear	очистить
+loop (On)	повтор (вкл.)
+loop (Off)	повтор (выкл.)
+speed	скорость
+none	нет
+monochrome	чёрно-белый
+old photo	старое фото
+punchy	сочный
+late sun	вечернее солнце
+frost	мороз
+Leave this one	Оставить этот
+Drop	Бросить
+Sort	Сортировать
+No room. Choose what to leave behind.	Нет места. Выберите, что оставить.
+Hidden Koroks	Спрятанные короки
+A Korok is near	Рядом корок
+Looking for Koroks.	Поиск короков.
+Where I am	Где я сейчас
+All places	Все места
+Internal resolution #%	Внутреннее разрешение #%
+{0}, Internal resolution #%	{0}, внутреннее разрешение #%
+Highest quality	Высшее качество
+Native size	Родной размер
+Highest performance	Высшая скорость
+FSR # {a}	FSR # {a}
+DLSS {a}	DLSS {a}
+XeSS {a}	XeSS {a}
+Shadows {a}	Тени {a}
+Draw distance {a}	Дальность прорисовки {a}
+Uncapped	Без предела
+Frame rate #	FPS #
+Frame rate no limit	FPS без предела
+Camera sweep	Вращение камеры
+#% Low	Низ #%
+#.#% Low	Низ #.#%
+Mean ms	Среднее, мс
+#% under ms	#% ниже, мс
+Longest ms	Дольше всего, мс
+Stutters	Рывки
+Average FPS	Средний FPS
+Peak Video Memory	Пик видеопамяти
+Place	Место
+Frames at # FPS or more: #.#%, # to #: #.#%, # to #: #.#%, under #: #.#%	Кадры при # FPS и выше: #.#%, #-#: #.#%, #-#: #.#%, ниже #: #.#%
+#.# to #.# ms per frame, usually #.# ms.	от #.# до #.# мс на кадр, обычно #.# мс.
+#.# to #.# ms per frame, usually #.# ms. The thin line is the saved run.	от #.# до #.# мс на кадр, обычно #.# мс. Тонкая линия — сохранённый тест.
+Speed test	Тест скорости
+Speed test  # / #	Тест скорости  # / #
+Travelling...	Перемещение...
+Letting it settle...	Ждём, пока всё уляжется...
+Going back...	Возвращение...
+Counting frames...	Подсчёт кадров...
+Quick	Быстро
+Single	Одно
+Current	Текущее
+Location	Место
+Stop Benchmark	Остановить тест
+Stop	Остановить
+Compare with a saved run	Сравнить с сохранённым тестом
+Replace it	Заменить
+Keep this run	Сохранить этот тест
+Later runs are now compared with this one.	Следующие тесты сравниваются с этим.
+Stop comparing	Не сравнивать
+Forget it	Забыть
+Results as text	Результаты текстом
+Copy	Копировать
+Copied.	Скопировано.
+Results as a table (CSV)	Результаты таблицей (CSV)
+Saved {0}	Сохранено: {0}
+The table could not be saved.	Не удалось сохранить таблицу.
+Video memory in the game: about #.# of #.# GB. Near the limit: lower the resolution or the shadows if the game stutters.	Видеопамять в игре: около #.# из #.# ГБ. Близко к пределу: снизьте разрешение или тени, если игра дёргается.
+Video memory: #.# of #.# GB. Almost full: lower the resolution or the shadows if the game stutters.	Видеопамять: #.# из #.# ГБ. Почти заполнена: снизьте разрешение или тени, если игра дёргается.
+Reset amiibo Data	Сбросить данные amiibo
+The game's amiibo rune finds the figure on the reader. Your dump files are never changed.	Руна amiibo в игре находит фигурку на считывателе. Файлы ваших копий никогда не меняются.
+Series	Серия
+Placed	На считывателе
+Choose	Выбрать
+Not found	Не найдено
+Not set up	Не настроено
+Update #.#.#	Обновление #.#.#
+#.# GB in all. The game reads these folders and never changes them.	Всего #.# ГБ. Игра только читает эти папки и никогда их не меняет.
+Change Game Files	Сменить файлы игры
+Open Builder	Открыть Builder
+Uses CPU and GPU	Нагружает CPU и GPU
+Uses CPU	Нагружает CPU
+At the next start	При следующем запуске
+Never done	Ещё не было
+DSU Server	Сервер DSU
+Usually #.#.#.#:#.	Обычно #.#.#.#:#.
+Keys and mouse	Клавиши и мышь
+The controller's gyro	Гироскоп контроллера
+The DSU server	Сервер DSU
+Type help for the list of commands. Items you give stay in your save.	Введите help, чтобы увидеть команды. Выданные предметы остаются в сохранении.
+Command	Команда
+English (UK)	Английский (Великобритания)
+Spanish	Испанский
+German	Немецкий
+Italian	Итальянский
+Dutch	Нидерландский
+Russian	Русский
+Japanese	Японский
+Mouse #	Мышь #
+Key #	Клавиша #
+Axis #	Ось #
+Button #	Кнопка #
+Home	Home
+Capture	Захват
+Left Trigger	Левый курок
+Right Trigger	Правый курок
+Left Shoulder	Левый бампер
+Right Shoulder	Правый бампер
+South (bottom)	Юг (снизу)
+East (right)	Восток (справа)
+West (left)	Запад (слева)
+North (top)	Север (сверху)
+Back / Select	Back / Select
+Guide / Home	Guide / Home
+Misc / Capture	Доп. / Захват
+Touchpad	Сенсорная панель
+Paddle R#	Лепесток R#
+Paddle L#	Лепесток L#
+Return	Enter
+Backspace	Backspace
+CapsLock	Caps Lock
+Insert	Insert
+PageUp	Page Up
+PageDown	Page Down
+End	End
+PrintScreen	Print Screen
+ScrollLock	Scroll Lock
+Pause	Pause
+Left Alt	Левый Alt
+Right Alt	Правый Alt
+Right Shift	Правый Shift
+Right Ctrl	Правый Ctrl
+Keypad {a}	Цифр. блок {a}
+Breath of the Wild (Wii U v#.#.#), recompiled to native code. Graphics use Cemu's Latte layer (MPL-#.#) on Vulkan. Not affiliated with Nintendo. NVIDIA DLSS and Reflex are technologies of NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, copyright Intel Corporation, under Intel's XeSS licence. Colour tables from FreshLUTs (CC#). Notices are in THIRD_PARTY_NOTICES.md.	Breath of the Wild (Wii U v#.#.#), перекомпилированная в родной код. Графика использует слой Latte из Cemu (MPL-#.#) на Vulkan. Не связано с Nintendo. NVIDIA DLSS и Reflex — технологии NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, авторские права Intel Corporation, по лицензии Intel XeSS. Таблицы цветов из FreshLUTs (CC#). Уведомления в THIRD_PARTY_NOTICES.md.
+its notes are damaged	его заметки повреждены
+Preset {0}	Набор {0}
+Protanopia	Протанопия
+Deuteranopia	Дейтеранопия
+Tritanopia	Тританопия
+Esc	Esc
+PgUp PgDn	PgUp PgDn
+Buttons	Кнопки
+Key bindings remap keyboard controller	Клавиши назначить клавиатура контроллер
+Async shader compile is enabled but not supported by the graphics driver	Асинхронные шейдеры включены, но видеодрайвер их не поддерживает
+Cemu will use synchronous compilation which can cause additional stutter	Cemu будет собирать их синхронно, рывков может стать больше
+RADV_DEBUG=llvm set automatically to avoid crashing due to a driver bug. If possible update mesa to #.#.# or newer	RADV_DEBUG=llvm включён автоматически, чтобы избежать вылетов из-за ошибки драйвера. По возможности обновите mesa до #.#.# или новее

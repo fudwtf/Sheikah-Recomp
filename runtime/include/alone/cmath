@@ -1,0 +1,11 @@
+#pragma once
+enum { FP_NAN, FP_INFINITE, FP_ZERO, FP_SUBNORMAL, FP_NORMAL };
+
+static __attribute__((always_inline)) inline double fabs(double v) { return __builtin_fabs(v); }
+static __attribute__((always_inline)) inline float fabsf(float v) { return __builtin_fabsf(v); }
+
+namespace std {
+static __attribute__((always_inline)) inline bool isnan(double v) { return __builtin_isnan(v); }
+static __attribute__((always_inline)) inline int fpclassify(float v) { return __builtin_fpclassify(FP_NAN, FP_INFINITE, FP_NORMAL, FP_SUBNORMAL, FP_ZERO, v); }
+static __attribute__((always_inline)) inline float copysign(float v, float sign) { return __builtin_copysignf(v, sign); }
+}

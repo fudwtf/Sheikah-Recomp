@@ -1,0 +1,16 @@
+/generated/
+/build/
+/build-*/
+/dist/
+/libs/
+/backups/
+/tools/difftest/cases.cpp
+/pgo/*
+!/pgo/sheikah.profdata
+/third_party/*
+!/third_party/smaa/
+__pycache__/
+*.pyc
+*.log
+*.rpx
+*.rpl

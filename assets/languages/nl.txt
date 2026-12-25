@@ -1,0 +1,1156 @@
+Loading game...	Spel laden...
+Combining mods: # of #	Mods samenvoegen: # van #
+Preparing shaders	Shaders voorbereiden
+about # s left	nog ongeveer # s
+Esc or B: play now	Esc of B: nu spelen
+Ready	Klaar
+(Default)	(standaard)
+About	Over
+Adding a mod. See Mods in the menu (F#).	Mod wordt toegevoegd. Zie Mods in het menu (F#).
+Archived Saves	Gearchiveerde saves
+Benchmark	Snelheidstest
+Cancel	Annuleren
+Close Sheikah Recomp?	Sheikah Recomp sluiten?
+Close it	Sluiten
+Close the pause menu and the test begins.	Sluit het pauzemenu en de test begint.
+Controller connected:	Controller verbonden:
+Controller disconnected:	Controller losgekoppeld:
+Copy Profile	Profiel kopiëren
+Default: {0}	Standaard: {0}
+Disable All	Alles uitzetten
+Done	Klaar
+Each profile has its own save and backups. Another one is used when the game loads.	Elk profiel heeft eigen saves en back-ups. Een ander profiel geldt zodra het spel laadt.
+Enable All	Alles aanzetten
+Figures	Figuren
+Frame rate cap restored	FPS-limiet hersteld
+Frame rate held at # FPS (F# to release)	Beeldsnelheid op # FPS gehouden (F# om los te laten)
+Game Files	Spelbestanden
+Gameplay	In het spel
+Installed Mods	Geïnstalleerde mods
+Key Bindings	Toetsen en knoppen
+Link cannot travel right now	Link kan nu niet reizen
+Load	Laden
+Load Now	Nu laden
+Load a save first	Laad eerst een save
+Load a save of the same difficulty to open the checkpoint	Laad een save met dezelfde moeilijkheid om het controlepunt te openen
+Load the game again now? Progress since your last save is lost.	Het spel nu opnieuw laden? Voortgang sinds je laatste save gaat verloren.
+Load the game again to use:	Laad het spel opnieuw voor:
+Manage Profile	Profiel beheren
+Mods are made by other people and are not checked here. Back up your saves before you try one, and turn mods off before you report a bug.	Mods zijn door anderen gemaakt en worden hier niet gecontroleerd. Maak een back-up van je saves voordat je er een probeert, en zet mods uit voordat je een fout meldt.
+Mods that change the same file are combined when the game starts. Where two want different things, the lower one wins.	Mods die hetzelfde bestand wijzigen, worden bij het starten samengevoegd. Willen er twee iets anders, dan wint de onderste.
+Movement and Camera	Beweging en camera
+Name of a new profile	Naam van een nieuw profiel
+New Profile	Nieuw profiel
+No manual saves kept yet.	Nog geen handmatige saves bewaard.
+No mods yet.	Nog geen mods.
+No saves yet.	Nog geen saves.
+Nothing found. Try another word, such as shadow, camera or save.	Niets gevonden. Probeer een ander woord, zoals schaduw, camera of save.
+Open	Openen
+Photo saved:	Foto opgeslagen:
+Pick a cell, then press the new key or button. Esc cancels, Delete leaves a key empty.	Kies een vak en druk op de nieuwe toets of knop. Esc annuleert, Delete laat het leeg.
+Pick a setting to see what it does.	Kies een instelling om te zien wat ze doet.
+Picked	Gekozen
+Press...	Druk...
+Profile	Profiel
+Profiles	Profielen
+Quit	Afsluiten
+Quit Game	Spel afsluiten
+Quit the game? Progress since your last save is lost.	Het spel afsluiten? Voortgang sinds je laatste save gaat verloren.
+Remove	Verwijderen
+Rename	Hernoemen
+Replaces {0} file of {1}, which cannot be combined.	Vervangt {0} bestand van {1}, samenvoegen kan niet.
+Replaces {0} files of {1}, which cannot be combined.	Vervangt {0} bestanden van {1}, samenvoegen kan niet.
+Reset All Bindings	Alle toetsen herstellen
+Reset Page	Pagina herstellen
+Restore	Herstellen
+Results	Resultaten
+Results so far (stopped)	Resultaten tot nu toe (gestopt)
+Save Slots	Saveplekken
+Screenshot failed	Schermafdruk mislukt
+Screenshot saved:	Schermafdruk opgeslagen:
+Search figures	Figuren zoeken
+Search settings	Instellingen zoeken
+Search settings (Ctrl+F)	Instellingen zoeken (Ctrl+F)
+Shortcuts	Sneltoetsen
+Slot	Plek
+Space	Spatie
+Speed test finished. See the Tools page	Test klaar. Zie de pagina Extra
+Speed test stopped	Test gestopt
+The checkpoint could not be read	Het controlepunt is onleesbaar
+The chest could not be made	De kist kon niet worden gemaakt
+The game's list of places is not ready yet	De lijst met plaatsen is nog niet klaar
+The map is not ready yet	De kaart is nog niet klaar
+The test needs a loaded save with Link in the world.	De test heeft een geladen save nodig met Link in de wereld.
+This one cannot be left behind	Deze kan niet worden achtergelaten
+To the start screen	Naar het startscherm
+Total Play Time	Totale speeltijd
+by {0}	door {0}
+close	sluiten
+code patches	codepatches
+page	pagina
+reset	herstellen
+select	kiezen
+{0} file combined with {1}.	{0} bestand samengevoegd met {1}.
+{0} files combined with {1}.	{0} bestanden samengevoegd met {1}.
+{1} replaces {0} of its files, which cannot be combined.	{1} vervangt {0} van zijn bestanden, samenvoegen kan niet.
+Display	Beeldscherm
+Graphics Preset	Grafische voorinstelling
+Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Zet alle grafische opties op deze pagina in één keer, behalve raytracing. Laag is voor zwakke pc's, Gemiddeld is gelijk aan de Wii U, Ultra en Extreem vragen een sterke kaart.
+Low	Laag
+Medium	Gemiddeld
+High	Hoog
+Ultra	Ultra
+Extreme	Extreem
+Handheld	Handheld
+Custom	Aangepast
+Auto-Detect Settings	Automatisch bepalen
+Picks the graphics preset, anti-aliasing and FPS limit that suit your graphics card, processor and monitor.	Kiest de voorinstelling, anti-aliasing en FPS-limiet die passen bij je videokaart, processor en monitor.
+Use	Gebruiken
+Transparent Menu	Doorzichtig menu
+On the Graphics page, so you can judge a change right away.	Op de pagina Beeld, zodat je een wijziging meteen ziet.
+Fullscreen	Volledig scherm
+Same as pressing F# or Alt+Enter.	Hetzelfde als F# of Alt+Enter.
+Fullscreen Mode	Soort volledig scherm
+Borderless leaves the monitor alone. Exclusive switches it to the size below.	Randloos laat de monitor met rust. Exclusief zet hem op de grootte hieronder.
+Automatic	Automatisch
+Borderless	Randloos
+Exclusive	Exclusief
+Monitor	Monitor
+Where the game window appears.	Waar het spelvenster verschijnt.
+Graphics Card	Videokaart
+Automatic takes the fastest one in this PC.	Automatisch neemt de snelste in deze pc.
+Resolution	Resolutie
+The size of the window, or of the picture in fullscreen.	Grootte van het venster, of van het beeld op volledig scherm.
+Ultrawide Support	Ultrabreed
+Fills screens that are not #:# with a wider view. Off adds black bars.	Vult schermen die niet #:# zijn met een breder beeld. Uit geeft zwarte balken.
+#:# Cutscenes	Tussenfilmpjes in #:#
+Shows cutscenes framed at #:#, as they were made.	Toont tussenfilmpjes in #:#, zoals ze gemaakt zijn.
+Field of View	Gezichtsveld
+Higher shows more around Link; #% is the Wii U's.	Hoger toont meer rond Link; #% is dat van de Wii U.
+FPS Limit	FPS-limiet
+Frames per second. Game speed stays right at every value.	Beelden per seconde. De spelsnelheid klopt bij elke waarde.
+Monitor Refresh Rate	Verversing van de monitor
+Off	Uit
+On: no tearing. Fast: no tearing, less delay. Adaptive: like On, but late frames are not held back. Off: least delay, may tear.	Aan: geen scheuren. Snel: geen scheuren, minder vertraging. Adaptief: als Aan, zonder late beelden tegen te houden. Uit: minste vertraging, kan scheuren.
+On	Aan
+Fast	Snel
+Adaptive	Adaptief
+FPS Counter	FPS-teller
+Same as pressing F#.	Hetzelfde als F#.
+Detailed	Uitgebreid
+Image Quality	Beeldkwaliteit
+Anti-Aliasing	Anti-aliasing
+Smooths jagged edges. FXAA is what the Wii U uses, SMAA is crisper, TAA is calmer in motion. DLAA is the best and needs a GeForce RTX.	Maakt kartelranden glad. FXAA is die van de Wii U, SMAA is scherper, TAA is rustiger in beweging. DLAA is het best en vraagt een GeForce RTX.
+Upscaling	Opschalen
+Renders fewer pixels and rebuilds the rest for more FPS. The HUD is not affected.	Berekent minder pixels en vult de rest aan voor meer FPS. De HUD verandert niet.
+Upscaling Quality	Kwaliteit van opschalen
+Quality looks best, Performance runs best. Native rebuilds at full size, for looks only. Dynamic adjusts itself while you play.	Kwaliteit is het mooist, Prestaties het snelst. Native werkt op volle grootte, alleen voor het beeld. Dynamisch past zich aan tijdens het spelen.
+Ultra Quality	Ultrakwaliteit
+Quality	Kwaliteit
+Balanced	Gebalanceerd
+Performance	Prestaties
+Ultra Performance	Ultraprestaties
+Native	Native
+Dynamic	Dynamisch
+DLSS Model	DLSS-model
+The network behind DLSS and DLAA. K has the best picture. J smears less but shimmers more. M and L are newer: sharper at low levels, slower on RTX # and # cards.	Het netwerk achter DLSS en DLAA. K heeft het beste beeld. J veegt minder maar flikkert meer. M en L zijn nieuwer: scherper op lage niveaus, trager op RTX # en #.
+Resolution Scale	Resolutieschaal
+Size of the world compared with your window. Lower is faster, higher is finer.	Grootte van de wereld ten opzichte van je venster. Lager is sneller, hoger is fijner.
+Sharpening	Scherpte
+Brings out fine detail in the world with AMD CAS.	Haalt fijne details in de wereld naar voren met AMD CAS.
+Frame Generation	Beeldgeneratie
+Adds generated frames between the real ones. Controls react slightly later.	Voegt gemaakte beelden tussen de echte in. De besturing reageert iets later.
+Frame Generation Multiplier	Factor beeldgeneratie
+#x adds one frame after each real one. #x and #x are for the GeForce RTX # series with DLSS.	#x voegt één beeld toe na elk echt beeld. #x en #x zijn voor de GeForce RTX #-serie met DLSS.
+Base FPS Limit	Basislimiet FPS
+Limit for the frames the game makes itself. Automatic works it out from your FPS limit.	Limiet voor de beelden die het spel zelf maakt. Automatisch leidt die af van je FPS-limiet.
+Shortens the time from pressing a button to seeing it.	Verkort de tijd tussen een druk op de knop en het beeld.
+On + Boost	Aan + Boost
+Async Shaders	Asynchrone shaders
+Keeps the game moving when it meets a new effect, which may pop in slightly late once. Off waits for it and hitches.	Het spel loopt door bij een nieuw effect, dat één keer iets later kan verschijnen. Uit wacht erop en hapert.
+World	Wereld
+Draw Distance	Zichtafstand
+How far away plants, rocks, buildings and enemies are still shown.	Hoe ver planten, rotsen, gebouwen en vijanden te zien zijn.
+Medium (Default)	Gemiddeld (standaard)
+Grass	Gras
+Off leaves the ground bare and saves a lot of work.	Uit laat de grond kaal en scheelt veel werk.
+Distant Grass	Gras in de verte
+The flat grass beyond the detailed blades.	Het platte gras voorbij de gedetailleerde sprieten.
+Grass Distance	Grasafstand
+How far from Link grass grows.	Hoe ver rond Link gras groeit.
+Same as Draw Distance	Gelijk aan zichtafstand
+Stars	Sterren
+Makes the night sky richer.	Maakt de nachthemel rijker.
+Anisotropic Filtering	Anisotrope filtering
+Keeps roads and floors crisp when seen at an angle.	Houdt wegen en vloeren scherp onder een hoek.
+Texture Quality	Textuurkwaliteit
+Swaps in finer textures sooner.	Toont fijnere texturen eerder.
+Fog	Mist
+Haze over far hills. Lower lets you see them better.	Nevel over verre heuvels. Lager laat ze beter zien.
+Lighting	Belichting
+Shadow Quality	Schaduwkwaliteit
+Finer edges on sun shadows. Extreme slows down even fast cards.	Fijnere randen aan zonneschaduwen. Extreem vertraagt ook snelle kaarten.
+Bloom	Bloom
+Glow around bright things. #% is the Wii U's amount.	Gloed rond heldere dingen. #% is de waarde van de Wii U.
+Depth of Field	Scherptediepte
+Softens what is far away.	Verzacht wat ver weg is.
+Map Blur	Kaartvervaging
+The short blur when you open or zoom the map.	De korte vervaging bij het openen of zoomen van de kaart.
+Ambient Occlusion	Omgevingsschaduw
+Gentle darkness where surfaces meet and under leaves.	Zachte donkerte waar vlakken samenkomen en onder bladeren.
+Enhanced Ambient Occlusion	Betere omgevingsschaduw
+A second, more detailed pass for grass and small objects.	Een tweede, fijnere stap voor gras en kleine dingen.
+Contact Shadows	Contactschaduwen
+Fills in the small shadows that the big shadow map misses.	Vult kleine schaduwen aan die de grote schaduwkaart mist.
+Lens Flare	Lensschittering
+Glare when you look toward the sun.	Schittering als je naar de zon kijkt.
+Light Shafts	Lichtstralen
+Visible rays between trees and through windows.	Zichtbare stralen tussen bomen en door ramen.
+Local Lights	Lokale lichten
+Off keeps flames visible but they no longer light their surroundings.	Uit laat vlammen zichtbaar, maar ze verlichten niets meer.
+Tone Mapping	Tonemapping
+The tone mapping that gives the game its look. Off is harsher.	De tonemapping die het spel zijn uiterlijk geeft. Uit is harder.
+Ray Tracing	Raytracing
+Real light paths for the effects below. Demanding, and needs a card built for it.	Echte lichtpaden voor de effecten hieronder. Zwaar, vraagt een geschikte kaart.
+RT Shadows	RT-schaduwen
+Crisp near the object, softer with distance, like outdoors.	Scherp bij het voorwerp, zachter verderop, zoals buiten.
+RT Water Reflections	RT-spiegeling in water
+Lakes and rivers mirror Link and what surrounds them.	Meren en rivieren spiegelen Link en zijn omgeving.
+RT Surface Reflections	RT-spiegeling op vlakken
+Armour, blades and other shiny things pick up their surroundings.	Harnassen, klingen en glimmende dingen spiegelen hun omgeving.
+RT Global Illumination	RT-globale belichting
+Sunlit ground and walls pass light and colour on to the shade beside them.	Zonnige grond en muren geven licht en kleur door aan de schaduw ernaast.
+RT Off-Screen Reflections	RT-spiegeling buiten beeld
+Reflections can show things you just turned away from. Takes around # MB of video memory.	Spiegelingen tonen ook wat je net niet meer ziet. Kost ongeveer # MB videogeheugen.
+RT Samples	RT-stralen
+Higher is cleaner and costs more.	Meer is schoner en kost meer.
+RT Resolution	RT-resolutie
+Full uses four times as many rays as Half.	Vol gebruikt vier keer zoveel stralen als Half.
+Half	Half
+Full	Vol
+RT Distance	RT-afstand
+Past this distance the ordinary shadows and reflections take over.	Daarna nemen gewone schaduwen en spiegelingen het over.
+Short	Kort
+Long	Lang
+Colour	Kleur
+Colour Preset	Kleurvoorinstelling
+Fills in the five sliders under it.	Vult de vijf schuiven eronder in.
+Neutral	Neutraal
+Sunset	Zonsondergang
+Moonlight	Maanlicht
+Vibrant	Levendig
+Film	Film
+Faded	Vervaagd
+Exposure	Belichting (EV)
+Overall lightness of the world.	Algemene helderheid van de wereld.
+Contrast	Contrast
+Saturation	Verzadiging
+All the way down is black and white.	Helemaal omlaag is zwart-wit.
+Temperature	Temperatuur
+Left for colder blue, right for warmer orange.	Links kouder blauw, rechts warmer oranje.
+Tint	Tint
+Left for green, right for pink.	Links groen, rechts roze.
+A colour table that recolours the picture. Yours go in the luts folder as .cube or .png.	Een kleurtabel die het beeld omkleurt. Die van jou gaan als .cube of .png in de map luts.
+None	Geen
+Frost	Vorst
+Shore	Kust
+LUT Strength	LUT-sterkte
+Mix between the plain and the recoloured picture.	Mengsel van het gewone en het omgekleurde beeld.
+LUT Folder	LUT-map
+Put your .cube and .png files here. They are listed right away.	Zet je .cube- en .png-bestanden hier. Ze verschijnen meteen.
+Colour Blind Mode	Kleurenblindmodus
+Moves problem colours apart so they are easier to tell from each other.	Zet lastige kleuren verder uit elkaar, zodat je ze beter onderscheidt.
+Colour Blind Strength	Sterkte kleurenblindmodus
+How far those colours are moved.	Hoe ver die kleuren verschuiven.
+Auto follows the HDR switch in Windows.	Auto volgt de HDR-schakelaar van Windows.
+Auto	Auto
+HDR Preset	HDR-voorinstelling
+Three sets of the values below. Off is the plain picture.	Drie sets van de waarden hieronder. Uit is het gewone beeld.
+Preset #	Voorinstelling #
+Save HDR Preset	HDR-voorinstelling opslaan
+Stores the values below in the preset you chose last.	Bewaart de waarden hieronder in de laatst gekozen voorinstelling.
+Save	Opslaan
+HDR Tone Mapping	HDR-tonemapping
+How bright light is squeezed onto your screen. Extended holds more detail and colour in it than the game does.	Hoe fel licht op je scherm past. Uitgebreid houdt meer detail en kleur dan het spel.
+Original	Origineel
+Extended	Uitgebreid
+Peak Brightness	Piekhelderheid
+Set this to your monitor's peak brightness.	Zet dit op de piekhelderheid van je monitor.
+Game Brightness	Spelhelderheid
+Level of plain white in the world.	Niveau van gewoon wit in de wereld.
+HUD Brightness	HUD-helderheid
+Level of plain white in menus and on the HUD.	Niveau van gewoon wit in menu's en op de HUD.
+SDR Gamma	SDR-gamma
+Makes dark areas look as deep as on an ordinary screen.	Maakt donkere delen zo diep als op een gewoon scherm.
+Colour Gamut	Kleurbereik
+BT.# allows stronger colours than BT.#.	BT.# laat sterkere kleuren toe dan BT.#.
+Highlights	Hoge lichten
+#% is neutral.	#% is neutraal.
+Shadows	Schaduwen
+Highlight Saturation	Verzadiging hoge lichten
+Flare Reduction	Waas verminderen
+Deepens washed-out dark places. #% changes nothing.	Verdiept flets donkere plekken. #% verandert niets.
+Hue Correction	Tintcorrectie
+Pulls the tint of bright colours back toward the normal picture.	Trekt de tint van felle kleuren terug naar het gewone beeld.
+Highlight Blowout	Uitbleken van licht
+How much very bright colours bleach out, as they do without HDR.	Hoe sterk zeer felle kleuren uitbleken, zoals zonder HDR.
+SDR Blend	SDR-menging
+Below this level the picture is the normal one.	Onder dit niveau is het beeld het gewone.
+Original Colour Grading	Originele kleurstijl
+How strongly the game's colour styling is applied.	Hoe sterk de kleurstijl van het spel wordt toegepast.
+HDR Bloom	HDR-bloom
+Strength of the glow around bright things while HDR is on.	Sterkte van de gloed rond heldere dingen met HDR.
+Volume	Volume
+Master Volume	Hoofdvolume
+Everything together. #% is the Wii U's level.	Alles samen. #% is het niveau van de Wii U.
+Sensor Volume	Sensorvolume
+How loud the Sheikah Sensor is.	Hoe luid de Sheikah-sensor is.
+Music Volume	Muziekvolume
+Only the music, not effects or voices.	Alleen de muziek, geen effecten of stemmen.
+Audio Output	Geluidsuitvoer
+Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	Waarmee je luistert. #.# moet ook in Windows zijn ingesteld; #D-koptelefoon past bij elke koptelefoon.
+Stereo	Stereo
+#.# surround	#.#-surround
+#D headphones	#D-koptelefoon
+Reverb	Galm
+Echoes inside shrines, caves and halls.	Echo's in heiligdommen, grotten en zalen.
+Movie Audio	Filmgeluid
+Off plays the recorded movies silently.	Uit speelt opgenomen filmpjes zonder geluid.
+Mute in Background	Stil op de achtergrond
+No sound while you use another program.	Geen geluid terwijl je een ander programma gebruikt.
+Controller	Controller
+Rumble	Trillen
+The controller shakes along with the action.	De controller trilt mee met de actie.
+Rumble Strength	Trilsterkte
+#% is normal.	#% is normaal.
+Free Camera Shortcut	Sneltoets vrije camera
+Click both sticks together to turn the free camera on and off. Home on the keyboard always does. While it is on, F# or d-pad up changes the filter, [ and ] or d-pad left and right the hour, F# or d-pad down saves a picture.	Druk beide sticks samen in om de vrije camera aan en uit te zetten. Home op het toetsenbord kan altijd. Intussen wijzigt F# of d-pad omhoog het filter, [ en ] of d-pad links en rechts het uur, F# of d-pad omlaag slaat een foto op.
+Guide Button Menu	Menu met Guide-knop
+The Guide button opens this menu. Turn it off if Steam's menu opens at the same time. F# and holding - and + still open this menu.	De Guide-knop opent dit menu. Zet dit uit als het Steam-menu tegelijk opent. F# of - en + ingedrukt houden openen het nog steeds.
+Background Input	Invoer op de achtergrond
+Keep playing by controller while you use another window.	Blijf met de controller spelen terwijl je een ander venster gebruikt.
+Disable Keyboard	Toetsenbord uitzetten
+Only the F keys still respond.	Alleen de F-toetsen reageren nog.
+D-Pad Movement	Lopen met d-pad
+The d-pad steers Link as well as the stick.	De d-pad stuurt Link net als de stick.
+Menu Wraparound	Doorlopende menu's
+Going past the end of a game menu brings you to its other side.	Voorbij het einde van een spelmenu ga je naar de andere kant.
+Xbox Menu Controls	Xbox-menubesturing
+For this menu only: confirm at the bottom, back on the right, as on Xbox.	Alleen in dit menu: bevestigen onder, terug rechts, zoals op Xbox.
+Dynamic Button Prompts	Dynamische knophulp
+On-screen prompts change with the buttons you assign.	Knoppen in beeld volgen wat jij instelt.
+Button Icons	Knoppictogrammen
+The buttons the game's prompts show. Automatic: Nintendo buttons for every controller, keys for the keyboard. Match Controller: the buttons printed on yours.	De knoppen die het spel toont. Automatisch: Nintendo-knoppen voor elke controller, toetsen voor het toetsenbord. Zoals controller: wat op de jouwe staat.
+Match Controller	Zoals controller
+Keyboard	Toetsenbord
+Button Layout	Knopindeling
+Where the four face buttons sit on the HUD diamond. Automatic: follows your bindings.	Waar de vier knoppen in de ruit van de HUD staan. Automatisch: volgt je instellingen.
+Swap A/B	A/B wisselen
+Swap X/Y	X/Y wisselen
+Sticks	Sticks
+Left Stick Deadzone	Dode zone links
+The dead zone. More stops Link from drifting by himself.	De dode zone. Meer voorkomt dat Link uit zichzelf loopt.
+Right Stick Deadzone	Dode zone rechts
+The dead zone. More stops the camera from drifting by itself.	De dode zone. Meer voorkomt dat de camera uit zichzelf beweegt.
+Right Stick Rotation	Draaiing rechterstick
+Corrects a right stick that is mounted sideways.	Corrigeert een rechterstick die gedraaid is ingebouwd.
+# degrees clockwise	# graden rechtsom
+# degrees	# graden
+# degrees counter-clockwise	# graden linksom
+Right Stick Debounce	Terugveren rechterstick negeren
+In menus, letting go of the stick no longer flips a page back.	In menu's bladert het loslaten van de stick niet meer terug.
+Camera Speed Override	Eigen camerasnelheid
+Sets your own right stick speed, beyond the game's fastest setting.	Stelt je eigen snelheid voor de rechterstick in, voorbij het maximum van het spel.
+Horizontal Camera Speed	Horizontale camerasnelheid
+Vertical Camera Speed	Verticale camerasnelheid
+Mouse	Muis
+Mouse Look	Camera met muis
+F# releases the pointer, and so does holding Left Alt.	F# laat de aanwijzer los, linker Alt ingedrukt houden ook.
+Mouse Sensitivity	Muisgevoeligheid
+The camera turns exactly as far as the mouse moves, at any frame rate.	De camera draait precies zo ver als de muis, bij elke beeldsnelheid.
+Vertical Mouse Sensitivity	Verticale muisgevoeligheid
+Compared with the speed above.	Ten opzichte van de snelheid hierboven.
+Aiming Mouse Sensitivity	Muisgevoeligheid bij richten
+With the bow drawn, compared with the speed above.	Met gespannen boog, ten opzichte van de snelheid hierboven.
+Invert Mouse Y	Muis-Y omkeren
+Leaves the stick as it is.	De stick blijft zoals hij is.
+Mouse Bow Controls	Boog met muis
+Right button draws, left button shoots. The shield then needs another key.	Rechterknop spant, linkerknop schiet. Het schild heeft dan een andere toets nodig.
+Mouse in Menus	Muis in menu's
+Point and click in the inventory, map and talks. When off, you use the movement keys there.	Wijs en klik in je inventaris, kaart en gesprekken. Als dit uit staat, gebruik je daar de bewegingstoetsen.
+Motion	Bewegingsbesturing
+Motion Source	Bron van beweging
+What supplies motion for aiming and tilting. DSU is for apps like BetterJoy and DS#Windows.	Wat beweging levert voor richten en kantelen. DSU is voor apps als BetterJoy en DS#Windows.
+DSU address	DSU-adres
+Motion Device	Bewegingsapparaat
+What is sending motion at the moment.	Wat nu beweging stuurt.
+Gyro Sensitivity	Gyrogevoeligheid
+Aim movement per controller movement.	Richtbeweging per controllerbeweging.
+Vertical Gyro Sensitivity	Verticale gyrogevoeligheid
+Invert Gyro	Gyro omkeren
+Reverses the chosen direction.	Keert de gekozen richting om.
+Vertical	Verticaal
+Horizontal	Horizontaal
+Both	Beide
+Gyro Roll	Gyro als stuur
+Rolling the controller like a wheel counts as turning it.	De controller draaien als een stuur telt als draaien.
+Keyboard Shrine Tilt	Kantelen met toetsenbord
+The tilt keys stand in for the gyro at tilting shrine devices.	De kanteltoetsen vervangen de gyro bij kantelapparaten in heiligdommen.
+Mouse Shrine Tilt	Kantelen met muis
+Hold the tilt key and drag to turn a tilting device.	Houd de kanteltoets in en sleep om een apparaat te draaien.
+Stick Shrine Tilt Speed	Kantelsnelheid met stick
+For controllers without a gyro.	Voor controllers zonder gyro.
+Invert Stick Shrine Tilt	Kantelen met stick omkeren
+Reverses the chosen direction for tilting devices.	Keert de gekozen richting om bij kantelapparaten.
+Game Options	Spelopties
+Invert Camera Y	Camera-Y omkeren
+Push up to look down, like flight controls. Works for stick and mouse.	Omhoog kijkt omlaag, zoals in een vliegtuig. Voor stick en muis.
+Invert Camera X	Camera-X omkeren
+Push left to look right. Works for stick and mouse.	Links kijkt naar rechts. Voor stick en muis.
+Camera Speed	Camerasnelheid
+Speed of the camera on the right stick.	Snelheid van de camera met de rechterstick.
+Slowest	Heel langzaam
+Slow	Langzaam
+Normal	Normaal
+Fastest	Heel snel
+Swap Jump Button	Springknop wisselen
+Swaps jump and cancel.	Wisselt springen en annuleren.
+Motion Aiming	Richten met beweging
+Move the controller to fine-tune bow and rune aim. Needs a controller with a gyro.	Beweeg de controller om boog en modules fijn te richten. Vraagt een gyro.
+Lock Minimap to North	Minikaart op het noorden
+The minimap no longer spins with the camera.	De minikaart draait niet meer mee met de camera.
+HUD Mode	HUD-modus
+Minimal drops the minimap, clock, weather, temperature and noise meter.	Minimaal verbergt minikaart, klok, weer, temperatuur en geluidsmeter.
+Pro	Pro
+Text Box Style	Stijl van tekstvakken
+Solid is easier to read over a busy scene.	Dekkend leest beter boven een drukke scène.
+Transparent	Doorzichtig
+Solid	Dekkend
+amiibo Rune	amiibo-module
+Shows the amiibo rune next to the other runes.	Toont de amiibo-module naast de andere.
+Furigana	Furigana
+Small kana above kanji in Japanese text.	Kleine kana boven kanji in Japanse tekst.
+Reset Game Options	Spelopties herstellen
+Puts this section back to how the game ships.	Zet dit deel terug zoals het spel het levert.
+General	Algemeen
+Skip Title Screen	Titelscherm overslaan
+Skips the title screen when the game opens. Press anything to stay on the title.	Slaat het titelscherm over bij het openen. Druk op iets om er te blijven.
+Text Speed	Tekstsnelheid
+How quickly lines are written out when someone talks.	Hoe snel gesprekken worden uitgeschreven.
+Instant	Direct
+Fast Warp	Snel teleporteren
+Leaves out the dissolve before the loading screen when you warp.	Laat het oplossen voor het laadscherm weg.
+Ultrawide HUD	Ultrabrede HUD
+On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	Zet op brede of hoge schermen harten, kaart en hulp in de echte hoeken.
+HUD Scale	HUD-schaal
+Grows or shrinks everything drawn over the world. Off hides it all.	Vergroot of verkleint alles wat over de wereld staat. Uit verbergt alles.
+Dynamic HUD	Dynamische HUD
+Fades the HUD away while you roam and brings it back for # seconds after a hit.	Verbergt de HUD tijdens het verkennen en toont hem # seconden na een klap.
+Menu Cursor Speed	Cursorsnelheid
+Cursor speed on the inventory, map and system screens.	Cursorsnelheid in inventaris, kaart en systeem.
+HD Text	HD-tekst
+Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Tekent letters groter en schoner. Iets anders dan het origineel.
+HD Menu Icons	HD-menupictogrammen
+Redraws menu frames and icons larger and cleaner for big screens.	Tekent kaders en pictogrammen groter en schoner.
+HUD Elements	HUD-onderdelen
+Hearts	Harten
+The heart row at the top left.	De rij harten linksboven.
+Stamina Wheel	Uithoudingswiel
+The green wheel beside Link.	Het groene wiel naast Link.
+Champion Abilities	Krachten van de kampioenen
+The small icons below the hearts.	De kleine pictogrammen onder de harten.
+Minimap	Minikaart
+The round map. The full map always works.	De ronde kaart. De grote kaart werkt altijd.
+Sensors	Sensoren
+The gauges around the minimap: sensor, noise, temperature, forecast and time.	De meters rond de minikaart: sensor, geluid, temperatuur, weer en tijd.
+Enemy Health Bars	Levensbalk van vijanden
+The bar above an enemy you fight.	De balk boven de vijand die je bevecht.
+Enemy Alerts	Waarschuwingen van vijanden
+The ? and ! when an enemy hears or sees Link.	De ? en ! als een vijand Link hoort of ziet.
+Button Prompts	Knophulp
+Hints such as Talk or Climb down.	Hulp zoals Praten of Afdalen.
+Master Mode Icon	Master Mode-pictogram
+The mark beside the hearts in Master Mode.	Het teken naast de harten in Master Mode.
+Keep Crouch After Camera	Gehurkt blijven na de camera
+If Link was crouching when you opened the Camera rune, he still is when you close it.	Was Link gehurkt toen je de camera opende, dan is hij dat daarna nog.
+Day Length	Lengte van een dag
+Real minutes from one sunrise to the next. The Wii U takes #.	Echte minuten van zonsopgang tot zonsopgang. De Wii U doet er # over.
+# minutes	# minuten
+Mirror Mode	Spiegelmodus
+East becomes west. Controls flip along; menus and text do not.	Oost wordt west. De besturing draait mee; menu's en tekst niet.
+Rain Frequency	Hoe vaak regen
+How likely rain is in places that get rain. Weather set by the story is left alone.	Kans op regen waar het kan regenen. Weer uit het verhaal blijft gelijk.
+Never	Nooit
+Always	Altijd
+Storm Frequency	Hoe vaak onweer
+How likely thunderstorms are in places that get them.	Kans op onweer waar dat voorkomt.
+Rain Intensity	Regensterkte
+Shifts rain toward drizzle or downpour. Does not touch thunderstorms.	Van motregen tot stortbui. Onweer blijft gelijk.
+Light	Licht
+Heavy	Zwaar
+Equipment	Uitrusting
+Equip Full Sets	Hele sets aantrekken
+Pick one piece of armour and Link changes into all matching pieces you have. Hold lock-on for just the one.	Kies één stuk en Link trekt alle passende delen aan die je hebt. Houd richten in voor alleen dat stuk.
+Quick Menu Sorting	Sorteren in snelmenu
+Press Y while choosing a weapon, bow or shield to put them in order.	Druk op Y bij het kiezen van wapen, boog of schild om te sorteren.
+Quick Menu Drop	Weggooien in snelmenu
+Press X while choosing gear to throw it away. B leaves without swapping.	Druk op X bij het kiezen om uitrusting weg te gooien. B sluit zonder te wisselen.
+Chest Item Swap	Ruilen bij kisten
+With a full pouch, pick something to trade for what is in the chest.	Met een volle tas kies je wat je ruilt voor de inhoud van de kist.
+Ground Item Swap	Ruilen op de grond
+With a full pouch, pick something to trade for the gear on the ground.	Met een volle tas kies je wat je ruilt voor de uitrusting op de grond.
+Show Durability	Duurzaamheid tonen
+Shows the remaining uses on every weapon, bow and shield.	Toont hoe vaak elk wapen, elke boog en elk schild nog mee kan.
+Show Map Completion	Kaartvoortgang tonen
+The game normally hides this number until Ganon is beaten.	Het spel verbergt dit getal normaal tot Ganon verslagen is.
+Language	Taal
+Text Language	Teksttaal
+Limited to what your game files contain.	Alleen wat je spelbestanden bevatten.
+English	Engels
+Spanish (Latin America)	Spaans (Latijns-Amerika)
+French (Canada)	Frans (Canada)
+Voice Language	Taal van stemmen
+Limited to the voice files you have.	Alleen de stembestanden die je hebt.
+Same as Text	Gelijk aan tekst
+French	Frans
+Accessibility	Toegankelijkheid
+Text Size	Tekstgrootte
+Enlarges speech and sign boxes together with their words.	Vergroot gespreks- en bordvakken met hun tekst.
+Menu Scale	Menuschaal
+Also changes the notes this program shows.	Verandert ook de meldingen van dit programma.
+Remember Last Page	Laatste pagina onthouden
+Off always starts on the first page.	Uit begint altijd op de eerste pagina.
+Information	Informatie
+Enemy Health Numbers	Levenspunten van vijanden
+A counter for the enemy in front of you.	Een teller voor de vijand voor je.
+Link Health Numbers	Levenspunten van Link
+Counted in quarter hearts.	Geteld in kwart harten.
+Korok Sensor	Korok-sensor
+Lets you set the Sheikah Sensor to Koroks you have not met.	Laat de Sheikah-sensor zoeken naar Koroks die je nog niet kent.
+Toggle Controls	Schakelbesturing
+Toggle ZL	ZL schakelen
+Shield and lock-on: one press raises it, another lowers it.	Schild en richten: één druk heft het, nog een laat het zakken.
+Toggle ZR	ZR schakelen
+Bow: one press draws, another fires.	Boog: één druk spant, nog een schiet.
+Toggle Sprint	Rennen schakelen
+One press keeps Link running until he stops or you press again.	Eén druk laat Link rennen tot hij stopt of je weer drukt.
+Crouch While Guarding	Hurken achter schild
+What the crouch button does behind a raised shield. Hold asks for a longer press.	Wat de hurkknop doet achter een geheven schild. Vasthouden vraagt een langere druk.
+Hold	Vasthouden
+Scope While Guarding	Verrekijker achter schild
+What the scope button does behind a raised shield. Hold asks for a longer press.	Wat de verrekijkerknop doet achter een geheven schild. Vasthouden vraagt een langere druk.
+Infinite Hearts	Oneindig harten
+Link takes no damage. Your number of hearts stays the same.	Link krijgt geen schade. Het aantal harten blijft gelijk.
+Infinite Stamina	Oneindig uithouding
+Climb, swim and run without using stamina.	Klim, zwem en ren zonder moe te worden.
+Infinite Arrows	Oneindig pijlen
+Shooting does not use up arrows.	Schieten kost geen pijlen.
+Arrow Draw Speed	Boogsnelheid
+How fast Link draws the bow.	Hoe snel Link de boog spant.
+Disable Bow	Boog uitgeschakeld
+#x (Default)	#x (standaard)
+Durability	Duurzaamheid
+How long weapons, bows and shields last. Burning and throwing them still breaks them.	Hoe lang wapens, bogen en schilden meegaan. Vuur en gooien breken ze nog steeds.
+One Hit	Eén klap
+x# (Default)	x# (standaard)
+Unbreakable	Onbreekbaar
+Infinite Urbosa's Fury	Urbosa's Fury oneindig
+Use it as often as you like, once you have the ability.	Zo vaak je wilt, zodra je de kracht hebt.
+Infinite Revali's Gale	Revali's Gale oneindig
+Infinite Daruk's Protection	Daruk's Protection oneindig
+Infinite Mipha's Grace	Mipha's Grace oneindig
+Motorcycle	Motor
+Infinite Motorcycle Energy	Oneindig motorenergie
+The Master Cycle Zero never runs out of fuel.	De Master Cycle Zero raakt nooit zonder brandstof.
+Spawn Motorcycle in All Regions	Motor in alle gebieden
+Also call the Master Cycle Zero in the Gerudo Desert and in Eldin.	Roep de Master Cycle Zero ook in de Gerudo-woestijn en in Eldin.
+Other	Overig
+Infinite amiibo	Oneindig amiibo
+Scan the same amiibo more than once a day.	Scan dezelfde amiibo vaker dan één keer per dag.
+# Map Stamps Limit	Limiet van # kaartstempels
+Raises the limit of # stamps on the map. The original game may refuse a save that holds more than #.	Verhoogt de limiet van # stempels. Het originele spel kan een save met meer dan # weigeren.
+Master Mode Options	Opties voor Master Mode
+#-Hit-Kill Protection	Bescherming tegen #-klapdood
+Strong attacks leave Link a sliver of health, as in Normal Mode.	Sterke aanvallen laten Link een beetje leven, zoals in Normal Mode.
+No Ganon Stun Lock	Ganon niet blijven verdoven
+Ganon cannot be stunned over and over.	Ganon kan niet steeds opnieuw verdoofd worden.
+Health Regeneration	Vijanden genezen
+Enemies heal when you leave them alone.	Vijanden genezen als je ze met rust laat.
+Randomized Guardian Fire Timing	Wachters schieten wisselend
+Guardians vary the moment they fire.	Wachters variëren het moment van schieten.
+#.#x Damage Multiplier	#.#x schade
+Who hits Link harder in Master Mode. Bosses includes Tests of Strength.	Wie Link harder raakt in Master Mode. Bazen is inclusief krachtproeven.
+Bosses (Default)	Bazen (standaard)
+All Enemies	Alle vijanden
+Disabled	Uitgeschakeld
+Shorter Enemy Notice	Oplettender vijanden
+Enemies notice Link sooner.	Vijanden merken Link eerder op.
+Prevent Random Spawns	Willekeurige verschijningen
+Prevent Yiga Clan Spawns	Geen Yiga-clan
+Yiga members no longer appear at random.	Yiga verschijnen niet meer willekeurig.
+Prevent Skeleton Spawns	Geen skeletten
+Stalkoblins, Stalmoblins and Stalizalfos no longer rise at night.	Stalkoblins, Stalmoblins en Stalizalfos verrijzen 's nachts niet meer.
+Prevent Keese Spawns	Geen Keese
+Keese no longer appear at random.	Keese verschijnen niet meer willekeurig.
+Prevent Chuchu Spawns	Geen Chuchu's
+Chuchus no longer appear at random.	Chuchu's verschijnen niet meer willekeurig.
+Prevent Octorok Spawns	Geen Octoroks
+Octoroks no longer appear at random.	Octoroks verschijnen niet meer willekeurig.
+Prevent Lizalfos Spawns	Geen Lizalfos
+Lizalfos no longer appear at random.	Lizalfos verschijnen niet meer willekeurig.
+Prevent Animal Spawns	Geen dieren
+Animals, insects and fish no longer appear at random.	Dieren, insecten en vissen verschijnen niet meer willekeurig.
+Save Data	Savegegevens
+Create Backup	Back-up maken
+Copies the save folder.	Kopieert de savemap.
+Back up	Back-up
+Automatic Backups	Automatische back-ups
+One at every start of the game. The last # stay.	Eén bij elke start. De laatste # blijven.
+Archive Manual Saves	Handmatige saves archiveren
+Each save you make yourself is archived instead of overwritten. Autosaves are not.	Elke save die je zelf maakt, wordt gearchiveerd in plaats van overschreven. Automatische niet.
+Show Archived Saves	Gearchiveerde saves tonen
+Lists the archived ones next to the normal slots.	Toont de gearchiveerde naast de gewone plekken.
+Import Save	Save importeren
+Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Kies een savemap van Cemu of een SaveMii-dump. Je huidige save krijgt eerst een back-up. De nieuwe geldt zodra het spel laadt.
+Choose folder...	Map kiezen...
+Export Save	Save exporteren
+Copies your save to a folder, laid out for Cemu and SaveMii.	Kopieert je save naar een map, geschikt voor Cemu en SaveMii.
+Save Folder	Savemap
+Opens the folder with your save files.	Opent de map met je saves.
+Custom Save Folder	Eigen savemap
+Keeps the saves of the Main profile in a folder of your choice, such as one on another drive. A save already in that folder is loaded. Your saves are not moved.	Bewaart de saves van het hoofdprofiel in een map naar keuze, zoals op een andere schijf. Een save die er al staat, wordt geladen. Die van jou worden niet verplaatst.
+Reset Save Folder	Savemap herstellen
+Goes back to the save folder inside the data folder.	Gaat terug naar de savemap in de gegevensmap.
+Reset	Herstellen
+Backup Folder	Back-upmap
+Opens the folder with your backups.	Opent de map met je back-ups.
+Memory	Geheugen
+Extended Memory	Uitgebreid geheugen
+Gives the game about # GB of memory instead of its own # GB, for HD textures, big mods and long draw distances. Automatic turns it on with # GB of RAM or more.	Geeft het spel ongeveer # GB geheugen in plaats van # GB, voor HD-texturen, grote mods en verre zichtafstand. Automatisch zet het aan vanaf # GB RAM.
+Add Mods	Mods toevoegen
+Add Mod	Mod toevoegen
+A zip, #z, rar or bnp file. You can also drop a file or folder on the game window.	Een zip-, #z-, rar- of bnp-bestand. Je kunt ook een bestand of map op het spelvenster slepen.
+Choose file...	Bestand kiezen...
+Download UKMM File	UKMM-bestand downloaden
+Downloads the file named above from github.com and then adds the mod. It is kept for the next UKMM package.	Downloadt het bestand hierboven van github.com en voegt dan de mod toe. Het blijft bewaard voor het volgende UKMM-pakket.
+Download	Downloaden
+Add Mod Folder	Modmap toevoegen
+For mods you have already unpacked. The folder is copied.	Voor mods die je al hebt uitgepakt. De map wordt gekopieerd.
+Mods Folder	Modsmap
+One folder per mod. Game files go in content, DLC files in aoc. .ips and .pchtxt patches and code mods made for Cemu work as they are.	Eén map per mod. Spelbestanden in content, DLC-bestanden in aoc. .ips- en .pchtxt-patches en codemods voor Cemu werken zoals ze zijn.
+Refresh Mods	Mods vernieuwen
+For mods you put in the folder yourself. The list is read again.	Voor mods die je zelf in de map zet. De lijst wordt opnieuw gelezen.
+Refresh	Vernieuwen
+Console	Console
+The key below Esc opens it in the game. Type help for the commands.	De toets onder Esc opent haar in het spel. Typ help voor de opdrachten.
+Map App Server	Server voor kaartapp
+Programs on this PC can follow Link's position. Read-only, and closed to other devices.	Programma's op deze pc kunnen Links positie volgen. Alleen lezen, dicht voor andere apparaten.
+Add to Steam	Aan Steam toevoegen
+Puts the game in your Steam library. Close Steam first. Steam's own list is backed up.	Zet het spel in je Steam-bibliotheek. Sluit Steam eerst. Van Steams lijst komt een back-up.
+Add	Toevoegen
+Create Bug Report	Foutrapport maken
+Makes a zip with the log, your settings and your PC's details for a bug report. Your saves and game files are not in it.	Maakt een zip met logboek, instellingen en pc-gegevens. Je saves en spelbestanden zitten er niet in.
+Create	Maken
+Screenshots Folder	Map met schermafdrukken
+Pictures from F# and the free camera.	Foto's van F# en de vrije camera.
+Data Folder	Gegevensmap
+Settings, saves, screenshots, shader cache and log.	Instellingen, saves, schermafdrukken, shadercache en logboek.
+Hide Loading Screen	Laadscherm verbergen
+Shows the game now.	Toont het spel nu.
+Hide now	Verbergen
+Start Screen	Startscherm
+Show Start Screen	Startscherm tonen
+Off starts the game directly.	Uit start het spel direct.
+Start Screen Background	Achtergrond startscherm
+The picture behind the start screen and while the game loads, from the next start. A splash.png or splash.jpg of yours in the data folder always comes first.	Het beeld achter het startscherm en tijdens het laden, vanaf de volgende start. Een eigen splash.png of splash.jpg in de gegevensmap gaat altijd voor.
+Random Screenshot	Willekeurige schermafdruk
+Last Save	Laatste save
+Loading Screen Picture	Beeld op laadscherm
+Off keeps the loading screen plain.	Uit houdt het laadscherm effen.
+Shaders	Shaders
+Precompile Shaders	Shaders vooraf compileren
+At a start when some are missing, translates and compiles every shader of the game, so none stutters the first time it is drawn.	Compileert bij het starten alle ontbrekende shaders van het spel, zodat er geen hapert als hij voor het eerst verschijnt.
+Rebuild Shaders	Shaders opnieuw maken
+Makes every shader again at the next start. Use it if the picture has shader errors.	Maakt bij de volgende start alle shaders opnieuw. Handig bij beeldfouten.
+Graphics	Beeld
+Audio	Geluid
+Controls	Besturing
+Game	Spel
+Cheats	Cheats
+Saves	Saves
+Tools	Extra
+Button to finished picture: #.# ms.	Van knop tot klaar beeld: #.# ms.
+Action	Actie
+Key	Toets
+Second key	Tweede toets
+Second button	Tweede knop
+Interact	Gebruiken
+A (right)	A (rechts)
+Jump	Springen
+X (top)	X (boven)
+Attack	Aanvallen
+Mouse Left	Muis links
+Y (left)	Y (links)
+Shield Bash	Schildstoot
+Lower Shield	Schild laten zakken
+Left Shift	Linker Shift
+B (bottom)	B (onder)
+Hop	Hupje
+Dodge	Ontwijken
+Sprint	Rennen
+Shield / Lock On	Schild / Richten
+Mouse Right	Muis rechts
+Scope	Verrekijker
+Mouse Middle	Muis midden
+Right Stick Click	Rechterstick indrukken
+Crouch	Hurken
+Left Ctrl	Linker Ctrl
+Left Stick Click	Linkerstick indrukken
+Bow	Boog
+Paraglider	Paraglider
+Dismount	Afstappen
+Spur Horse	Paard aansporen
+Soothe Horse	Paard kalmeren
+Throw Weapon	Wapen gooien
+Take Photo	Foto maken
+Aim Rune	Module richten
+Use Rune	Module gebruiken
+Whistle	Fluiten
+Down	Omlaag
+D-Pad Down	D-pad omlaag
+Swim Spin	Zwemdraai
+Throw Distance	Werpafstand
+Motorcycle Accelerate	Motor: gas
+Motorcycle Brake	Motor: rem
+Motorcycle Jump	Motor: sprong
+Inventory	Inventaris
++ (Plus)	+ (Plus)
+Map	Kaart
+- (Minus)	- (Min)
+Select Rune	Module kiezen
+Up	Omhoog
+D-Pad Up	D-pad omhoog
+Select Shield	Schild kiezen
+Left	Links
+D-Pad Left	D-pad links
+Select Weapon	Wapen kiezen
+Right	Rechts
+D-Pad Right	D-pad rechts
+Magnesis Pull	Magnesis: aantrekken
+Confirm	Bevestigen
+Hero's Path	Pad van de held
+Sort / Sensor	Sorteren / Sensor
+Tab Left	Tab links
+Tab Right	Tab rechts
+Tab Left #	Tab links #
+Tab Right #	Tab rechts #
+Zoom	Zoomen
+Previous Category	Vorige categorie
+Next Category	Volgende categorie
+Previous Weapon	Vorig wapen
+Wheel Up	Wiel omhoog
+Next Weapon	Volgend wapen
+Wheel Down	Wiel omlaag
+Move Forward	Vooruit
+Move Backward	Achteruit
+Move Left	Naar links
+Move Right	Naar rechts
+Look Up	Omhoog kijken
+Look Down	Omlaag kijken
+Look Left	Naar links kijken
+Look Right	Naar rechts kijken
+Walk	Lopen
+Mouse Tilt (Hold)	Kantelen met muis (vasthouden)
+Tilt Forward	Naar voren kantelen
+Tilt Backward	Naar achteren kantelen
+Tilt Left	Naar links kantelen
+Tilt Right	Naar rechts kantelen
+Twist Left	Naar links draaien
+Twist Right	Naar rechts draaien
+Reset Tilt	Kanteling herstellen
+Current amiibo	Huidige amiibo
+amiibo Folder	amiibo-map
+No figure dumps yet. Put your own dumps (.bin) in the amiibo folder, then choose one here.	Nog geen figuurdumps. Zet je eigen dumps (.bin) in de amiibo-map en kies er hier een.
+This amiibo dump could not be read	Deze amiibo-dump kon niet worden gelezen
+Cheat	Cheat
+Main	Hoofd
+Profile Folder	Profielmap
+Backups	Back-ups
+No backups yet.	Nog geen back-ups.
+# h # min	# u # min
+# DLC files	# DLC-bestanden
+# value in them is also changed by a mod above. This mod's are used.	# waarde erin wordt ook gewijzigd door een mod erboven. Die van deze mod geldt.
+# DLC file	# DLC-bestand
+# values in them are also changed by a mod above. This mod's are used.	# waarden erin worden ook gewijzigd door een mod erboven. Die van deze mod gelden.
+Do it again	Nog eens doen
+Done: # shaders, #-#-#	Klaar: # shaders, #-#-#
+Open folder	Map openen
+Counting the files...	Bestanden tellen...
+Locations	Plaatsen
+All	Alle
+Duration	Duur
+Warm-Up	Opwarmen
+Unlimited FPS	Onbeperkte FPS
+Rotate Camera	Camera draaien
+Start Benchmark	Test starten
+Start	Starten
+F#, Guide, or hold - and +	F#, Guide, of - en + vasthouden
+This menu	Dit menu
+Home, or both sticks	Home, of beide sticks
+Free camera	Vrije camera
+Toggle mouse capture	Muis vangen of loslaten
+FPS counter	FPS-teller
+# FPS lock	Limiet van # FPS
+Screenshot	Schermafdruk
+Left Alt (hold)	Linker Alt (vasthouden)
+Free the mouse	Muis loslaten
+Uses GPU	Gebruikt GPU
+Menus	Menu's
+# game file	# spelbestand
+# game files	# spelbestanden
+# files	# bestanden
+Delete	Verwijderen
+Yes, delete it	Ja, verwijderen
+Menu Language	Menutaal
+The language of this menu and its notes.	De taal van dit menu en zijn meldingen.
+Play	Spelen
+Settings	Instellingen
+Resume	Verder
+Back	Terug
+Mods	Mods
+Video memory with these settings: #.# of #.# GB	Videogeheugen met deze instellingen: #.# van #.# GB
+Video memory in the game: about #.# of #.# GB	Videogeheugen in het spel: ongeveer #.# van #.# GB
+Note	Let op
+Nothing to back up yet.	Nog niets om te bewaren.
+Companion apps cannot connect: port # is in use	Hulpapps kunnen geen verbinding maken: poort # is in gebruik
+Preparing graphics	Beeld voorbereiden
+Files of the DLC are missing. The game can stay on a loading screen. Copy the DLC folder again.	Er ontbreken bestanden van de DLC. Het spel kan op een laadscherm blijven hangen. Kopieer de DLC-map opnieuw.
+The game could not be saved. Another program may be using the save file.	Het spel kon niet worden opgeslagen. Misschien gebruikt een ander programma het bestand.
+Del	Del
+Enter	Enter
+Escape	Escape
+about # min left	nog ongeveer # min
+The save folder {0} is missing. Your saves in the default folder are used.	De savemap {0} ontbreekt. De saves in de standaardmap worden gebruikt.
+Nothing can be written in that folder. Pick another one.	In die map kan niet worden geschreven. Kies een andere.
+The folder has no save yet. The game starts a new one there when it loads.	De map heeft nog geen save. Het spel begint daar een nieuwe zodra het laadt.
+The save in that folder is used when the game loads.	De save in die map geldt zodra het spel laadt.
+The default folder is used when the game loads.	De standaardmap geldt zodra het spel laadt.
+There is no save to export yet.	Er is nog geen save om te exporteren.
+Could not export the save: {0}	De save kon niet worden geëxporteerd: {0}
+Exported to {0}. For Cemu, copy its user folder over mlc#/usr/save/#/#c#/user.	Geëxporteerd naar {0}. Kopieer voor Cemu de map user daaruit over mlc#/usr/save/#/#c#/user.
+No Breath of the Wild save found there. Pick the folder that holds # (Cemu: mlc#/usr/save/#/#c#/user).	Daar staat geen save van Breath of the Wild. Kies de map waar # in zit (Cemu: mlc#/usr/save/#/#c#/user).
+Could not copy the save.	De save kon niet worden gekopieerd.
+Could not copy the save: {0}	De save kon niet worden gekopieerd: {0}
+Save imported. It replaces the current one the next time Sheikah Recomp starts (the current save is backed up first).	Save geïmporteerd. Hij vervangt de huidige zodra Sheikah Recomp weer start (de huidige krijgt eerst een back-up).
+Imported save is in place. The previous save was backed up.	De geïmporteerde save staat klaar. Van de vorige is een back-up gemaakt.
+Backed up as {0}.	Back-up gemaakt als {0}.
+The backup from {0} is used when the game loads. The save you have now is backed up first.	De back-up van {0} geldt zodra het spel laadt. Je huidige save krijgt eerst een back-up.
+manual	handmatig
+before import	voor het importeren
+That name is taken or cannot be used.	Die naam is bezet of kan niet worden gebruikt.
+Made {0}. It is used when the game loads.	{0} gemaakt. Het geldt zodra het spel laadt.
+Type the new name above first. It must not be taken.	Typ eerst hierboven de nieuwe naam. Die mag niet bezet zijn.
+{0} is now called {1}.	{0} heet nu {1}.
+This deletes the saves and backups of {0}. They go to the Recycle Bin.	Dit verwijdert de saves en back-ups van {0}. Ze gaan naar de prullenbak.
+{0} is in the Recycle Bin.	{0} staat in de prullenbak.
+{0} is in the Trash.	{0} staat in de prullenbak.
+{0} could not be deleted.	{0} kon niet worden verwijderd.
+Remove {0}? It goes to the Recycle Bin.	{0} verwijderen? De mod gaat naar de prullenbak.
+{0} could not be removed. The game may be using it: turn the mod off, load the game again, then try once more.	{0} kon niet worden verwijderd. Misschien gebruikt het spel de mod: zet hem uit, laad het spel opnieuw en probeer het nog eens.
+Choose a checkpoint, then load any save of the same difficulty: the checkpoint opens in its place. Your slots stay as they are.	Kies een controlepunt en laad dan een save met dezelfde moeilijkheid: in plaats daarvan opent het controlepunt. Je plekken blijven zoals ze zijn.
+Now open Continue on the title screen or System, Load in the game, and pick any save.	Open nu Doorgaan op het titelscherm, of Systeem en Laden in het spel, en kies een willekeurige save.
+Slot #	Plek #
+Master Mode	Master Mode
+Autosave	Automatisch opgeslagen
+graphics card	videokaart
+extended memory	uitgebreid geheugen
+mods	mods
+text language	teksttaal
+voice language	taal van stemmen
+imported save	geïmporteerde save
+save profile	profiel
+save folder	savemap
+# x #  (display)	# x #  (beeldscherm)
+# x #  (#:#, display)	# x #  (#:#, beeldscherm)
+This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	Deze monitor biedt nu geen HDR. Zet HDR eerst aan in de beeldscherminstellingen van Windows.
+This graphics card cannot do ray tracing.	Deze videokaart kan geen raytracing.
+Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	Raytracing is zwaar: ongeveer de helft van de FPS op middenklassekaarten. Te traag? Zet het hier uit.
+Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	Raytracing staat aan en verlaagt de FPS. Te traag? Zet het uit op het startscherm.
+DLAA is off. {a}	DLAA staat uit. {a}
+This upscaler is off. {a}	Dit opschalen staat uit. {a}
+It is off. {a}	Het staat uit. {a}
+AMD FSR # runs instead. {a}	In plaats daarvan werkt AMD FSR #. {a}
+Dynamic upscaling turned this off, because it did not raise the FPS here.	Dynamisch opschalen heeft dit uitgezet, omdat het hier geen FPS opleverde.
+This does not raise the FPS here. Dynamic upscaling would turn it off.	Dit levert hier geen FPS op. Dynamisch opschalen zou het uitzetten.
+Your graphics card or driver does not offer it.	Je videokaart of driver biedt dit niet.
+This graphics card or driver does not support it ({0}).	Deze videokaart of driver ondersteunt het niet ({0}).
+The driver did not say what it needs ({0}).	De driver gaf niet aan wat er nodig is ({0}).
+The driver has no {0}.	De driver heeft geen {0}.
+The driver lacks something it needs ({0}).	De driver mist iets wat nodig is ({0}).
+{0} is not beside the game.	{0} staat niet naast het spel.
+{0} is not the expected version.	{0} is niet de verwachte versie.
+It needs a GeForce RTX card.	Er is een GeForce RTX-kaart voor nodig.
+The NVIDIA driver has no DLSS support files.	De NVIDIA-driver heeft geen bestanden voor DLSS.
+The NVIDIA driver is too old for it.	De NVIDIA-driver is er te oud voor.
+It could not start ({0}).	Het kon niet starten ({0}).
+It could not start at this size ({0}).	Het kon op dit formaat niet starten ({0}).
+It stopped working ({0}).	Het werkt niet meer ({0}).
+The driver refused it.	De driver weigerde het.
+The driver refused it ({0}).	De driver weigerde het ({0}).
+FSR # could not start (#).	FSR # kon niet starten (#).
+FSR # frame generation could not start (#).	De beeldgeneratie van FSR # kon niet starten (#).
+FSR # stopped working (#).	FSR # werkt niet meer (#).
+This build was made without it.	Deze versie is zonder gemaakt.
+{0} is a UKMM package. Opening one takes a # KB file that is part of UKMM. It is downloaded once, from UKMM's page on GitHub, if you allow it.	{0} is een UKMM-pakket. Om het te openen is een bestand van # KB uit UKMM nodig. Dat wordt één keer gedownload van UKMM's pagina op GitHub, als je dat toestaat.
+{0} was not added: {a}	{0} is niet toegevoegd: {a}
+Adding {0}...	{0} toevoegen...
+Added {0}. It is used when the game loads.	{0} toegevoegd. Geldt zodra het spel laadt.
+Converting {0}: #%	{0} omzetten: #%
+it is a UKMM package, and converting it takes your game files, which were not found.	het is een UKMM-pakket. Omzetten vraagt je spelbestanden, en die zijn niet gevonden.
+most of its files are of a kind that cannot be read here.	de meeste bestanden erin zijn van een soort die hier niet kan worden gelezen.
+# of its files could not be converted. The log names them.	# van de bestanden konden niet worden omgezet. Het logboek noemt ze.
+the mods folder cannot be written to.	in de modmap kan niet worden geschreven.
+this folder is already in the mods folder.	deze map staat al in de modmap.
+it could not be copied, the drive may be full.	kopiëren is niet gelukt, misschien is de schijf vol.
+there is nothing in it that this game can load.	er zit niets in wat dit spel kan laden.
+it could not be moved into the mods folder.	verplaatsen naar de modmap is niet gelukt.
+it could not be unpacked.	uitpakken is niet gelukt.
+it could not be unpacked	uitpakken is niet gelukt
+it could not be unpacked. It may be damaged or have a password. Unpack it yourself and add the folder.	uitpakken is niet gelukt. Misschien is het beschadigd of heeft het een wachtwoord. Pak het zelf uit en voeg de map toe.
+the program bsdtar was not found. Install it (libarchive), or unpack the mod yourself and add the folder.	het programma bsdtar is niet gevonden. Installeer het (libarchive), of pak de mod zelf uit en voeg de map toe.
+Windows is too old to unpack it. Unpack it yourself and add the folder.	Windows is te oud om het uit te pakken. Pak het zelf uit en voeg de map toe.
+Windows could not unpack it. It may be damaged, have a password, or be a kind this Windows cannot read. Unpack it yourself and add the folder.	Windows kon het niet uitpakken. Misschien is het beschadigd, heeft het een wachtwoord of is het een soort die deze Windows niet kan lezen. Pak het zelf uit en voeg de map toe.
+UKMM's file could not be downloaded. Check your internet connection.	Het bestand van UKMM kon niet worden gedownload. Controleer je internetverbinding.
+The download was not complete or not the right file. Try again.	De download was niet volledig of niet het juiste bestand. Probeer het opnieuw.
+UKMM's file could not be saved, the drive may be full.	Het bestand van UKMM kon niet worden opgeslagen, misschien is de schijf vol.
+this is the mod's Switch version. Get its Wii U version.	dit is de Switch-versie van de mod. Neem de Wii U-versie.
+This is the mod's Switch version. Get its Wii U version.	Dit is de Switch-versie van de mod. Neem de Wii U-versie.
+its list of files is empty.	de bestandslijst is leeg.
+the drive may be full	misschien is de schijf vol
+it is missing	er ontbreekt een bestand
+it is damaged	het is beschadigd
+it is cut short	het is niet compleet
+This is an unopened UKMM package. Pick it with Add Mod Folder and it is converted.	Dit is een ongeopend UKMM-pakket. Kies het met ‘Modmap toevoegen’, dan wordt het omgezet.
+There is nothing to load in it: no content, romfs or aoc folder, no rules.txt and no patch files.	Er valt niets te laden: geen map content, romfs of aoc, geen rules.txt en geen patchbestanden.
+Made with BCML. Its notes hold changes of a kind that cannot be read here ({0}). If something is missing, use the mod's normal download.	Gemaakt met BCML. De notities bevatten wijzigingen die hier niet kunnen worden gelezen ({0}). Ontbreekt er iets, neem dan de gewone download van de mod.
+made for the Switch version, whose code cannot run here	gemaakt voor de Switch-versie, waarvan de code hier niet werkt
+not an IPS file	geen IPS-bestand
+the file is cut short	het bestand is niet compleet
+address {0} is outside the game	adres {0} ligt buiten het spel
+line # does not start with an address	regel # begint niet met een adres
+line # has text without a closing quote	regel # heeft tekst zonder sluitend aanhalingsteken
+line # has something that is not a byte	regel # heeft iets wat geen byte is
+line # has half a byte	regel # heeft een halve byte
+it changes only part of an instruction	het wijzigt maar een deel van een instructie
+its patch files change nothing	de patchbestanden wijzigen niets
+its patches could not be prepared	de patches konden niet worden voorbereid
+Move Up	Omhoog
+Move Down	Omlaag
+Folder	Map
+Version	Versie
+All files	Alle bestanden
+{0} is in the data folder.	{0} staat in de gegevensmap.
+The report could not be written.	Het rapport kon niet worden geschreven.
+Steam was not found on this PC.	Steam is niet gevonden op deze pc.
+Sign in to Steam once, then try again.	Meld je één keer aan bij Steam en probeer het opnieuw.
+Close Steam first (Steam menu, Exit). It would overwrite the change while it runs.	Sluit Steam eerst (menu Steam, Afsluiten). Anders overschrijft het de wijziging.
+It is already in your Steam library.	Het staat al in je Steam-bibliotheek.
+Steam's shortcut list has a form this version does not know, so nothing was changed.	De snelkoppelingenlijst van Steam heeft een vorm die deze versie niet kent. Er is niets gewijzigd.
+Steam's shortcut list could not be backed up, so nothing was changed.	Van de snelkoppelingenlijst van Steam kon geen back-up worden gemaakt. Er is niets gewijzigd.
+Steam's shortcut list could not be written.	De snelkoppelingenlijst van Steam kon niet worden geschreven.
+Steam's shortcut list could not be replaced.	De snelkoppelingenlijst van Steam kon niet worden vervangen.
+Added. Start Steam to see it in your library.	Toegevoegd. Start Steam om het in je bibliotheek te zien.
+Picture settings chosen for this PC: {a} Change them with F#.	Beeldinstellingen gekozen voor deze pc: {a} Te wijzigen met F#.
+{a} at up to # FPS, for {b} and a #x# screen.	{a} tot # FPS, voor {b} en een scherm van #x#.
+{a} with DLAA	{a} met DLAA
+{a} with DLSS	{a} met DLSS
+this PC	deze pc
+The game's update (version #) was not found. Choose its folder in Sheikah Builder, or start with --update <folder>.	De update van het spel (versie #) is niet gevonden. Kies de map in Sheikah Builder, of start met --update <folder>.
+The game window could not be opened.	Het spelvenster kon niet worden geopend.
+Vulkan could not be started. Install the newest driver for your graphics card.	Vulkan kon niet worden gestart. Installeer de nieuwste driver voor je videokaart.
+Waiting for the game	Wachten op het spel
+No frames yet	Nog geen beelden
+# real	# echt
+# draws	# tekenopdrachten
+#% low # FPS	#% laag # FPS
+delay #.# ms	vertraging #.# ms
+Memory #.# GB	Geheugen #.# GB
+Video #.# of #.# GB	Video #.# van #.# GB
+Held at # (F#)	Vast op # (F#)
+Dynamic #.#x	Dynamisch #.#x
+target # FPS	doel # FPS
+generated frames off, no gain	gegenereerde beelden uit, geen winst
+Generated frames off, no gain	Gegenereerde beelden uit, geen winst
+generated frames gain nothing	gegenereerde beelden leveren niets op
+Generated frames gain nothing	Gegenereerde beelden leveren niets op
+Health # / #	Leven # / #
+Travelling to {a}	Bestemming: {a}
+where you were	waar je was
+those coordinates	die coördinaten
+the spot	de gekozen plek
+Leave:	Verlaten:
+Move:	Bewegen:
+Up, down:	Omhoog, omlaag:
+Fast, slow:	Snel, langzaam:
+Filter:	Filter:
+Hour:	Uur:
+Picture:	Foto:
+both stick clicks	beide sticks indrukken
+left stick	linkerstick
+d-pad up	d-pad omhoog
+d-pad down	d-pad omlaag
+d-pad left, right	d-pad links, rechts
+add keyframe (#)	punt toevoegen (#)
+remove keyframe	punt verwijderen
+keyframe (#)	punt (#)
+play path (#.#s)	route afspelen (#.# s)
+play (#.#s)	afspelen (#.# s)
+undo	ongedaan maken
+clear	alles wissen
+loop (On)	herhalen (aan)
+loop (Off)	herhalen (uit)
+speed	snelheid
+none	geen
+monochrome	zwart-wit
+old photo	oude foto
+punchy	krachtig
+late sun	avondzon
+frost	vorst
+Leave this one	Deze achterlaten
+Drop	Neerleggen
+Sort	Sorteren
+No room. Choose what to leave behind.	Geen plaats. Kies wat je achterlaat.
+Hidden Koroks	Verstopte Koroks
+A Korok is near	Er is een Korok dichtbij
+Looking for Koroks.	Koroks zoeken.
+Where I am	Waar ik ben
+All places	Alle plaatsen
+Internal resolution #%	Interne resolutie #%
+{0}, Internal resolution #%	{0}, interne resolutie #%
+Highest quality	Hoogste kwaliteit
+Native size	Oorspronkelijk formaat
+Highest performance	Hoogste prestaties
+FSR # {a}	FSR # {a}
+DLSS {a}	DLSS {a}
+XeSS {a}	XeSS {a}
+Shadows {a}	Schaduwen {a}
+Draw distance {a}	Zichtafstand {a}
+Uncapped	Zonder limiet
+Frame rate #	FPS #
+Frame rate no limit	FPS zonder limiet
+Camera sweep	Draaiende camera
+#% Low	#% laag
+#.#% Low	#.#% laag
+Mean ms	Gemiddeld ms
+#% under ms	#% onder ms
+Longest ms	Langste ms
+Stutters	Haperingen
+Average FPS	Gemiddelde FPS
+Peak Video Memory	Videogeheugen max.
+Place	Plaats
+Frames at # FPS or more: #.#%, # to #: #.#%, # to #: #.#%, under #: #.#%	Beelden op # FPS of meer: #.#%, # tot #: #.#%, # tot #: #.#%, onder #: #.#%
+#.# to #.# ms per frame, usually #.# ms.	#.# tot #.# ms per beeld, meestal #.# ms.
+#.# to #.# ms per frame, usually #.# ms. The thin line is the saved run.	#.# tot #.# ms per beeld, meestal #.# ms. De dunne lijn is de bewaarde test.
+Speed test	Snelheidstest
+Speed test  # / #	Snelheidstest  # / #
+Travelling...	Onderweg...
+Letting it settle...	Even laten stabiliseren...
+Going back...	Terug...
+Counting frames...	Beelden tellen...
+Quick	Snel
+Single	Eén plaats
+Current	Huidige
+Location	Plaats
+Stop Benchmark	Snelheidstest stoppen
+Stop	Stoppen
+Compare with a saved run	Vergelijken met bewaarde test
+Replace it	Vervangen
+Keep this run	Deze test bewaren
+Later runs are now compared with this one.	Latere tests worden nu met deze vergeleken.
+Stop comparing	Niet meer vergelijken
+Forget it	Vergeten
+Results as text	Resultaten als tekst
+Copy	Kopiëren
+Copied.	Gekopieerd.
+Results as a table (CSV)	Resultaten als tabel (CSV)
+Saved {0}	Opgeslagen: {0}
+The table could not be saved.	De tabel kon niet worden opgeslagen.
+Video memory in the game: about #.# of #.# GB. Near the limit: lower the resolution or the shadows if the game stutters.	Videogeheugen in het spel: ongeveer #.# van #.# GB. Dicht bij de grens: verlaag de resolutie of de schaduwen als het spel hapert.
+Video memory: #.# of #.# GB. Almost full: lower the resolution or the shadows if the game stutters.	Videogeheugen: #.# van #.# GB. Bijna vol: verlaag de resolutie of de schaduwen als het spel hapert.
+Reset amiibo Data	amiibo-gegevens herstellen
+The game's amiibo rune finds the figure on the reader. Your dump files are never changed.	De amiibo-rune in het spel vindt het figuur op de lezer. Je dumpbestanden worden nooit gewijzigd.
+Series	Serie
+Placed	Geplaatst
+Choose	Kiezen
+Not found	Niet gevonden
+Not set up	Niet ingesteld
+Update #.#.#	Update #.#.#
+#.# GB in all. The game reads these folders and never changes them.	#.# GB in totaal. Het spel leest deze mappen en wijzigt ze nooit.
+Change Game Files	Spelbestanden wijzigen
+Open Builder	Builder openen
+Uses CPU and GPU	Gebruikt CPU en GPU
+Uses CPU	Gebruikt CPU
+At the next start	Bij de volgende start
+Never done	Nog nooit gedaan
+DSU Server	DSU-server
+Usually #.#.#.#:#.	Meestal #.#.#.#:#.
+Keys and mouse	Toetsen en muis
+The controller's gyro	De gyro van de controller
+The DSU server	De DSU-server
+Type help for the list of commands. Items you give stay in your save.	Typ help voor de lijst met opdrachten. Voorwerpen die je geeft, blijven in je save.
+Command	Opdracht
+English (UK)	Engels (VK)
+Spanish	Spaans
+German	Duits
+Italian	Italiaans
+Dutch	Nederlands
+Russian	Russisch
+Japanese	Japans
+Mouse #	Muis #
+Key #	Toets #
+Axis #	As #
+Button #	Knop #
+Home	Home
+Capture	Opname
+Left Trigger	Linkertrigger
+Right Trigger	Rechtertrigger
+Left Shoulder	Linkerschouderknop
+Right Shoulder	Rechterschouderknop
+South (bottom)	Zuid (onder)
+East (right)	Oost (rechts)
+West (left)	West (links)
+North (top)	Noord (boven)
+Back / Select	Back / Select
+Guide / Home	Guide / Home
+Misc / Capture	Extra / Opname
+Touchpad	Touchpad
+Paddle R#	Paddle R#
+Paddle L#	Paddle L#
+Return	Enter
+Backspace	Backspace
+CapsLock	Caps Lock
+Insert	Insert
+PageUp	Page Up
+PageDown	Page Down
+End	End
+PrintScreen	Print Screen
+ScrollLock	Scroll Lock
+Pause	Pause
+Left Alt	Linker Alt
+Right Alt	Rechter Alt
+Right Shift	Rechter Shift
+Right Ctrl	Rechter Ctrl
+Keypad {a}	Numeriek {a}
+Breath of the Wild (Wii U v#.#.#), recompiled to native code. Graphics use Cemu's Latte layer (MPL-#.#) on Vulkan. Not affiliated with Nintendo. NVIDIA DLSS and Reflex are technologies of NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, copyright Intel Corporation, under Intel's XeSS licence. Colour tables from FreshLUTs (CC#). Notices are in THIRD_PARTY_NOTICES.md.	Breath of the Wild (Wii U v#.#.#), opnieuw gecompileerd naar native code. Het beeld gebruikt Cemu's Latte-laag (MPL-#.#) op Vulkan. Niet verbonden met Nintendo. NVIDIA DLSS en Reflex zijn technologieën van NVIDIA Corporation. AMD FidelityFX (MIT). Intel XeSS, copyright Intel Corporation, onder Intels XeSS-licentie. Kleurtabellen van FreshLUTs (CC#). Vermeldingen staan in THIRD_PARTY_NOTICES.md.
+its notes are damaged	de notities erin zijn beschadigd
+Preset {0}	Voorinstelling {0}
+Protanopia	Protanopie
+Deuteranopia	Deuteranopie
+Tritanopia	Tritanopie
+Esc	Esc
+PgUp PgDn	PgUp PgDn
+Buttons	Knoppen
+Key bindings remap keyboard controller	Toetsen wijzigen toetsenbord controller
+Async shader compile is enabled but not supported by the graphics driver	Asynchrone shaders staan aan, maar de grafische driver ondersteunt ze niet
+Cemu will use synchronous compilation which can cause additional stutter	Cemu compileert ze synchroon, dat kan meer haperingen geven
+RADV_DEBUG=llvm set automatically to avoid crashing due to a driver bug. If possible update mesa to #.#.# or newer	RADV_DEBUG=llvm is automatisch ingesteld om crashes door een driverfout te voorkomen. Werk mesa zo mogelijk bij naar #.#.# of nieuwer
