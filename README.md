@@ -47,7 +47,7 @@ comparison with a real Wii U.
 | Windows 10 and 11 | `SheikahRecomp-…-windows-x64.zip` |
 | Linux, experimental | `SheikahRecomp-…-linux-x86_64.AppImage` or `SheikahRecomp-…-linux-x64.tar.gz` |
 
-You need a processor with AVX2 and a graphics card with Vulkan. Linux also needs glibc 2.39 or newer.
+You need a processor with SSE 4.2 and a graphics card with Vulkan. Linux also needs glibc 2.39 or newer.
 
 ### Windows
 

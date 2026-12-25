@@ -12,9 +12,12 @@ constexpr const char* kLibrary = "game.so";
 
 bool made_for_this_version(const fs::path& folder) {
     std::ifstream f(folder / "work" / "build.stamp");
-    for (std::string line; std::getline(f, line);)
-        if (line == "version=" SHEIKAH_VERSION) return true;
-    return false;
+    bool version = false, avx2 = true;
+    for (std::string line; std::getline(f, line);) {
+        version |= line == "version=" SHEIKAH_VERSION;
+        avx2 &= line != "avx2=0";
+    }
+    return version && (!avx2 || os::has_avx2());
 }
 
 fs::path find_library() {

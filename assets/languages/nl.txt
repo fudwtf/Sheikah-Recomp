@@ -438,8 +438,6 @@ Skips the title screen when the game opens. Press anything to stay on the title.
 Text Speed	Tekstsnelheid
 How quickly lines are written out when someone talks.	Hoe snel gesprekken worden uitgeschreven.
 Instant	Direct
-Fast Warp	Snel teleporteren
-Leaves out the dissolve before the loading screen when you warp.	Laat het oplossen voor het laadscherm weg.
 Ultrawide HUD	Ultrabrede HUD
 On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	Zet op brede of hoge schermen harten, kaart en hulp in de echte hoeken.
 HUD Scale	HUD-schaal

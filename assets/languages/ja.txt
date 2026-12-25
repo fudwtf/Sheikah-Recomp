@@ -438,8 +438,6 @@ Skips the title screen when the game opens. Press anything to stay on the title.
 Text Speed	文字の速さ
 How quickly lines are written out when someone talks.	会話の文字が出る速さです。
 Instant	瞬時
-Fast Warp	高速ワープ
-Leaves out the dissolve before the loading screen when you warp.	ワープ時のロード前の消える演出を省きます。
 Ultrawide HUD	ウルトラワイドHUD
 On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	横長や縦長の画面で、ハートやマップを本当の隅に置きます。
 HUD Scale	HUDの大きさ

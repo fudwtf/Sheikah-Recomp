@@ -36,7 +36,7 @@ enum HudPart : int {
 struct Settings {
     bool loading_screen = true;
     bool start_first = true;
-    int start_picture = 1;
+    int start_picture = 0;
     bool precompile = true;
     std::string language;
     std::string voice_language; std::string menu_language;
@@ -71,7 +71,6 @@ struct Settings {
     int text_speed = 0;
     int text_size = 100;
     int sharper_text = 0, sharper_menus = 0;
-    bool skip_travel = false;
     bool equip_sets = false;
     bool keep_crouch = false;
     bool map_rate = false;

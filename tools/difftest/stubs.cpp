@@ -10,3 +10,6 @@ extern "C" { void* g_gdbstub = nullptr; }
 const uint32_t g_ppc_slot_addrs[1] = {};
 const uint32_t g_ppc_slot_count = 0;
 uint8_t g_ppc_slot_on[1];
+bool recover_first(uint64_t) { return true; }
+void recover_assert(void*) {}
+namespace os { bool read_own(const void* from, void* to, size_t size) { memcpy(to, from, size); return true; } }

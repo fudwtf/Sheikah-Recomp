@@ -438,8 +438,6 @@ Skips the title screen when the game opens. Press anything to stay on the title.
 Text Speed	Скорость текста
 How quickly lines are written out when someone talks.	Как быстро пишутся разговоры.
 Instant	Сразу
-Fast Warp	Быстрое перемещение
-Leaves out the dissolve before the loading screen when you warp.	Убирает растворение перед загрузкой.
 Ultrawide HUD	Широкий интерфейс
 On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	На широких и высоких экранах ставит сердца, карту и подсказки в настоящие углы.
 HUD Scale	Размер интерфейса

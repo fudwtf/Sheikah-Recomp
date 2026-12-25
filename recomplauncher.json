@@ -240,8 +240,7 @@
     "windows": { "version": "10", "graphics": { "vulkan": "1.1" }, "minimum": { "os": "Windows 10 or 11" } },
     "linux": { "glibc": "2.39", "graphics": { "vulkan": "1.1" }, "minimum": { "os": "Linux with glibc 2.39 or newer (experimental)" } },
     "minimum": {
-      "cpu": "A processor with AVX2",
-      "cpu_features": ["avx2"],
+      "cpu": "A processor with SSE 4.2",
       "gpu": "A graphics card with Vulkan"
     },
     "notes": "The first setup builds the game on your PC from your own copy. It takes 15 to 30 minutes, about 1 GB of memory per processor thread and about 3 GB of free space."

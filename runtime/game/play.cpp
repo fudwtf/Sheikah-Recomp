@@ -195,13 +195,8 @@ void on_hurt(PPCContext& ctx) {
     g_status.target_age = -g_time;
 }
 
-bool g_warp_event = false;
-
 void on_speed(PPCContext& ctx) {
-    float v = 0;
-    if (g_photo.on) v = 10000.0f;
-    else if (g_warp_event && settings().skip_travel) v = std::clamp(g_fps / 15, 3.0f, 10.0f);
-    wrf32(ctx.r[30] + 0xD0, v);
+    wrf32(ctx.r[30] + 0xD0, g_photo.on ? 10000.0f : 0.0f);
 }
 
 void on_project(PPCContext& ctx) {
@@ -748,7 +743,7 @@ void play_tick(PPCContext& ctx, PadState& pad) {
     set_hook(1, s.infinite_hearts || g_shield || play_log());
     set_hook(2, s.enemy_health || play_log());
     static int speed_off = 0;
-    const bool speed = g_photo.on || (g_warp_event && s.skip_travel);
+    const bool speed = g_photo.on;
     speed_off = speed ? 0 : speed_off + 1;
     set_hook(3, speed || (g_hooks[3].on && speed_off < 5));
 
@@ -766,7 +761,6 @@ void play_tick(PPCContext& ctx, PadState& pad) {
     keymouse_tick(ctx, pad, world);
     menus_tick(ctx, pad, world, hud_tick(world, g_status.life));
     sensor_tick(ctx, world);
-    g_warp_event = running_event("Demo005_0");
     g_cutscene = world && running_event("Demo");
     if (s.text_speed && world) text_tick(pad);
     extra_tick();

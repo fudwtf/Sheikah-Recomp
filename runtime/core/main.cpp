@@ -264,6 +264,10 @@ int main(int argc, char** argv) {
     signal(SIGABRT, [](int) { logf("CRASH: abort()"); recover_stop("abort"); });
 #ifdef PPC_SEPARATE_GAME
     game_code_load();
+#else
+    if (std::ifstream made(os::beside("builder") / "work" / "build.stamp"); made && !os::has_avx2())
+        for (std::string line; std::getline(made, line);)
+            if (line == "avx2=1") fatalf("The game was built for a processor with AVX2. Run Sheikah Builder on this PC to build it again.");
 #endif
     recover_start();
     logf("Sheikah Recomp (%s, Vulkan) - guest RPX sha256 %.16s...", os::kName, g_ppc_rpx_sha256);

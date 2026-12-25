@@ -226,8 +226,8 @@ namespace
 	}
 
 	struct ColorPreset { const char* name; int exposure, contrast, saturation, temperature, tint; };
-	const ColorPreset kColors[] = { { "Neutral", 0, 0, 0, 0, 0 }, { "Sunset", 1, 8, 10, 45, 8 }, { "Moonlight", -2, 10, -15, -45, -4 }, { "Vibrant", 0, 10, 40, 4, 0 },
-		{ "Film", -1, 20, -10, 10, -8 }, { "Faded", 2, -15, -35, 8, 0 } };
+	const ColorPreset kColors[] = { { "Neutral", 0, 0, 0, 0, 0 }, { "Sunset", -1, 10, 0, 25, 10 }, { "Moonlight", 0, 10, -5, -25, 0 }, { "Vibrant", 0, 15, 15, 0, 0 },
+		{ "Film", -1, 35, -10, 5, -5 }, { "Faded", 1, -15, -15, 5, 0 } };
 
 	int Settings::* const kLookFields[] = { &Settings::hdr_tonemapper, &Settings::hdr_exposure, &Settings::hdr_highlights, &Settings::hdr_shadows, &Settings::hdr_contrast,
 		&Settings::hdr_saturation, &Settings::hdr_highlight_saturation, &Settings::hdr_flare, &Settings::hdr_hue, &Settings::hdr_blowout, &Settings::hdr_sdr_blend,
@@ -373,7 +373,6 @@ namespace
 		toggle("auto_continue", Gameplay, d, "Skip Title Screen", "Skips the title screen when the game opens. Press anything to stay on the title.",
 			&Settings::auto_continue);
 		choice("text_speed", Gameplay, d, "Text Speed", "How quickly lines are written out when someone talks.", &Settings::text_speed, { "Normal", "Fast", "Instant" });
-		toggle("skip_travel", Gameplay, d, "Fast Warp", "Leaves out the dissolve before the loading screen when you warp.", &Settings::skip_travel);
 
 		const char* h = "HUD";
 		std::vector<int> sizes = { 0 };

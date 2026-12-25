@@ -179,7 +179,7 @@ target_compile_definitions(sheikah_latte PRIVATE
   "IMGUI_USER_CONFIG=\"menu/imgui_config.h\"")
 target_compile_options(sheikah_latte PRIVATE
   -include "${CEMU_SRC}/Common/precompiled.h"
-  -O2 ${SHEIKAH_GUEST_ARCH} -ffp-contract=off -g0 -fpermissive -w -fno-strict-aliasing)
+  -O2 ${SHEIKAH_PROGRAM_ARCH} -ffp-contract=off -g0 -fpermissive -w -fno-strict-aliasing)
 target_include_directories(sheikah_latte PRIVATE $<TARGET_PROPERTY:SDL3::SDL3,INTERFACE_INCLUDE_DIRECTORIES>)
 target_link_libraries(sheikah_latte PUBLIC fmt::fmt glm::glm Boost::headers glslang::glslang)
 if(TARGET glslang::SPIRV)

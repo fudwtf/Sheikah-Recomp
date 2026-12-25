@@ -197,11 +197,22 @@ template <uint32_t Read, bool Spin> bool on_hinge_speed(PPCContext& ctx) {
 struct Fall { float speed, extra; bool added = false; };
 std::mutex g_fall_lock;
 std::unordered_map<uint32_t, Fall> g_falls;
+struct Leap { float start; uint32_t seen; };
+std::unordered_map<uint32_t, Leap> g_leaps;
+uint32_t g_world_steps = 0;
+float g_last_step = 1 / 30.0f;
+
+float leap_start(uint32_t body) {
+    Leap& leap = g_leaps.try_emplace(body, Leap{g_last_step, g_world_steps}).first->second;
+    if (g_world_steps - leap.seen > 8) leap.start = g_last_step;
+    leap.seen = g_world_steps;
+    return leap.start;
+}
 
 bool on_walker_speed(PPCContext& ctx) {
     ctx.r[4] = ctx.r[1] + 0x20;
     const uint32_t self = ctx.r[31], body = rd32(self + 4), input = rd32(self + 0x10);
-    const float speed = rdf32(ctx.r[1] + 0x24), missing = 1 / 30.0f - rdf32(input + 0x88);
+    const float speed = rdf32(ctx.r[1] + 0x24), step = rdf32(input + 0x88), missing = 1 / 30.0f - step;
     std::lock_guard lk(g_fall_lock);
     if (ctx.r[28] != 1) {
         const auto f = g_falls.find(body);
@@ -210,7 +221,9 @@ bool on_walker_speed(PPCContext& ctx) {
     }
     const float gravity = rdf32(input + 0xB4), change = (speed - rdf32(input + 0xA4)) * rdf32(input + 0x8C);
     const bool in_air = rd32(rd32(self + 0x14) + 0x10) != 0;
-    if (in_air && missing > 0 && gravity < 0 && change < 0) g_falls[body] = {speed, -std::max(change, gravity) * missing / 2};
+    if (!in_air) g_leaps.erase(body);
+    const float share = in_air ? missing / 2 + step - leap_start(body) : 0;
+    if (share != 0 && gravity < 0 && change < 0) g_falls[body] = {speed, -std::max(change, gravity) * share};
     else g_falls.erase(body);
     return false;
 }
@@ -285,6 +298,8 @@ bool on_world_stepped(PPCContext& ctx) {
     ctx.r[5] = rd8(ctx.r[31] + 0x40);
     std::lock_guard lk(g_fall_lock);
     take_falls();
+    g_last_step = rdf32(ctx.r[31] + 0x44);
+    g_world_steps++;
     return false;
 }
 
@@ -298,7 +313,7 @@ void drop_more(PPCContext& ctx) {
     const uint32_t body = ctx.r[18], kind = rd8(body + 8), speed = body + 0xD0;
     const double step = rdf32(ctx.r[25] + 8), part = step / whole;
     t_drop.at = 0;
-    if (kind == 4 || kind == 7 || step <= 0 || part >= 1) return;
+    if (kind == 4 || kind == 7 || step <= 0 || step == (float)whole || part > 2) return;
     const double drag = wide(rd16(body + 0xB4)), pull = wide(rd16(body + 0x11E)) * wide(rd16(body + 0xB8)), slowed = 1 - drag * step, kept = 1 - drag * whole;
     if (drag < 0 || kept <= 0) return;
     const double kept_part = std::pow(kept, part), lost = 1 - kept;

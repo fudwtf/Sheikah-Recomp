@@ -438,8 +438,6 @@ Skips the title screen when the game opens. Press anything to stay on the title.
 Text Speed	Texttempo
 How quickly lines are written out when someone talks.	Wie schnell Dialoge geschrieben werden.
 Instant	Sofort
-Fast Warp	Schnelles Teleportieren
-Leaves out the dissolve before the loading screen when you warp.	Lässt die Auflösung vor dem Laden beim Teleportieren weg.
 Ultrawide HUD	Ultrabreites HUD
 On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	Rückt auf breiten oder hohen Bildschirmen Herzen, Karte und Hinweise in die echten Ecken.
 HUD Scale	HUD-Größe

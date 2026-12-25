@@ -99,7 +99,7 @@ const IntKey kInts[] = {
     {"audio_output", &Settings::audio_output, 0, 2},
     {"extended_memory", &Settings::more_memory, 0, 2},
     {"text_speed", &Settings::text_speed, 0, 2},
-    {"start_picture", &Settings::start_picture, 0, 2},
+    {"start_background", &Settings::start_picture, 0, 2},
     {"text_size", &Settings::text_size, 85, 150},
     {"menu_speed", &Settings::menu_speed, 70, 300},
     {"sharper_text", &Settings::sharper_text, 0, 4},
@@ -152,7 +152,6 @@ const BoolKey kBools[] = {
     {"console", &Settings::console},
     {"companion", &Settings::companion},
     {"auto_continue", &Settings::auto_continue},
-    {"skip_travel", &Settings::skip_travel},
     {"equip_sets", &Settings::equip_sets},
     {"keep_crouch", &Settings::keep_crouch},
     {"map_rate", &Settings::map_rate},
@@ -264,6 +263,7 @@ bool apply_old(Settings& s, const std::string& k, const std::string& v) {
     else if (k == "invert_y") s.mouse_invert_y = parse_bool(v);
     else if (k == "cheat.champions") s.infinite_urbosa = s.infinite_revali = s.infinite_daruk = s.infinite_mipha = parse_bool(v);
     else if (k == "ui_scale") s.ui_size = std::clamp((int)std::lround(parse_float(v, 1) * 100), 80, 150);
+    else if (k == "start_picture") { if (n == 2) s.start_picture = 2; }
     else if (k == "fast_text") s.text_speed = parse_bool(v) ? 2 : 0;
     else if (k == "keyboard") s.keyboard_off = !parse_bool(v);
     else if (k == "deadzone") {
@@ -296,7 +296,7 @@ bool apply_old(Settings& s, const std::string& k, const std::string& v) {
     else if (k == "opt.hud_master") s.hud_hide[HUD_MASTER] = n != 0;
     else if (k == "scaling" || k == "upscale_filter" || k == "downscale_filter" || k == "loading_fade" || k == "image_interval" ||
              k == "trigger_threshold" || k == "invert_x" || k == "gfx.full_gpu_sync" || k == "gfx.reflections" || k == "gfx.hud_mode" ||
-             k == "gfx.shadow_distance" || k == "gfx.cutscene_fps" || k == "controller" || k == "pause_unfocused" || k == "opt.weather" || k == "custom_cursor" || k.rfind("radio.", 0) == 0 || k.rfind("cheat.", 0) == 0 || k.rfind("map.", 0) == 0) {}
+             k == "gfx.shadow_distance" || k == "gfx.cutscene_fps" || k == "controller" || k == "pause_unfocused" || k == "opt.weather" || k == "custom_cursor" || k == "skip_travel" || k.rfind("radio.", 0) == 0 || k.rfind("cheat.", 0) == 0 || k.rfind("map.", 0) == 0) {}
     else return false;
     return true;
 }

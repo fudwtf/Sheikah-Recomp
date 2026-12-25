@@ -438,8 +438,6 @@ Skips the title screen when the game opens. Press anything to stay on the title.
 Text Speed	Velocidad del texto
 How quickly lines are written out when someone talks.	Rapidez con que se escriben los diálogos.
 Instant	Instantáneo
-Fast Warp	Viaje rápido
-Leaves out the dissolve before the loading screen when you warp.	Quita el fundido antes de la carga al viajar.
 Ultrawide HUD	Interfaz ultraancha
 On ultrawide or tall screens, moves hearts, map and prompts out to the real corners.	En pantallas anchas o altas, lleva corazones, mapa e indicaciones a las esquinas reales.
 HUD Scale	Escala de la interfaz

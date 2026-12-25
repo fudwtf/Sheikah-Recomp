@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <bit>
 #include <cctype>
+#include <cstdlib>
 #include <cstring>
 
 namespace fs = std::filesystem;
@@ -21,6 +22,23 @@ fs::path user_root() {
     const fs::path home = data_home();
     return home.empty() ? home : home / "SheikahRecomp";
 }
+
+#if defined(__x86_64__)
+bool has_sse42() {
+    __builtin_cpu_init();
+    return __builtin_cpu_supports("ssse3") && __builtin_cpu_supports("sse4.2") && __builtin_cpu_supports("popcnt");
+}
+
+bool has_avx2() {
+    __builtin_cpu_init();
+    const char* off = getenv("SHEIKAH_NO_AVX2");
+    return !(off && *off) && __builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma") && __builtin_cpu_supports("bmi") &&
+           __builtin_cpu_supports("bmi2") && __builtin_cpu_supports("lzcnt") && __builtin_cpu_supports("f16c") && __builtin_cpu_supports("movbe");
+}
+#else
+bool has_sse42() { return true; }
+bool has_avx2() { return true; }
+#endif
 
 std::string file_url(const fs::path& p) {
     std::error_code ec;

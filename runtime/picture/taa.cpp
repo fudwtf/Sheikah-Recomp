@@ -35,6 +35,14 @@ namespace
 {
 	constexpr uint64 kFxaaHash = 0xf14bb57cd5c9cb77ull;
 	constexpr uint32 kScanBytes = 4096;
+	constexpr uint32 kCameraBlocks = 64;
+	struct CameraRows
+	{
+		uint32 at[4], w[4];
+	};
+	constexpr CameraRows kSceneRows = { { 48, 64, 112, 128 }, { 96, 96, 160, 160 } };
+	constexpr CameraRows kEffectRows = { { 128, 144, 64, 80 }, { 176, 176, 112, 112 } };
+	constexpr uint32 kEffectBlock = 320;
 
 	const char* kFragment = R"(
 layout(set = 0, binding = 0) uniform sampler2D curTex;
@@ -272,6 +280,25 @@ void main()
 			sint32 off;
 		} known[4096]{};
 		uint32 scanFrame = 1;
+		LatteDecompilerShader* rowsVs = nullptr;
+		uint32 rowsCam = 0;
+		uint32 mainCam = 0, mainCamDraws = 0;
+		float shiftX = 0.0f, shiftY = 0.0f;
+		struct Rows
+		{
+			LatteDecompilerShader* vs;
+			uint64 hash;
+			uint32 index, off;
+			const CameraRows* layout;
+			sint16 at[4];
+		} rows[1024]{};
+		struct Block
+		{
+			uint32 addr;
+			float shiftX, shiftY;
+			uint8 camera[192];
+		} blocks[kCameraBlocks]{};
+		uint32 blockFrame = 0, blockPresent = 0, blockCount = 0;
 		CamHit* lastHit = nullptr;
 		uint32 sunFrame = 0;
 		float sun[3]{};
@@ -344,7 +371,7 @@ void main()
 		return -1;
 	}
 
-	bool find_camera(LatteDecompilerShader* vs, uint32& camAddr)
+	bool find_camera(LatteDecompilerShader* vs, uint32& index, uint32& block, uint32& off)
 	{
 		for (const auto& buf : vs->list_quickBufferList)
 		{
@@ -358,9 +385,37 @@ void main()
 				k = { addr, s.scanFrame, scan_ubo(addr, size) };
 			if (k.off >= 0)
 			{
-				camAddr = addr + k.off;
+				index = buf.index;
+				block = addr;
+				off = k.off;
 				return true;
 			}
+		}
+		return false;
+	}
+
+	void jittered_row(uint32 camAddr, const CameraRows& rows, int row, float* out)
+	{
+		const float by = row & 1 ? s.shiftY : s.shiftX;
+		for (uint32 i = 0; i < 16; i += 4)
+			out[i / 4] = rdf(camAddr + rows.at[row] + i) + by * rdf(camAddr + rows.w[row] + i);
+	}
+
+	bool find_effect_camera(LatteDecompilerShader* vs, uint32& index, uint32& block)
+	{
+		if (!s.mainCam)
+			return false;
+		for (const auto& buf : vs->list_quickBufferList)
+		{
+			const uint32 reg = mmSQ_VTX_UNIFORM_BLOCK_START + buf.index * 7;
+			const uint32 addr = LatteGPUState.contextRegister[reg];
+			if (LatteGPUState.contextRegister[reg + 1] + 1 != kEffectBlock || addr < 0x10000000u || addr >= g_mem2_end)
+				continue;
+			if (memcmp(memory_base + addr + 64, memory_base + s.mainCam + 112, 64) != 0 || memcmp(memory_base + addr + 128, memory_base + s.mainCam + 48, 48) != 0)
+				continue;
+			index = buf.index;
+			block = addr;
+			return true;
 		}
 		return false;
 	}
@@ -403,6 +458,8 @@ void main()
 		if (s.lastHit && s.lastHit->depthImage == img && s.lastHit->camAddr == camAddr)
 		{
 			s.lastHit->count++;
+			if (img == s.mainDepth && s.lastHit->count > s.mainCamDraws)
+				s.mainCam = camAddr, s.mainCamDraws = s.lastHit->count;
 			s.lastHit->depthView = view;
 			return;
 		}
@@ -517,7 +574,91 @@ void main()
 		s.hits.clear();
 		s.lastHit = nullptr;
 		s.scanFrame++;
+		s.rowsVs = nullptr;
+		s.mainCam = s.mainCamDraws = 0;
 	}
+}
+
+static const CameraRows* rows_wanted(LatteDecompilerShader* vs, LatteTextureView* depth, const VkViewport& vp, uint32& index, uint32& block, uint32& off)
+{
+	s.rowsVs = nullptr;
+	if (!jitter_active() || LatteSHRC_GetActiveGeometryShader())
+		return nullptr;
+	if (!find_camera(vs, index, block, off))
+	{
+		off = 0;
+		return find_effect_camera(vs, index, block) ? &kEffectRows : nullptr;
+	}
+	if (!depth || static_cast<LatteTextureVk*>(depth->baseTexture)->GetImageObj()->m_image != s.mainDepth)
+		return block + off == s.mainCam ? &kSceneRows : nullptr;
+	s.shiftX = 2.0f * s.jx / vp.width;
+	s.shiftY = 2.0f * s.jy / vp.height;
+	return &kSceneRows;
+}
+
+void sheikah_taa_rows(LatteDecompilerShader* vs, LatteTextureView* depth, const VkViewport& vp, float* uniforms)
+{
+	uint32 index, block, off;
+	const CameraRows* layout = rows_wanted(vs, depth, vp, index, block, off);
+	if (!layout)
+		return;
+	State::Rows& r = s.rows[((uintptr_t)vs >> 6 ^ (uintptr_t)vs >> 16) & 1023];
+	if (r.vs != vs || r.hash != vs->baseHash || r.index != index || r.off != off || r.layout != layout)
+	{
+		r = { vs, vs->baseHash, index, off, layout, { -1, -1, -1, -1 } };
+		for (const auto& group : vs->list_remappedUniformEntries_bufferGroups)
+			if (group.bufferId == index)
+				for (const auto& e : group.entries)
+					for (int i = 0; i < 4; i++)
+						if (e.indexOffset == off + layout->at[i])
+							r.at[i] = (sint16)(e.mappedIndexOffset / 4);
+	}
+	bool any = false;
+	for (int i = 0; i < 4; i++)
+	{
+		if (r.at[i] < 0)
+			continue;
+		jittered_row(block + off, *layout, i, uniforms + r.at[i]);
+		any = true;
+	}
+	if (any)
+		s.rowsVs = vs, s.rowsCam = layout == &kSceneRows ? block + off : 0;
+}
+
+bool sheikah_taa_block(VulkanRenderer* renderer, LatteDecompilerShader* vs, LatteTextureView* depth, const VkViewport& vp, uint32& index, uint32& offset)
+{
+	uint32 block, off;
+	const CameraRows* layout = rows_wanted(vs, depth, vp, index, block, off);
+	if (!layout)
+		return false;
+	const uint32 size = LatteGPUState.contextRegister[mmSQ_VTX_UNIFORM_BLOCK_START + index * 7 + 1] + 1;
+	if (size > SHEIKAH_CAMERA_BLOCK_SIZE)
+		return false;
+	if (s.blockFrame != s.scanFrame || s.blockPresent != g_sheikahPresents)
+		s.blockFrame = s.scanFrame, s.blockPresent = g_sheikahPresents, s.blockCount = 0;
+	uint32 i = 0;
+	while (i < s.blockCount && s.blocks[i].addr != block)
+		i++;
+	if (i == kCameraBlocks)
+		return false;
+	offset = g_sheikahCameraBlocks + i * SHEIKAH_CAMERA_BLOCK_SIZE;
+	State::Block& b = s.blocks[i];
+	const uint8* camera = memory_base + block + off;
+	if (i == s.blockCount || b.shiftX != s.shiftX || b.shiftY != s.shiftY || memcmp(b.camera, camera, sizeof b.camera) != 0)
+	{
+		s.blockCount = std::max(s.blockCount, i + 1);
+		b.addr = block;
+		b.shiftX = s.shiftX;
+		b.shiftY = s.shiftY;
+		memcpy(b.camera, camera, sizeof b.camera);
+		alignas(16) uint8 copy[SHEIKAH_CAMERA_BLOCK_SIZE];
+		memcpy(copy, memory_base + block, size);
+		for (int row = 0; row < 4; row++)
+			jittered_row(block + off, *layout, row, (float*)(copy + off + layout->at[row]));
+		renderer->bufferCache_upload(copy, (size + 15) & ~15u, offset);
+	}
+	s.rowsVs = vs, s.rowsCam = layout == &kSceneRows ? block + off : 0;
+	return true;
 }
 
 static bool wants_jitter(LatteDecompilerShader* vs, LatteTextureView* depth)
@@ -529,9 +670,16 @@ static bool wants_jitter(LatteDecompilerShader* vs, LatteTextureView* depth)
 		find_sun(vs);
 		return false;
 	}
-	uint32 camAddr;
-	if (!find_camera(vs, camAddr))
+	uint32 camAddr = s.rowsCam;
+	if (s.rowsVs == vs && !camAddr)
 		return false;
+	if (s.rowsVs != vs)
+	{
+		uint32 index, block, off;
+		if (!find_camera(vs, index, block, off))
+			return false;
+		camAddr = block + off;
+	}
 	VkImage img = static_cast<LatteTextureVk*>(depth->baseTexture)->GetImageObj()->m_image;
 	tally(img, depth, camAddr);
 	return img == s.mainDepth && jitter_active();
@@ -540,7 +688,7 @@ static bool wants_jitter(LatteDecompilerShader* vs, LatteTextureView* depth)
 void sheikah_taa_jitter(VkCommandBuffer cmd, LatteDecompilerShader* vs, LatteTextureView* depth, const VkViewport& vp)
 {
 	static bool moved = false;
-	const bool move = wants_jitter(vs, depth);
+	const bool move = wants_jitter(vs, depth) && s.rowsVs != vs;
 	if (!move && !moved)
 		return;
 	VkViewport j = vp;
@@ -632,12 +780,18 @@ void sheikah_taa_forget_scene()
 	reset_frame();
 }
 
-bool sheikah_scene_camera(SheikahCamera& out)
+static const CamHit* scene_hit()
 {
 	const CamHit* best = nullptr;
 	for (auto& h : s.hits)
 		if ((!best || h.count > best->count) && h.depthView->baseTexture->width == 1280 && h.depthView->baseTexture->height == 720)
 			best = &h;
+	return best;
+}
+
+bool sheikah_scene_camera(SheikahCamera& out)
+{
+	const CamHit* best = scene_hit();
 	if (!best)
 		return false;
 	out.depth = best->depthView;
@@ -661,30 +815,11 @@ bool sheikah_taa_resolve(VkCommandBuffer cmd, LatteTextureView* color, LatteText
 	s.lastResolve = g_sheikahPresents;
 	s.resolvedOnce = true;
 
-	const CamHit* best = nullptr;
-	{
-		std::vector<std::pair<VkImage, uint32>> perDepth;
-		for (auto& h : s.hits)
-		{
-			bool found = false;
-			for (auto& p : perDepth)
-				if (p.first == h.depthImage)
-					p.second += h.count, found = true;
-			if (!found)
-				perDepth.emplace_back(h.depthImage, h.count);
-		}
-		VkImage mainImg = VK_NULL_HANDLE;
-		uint32 most = 0;
-		for (auto& p : perDepth)
-			if (p.second > most)
-				most = p.second, mainImg = p.first;
-		for (auto& h : s.hits)
-			if (h.depthImage == mainImg && (!best || h.count > best->count))
-				best = &h;
-		if (mainImg != s.mainDepth && mainImg)
-			logf("taa: scene depth buffer changed, %u camera draws", most);
-		s.mainDepth = mainImg;
-	}
+	const CamHit* best = scene_hit();
+	const VkImage sceneDepth = best ? best->depthImage : VK_NULL_HANDLE;
+	if (sceneDepth != s.mainDepth && sceneDepth)
+		logf("taa: scene depth buffer changed, %u camera draws", best->count);
+	s.mainDepth = sceneDepth;
 	next_jitter();
 	if (!best || !color || !scene)
 	{

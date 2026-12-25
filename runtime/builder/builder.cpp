@@ -119,6 +119,9 @@ fs::path find_rpx(const fs::path& dir)
 	return {};
 }
 
+constexpr const char* kSse42 = "-march=x86-64-v2";
+constexpr const char* kTooOld = "This processor is too old: the game needs SSE 4.2";
+
 enum class State { Idle, Running, Done, Failed, Cancelled };
 
 enum Kind { Base, Update, Dlc, KindCount };
@@ -349,6 +352,8 @@ struct Builder
 
 	std::string problem()
 	{
+		if (!os::has_sse42())
+			return kTooOld;
 		std::lock_guard l(m);
 		for (int k = 0; k < KindCount; k++)
 			if (slots[k].checking)
@@ -429,6 +434,8 @@ struct Builder
 			const auto size = fs::file_size(f, ec);
 			all += std::to_string(ec ? 0 : size) + "\n";
 		}
+		if (!os::has_avx2())
+			all += kSse42;
 		return os::sha256(all.data(), all.size());
 	}
 
@@ -451,7 +458,7 @@ struct Builder
 	{
 		std::lock_guard l(m);
 		std::ofstream o(work / "build.stamp");
-		o << "version=" << ini["version"] << "\nrelease=" << release << "\nbase=" << slots[Base].dir << "\nupdate=" << slots[Update].dir
+		o << "version=" << ini["version"] << "\nrelease=" << release << "\navx2=" << os::has_avx2() << "\nbase=" << slots[Base].dir << "\nupdate=" << slots[Update].dir
 		  << "\ndlc=" << slots[Dlc].dir << "\n";
 	}
 
@@ -543,8 +550,7 @@ struct Builder
 				partial.push_back(e.path());
 		for (const fs::path& p : partial)
 			fs::remove(p, ec);
-		if (work_is_apart())
-			drop_old_objects(objdir);
+		drop_old_objects(objdir);
 
 		set(0.0f, "Checking the game files");
 		if (sha256_file(rpx) != ini["rpx_sha256"])
@@ -609,6 +615,11 @@ struct Builder
 		const fs::path gxx = payload / "toolchain" / "bin" / (ini["compiler"].empty() ? kCompiler : ini["compiler"]);
 		std::vector<std::string> compile{ u8(gxx), response("compile.rsp") };
 		compile.insert(compile.end(), pgo.begin(), pgo.end());
+		if (!os::has_avx2())
+		{
+			add_log("This processor has no AVX2: compiling for SSE 4.2");
+			compile.push_back(kSse42);
+		}
 		if (kLibrary)
 			compile.insert(compile.end(), { "-I" + u8(payload / "include"), "-isystem", u8(payload / "include" / "alone"), "-Igenerated" });
 		std::atomic<size_t> next{ 0 };
@@ -693,7 +704,7 @@ struct Builder
 			return false;
 		auto stamp = load_ini(work / "build.stamp");
 		auto it = ini.find("version");
-		return it != ini.end() && stamp["version"] == it->second;
+		return it != ini.end() && stamp["version"] == it->second && (stamp["avx2"] != "0") == os::has_avx2();
 	}
 
 	void auto_detect(bool again = false)
@@ -790,6 +801,11 @@ int run_console(Builder& b, const std::string (&dirs)[KindCount], bool check_onl
 	}
 	for (int k = 0; k < KindCount; k++)
 		b.check(k, dirs[k]);
+	if (!os::has_sse42())
+	{
+		printf("%s.\n", kTooOld);
+		return 1;
+	}
 	if (b.preparing)
 	{
 		if (!b.problem().empty())

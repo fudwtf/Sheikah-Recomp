@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(SheikahRecomp VERSION 0.1.0 LANGUAGES C CXX)
+project(SheikahRecomp VERSION 0.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -16,10 +16,13 @@ set(SHEIKAH_GUEST_OPT "-O2" CACHE STRING "Optimisation level for the recompiled 
 option(SHEIKAH_LTO "Link-time optimisation (-flto) for the game code and runtime" OFF)
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
   set(_guest_arch "-march=x86-64-v3")
+  set(_program_arch "-march=x86-64-v2")
 else()
   set(_guest_arch "")
+  set(_program_arch "")
 endif()
 set(SHEIKAH_GUEST_ARCH "${_guest_arch}" CACHE STRING "Instruction set for the recompiled game code")
+set(SHEIKAH_PROGRAM_ARCH "${_program_arch}" CACHE STRING "Instruction set for the program around the game code")
 set(SHEIKAH_PGO "" CACHE STRING "Profile-guided optimisation: empty, generate or use")
 set(SHEIKAH_PGO_DIR "${CMAKE_SOURCE_DIR}/pgo" CACHE PATH "Profile data written by a generate build and read by a use build")
 

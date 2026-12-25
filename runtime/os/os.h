@@ -59,6 +59,8 @@ std::filesystem::path user_root();
 std::vector<std::filesystem::path> game_places();
 
 std::string processor();
+bool has_sse42();
+bool has_avx2();
 uint64_t memory_total();
 uint64_t memory_free();
 uint64_t memory_used();
