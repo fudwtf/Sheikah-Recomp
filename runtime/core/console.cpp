@@ -520,8 +520,8 @@ void panes(const Words& w, Reply& r) {
     }
     int count = 0;
     std::function<void(uint32_t, int)> walk = [&](uint32_t p, int depth) {
-        logf("pane %*s%s %08X at %.0f %.0f move %.0f %.0f size %.0f %.0f flags %02X", depth * 2, "", (const char*)g_mem + p + kPaneName, p, rdf32(p + 0x54), rdf32(p + 0x64),
-             rdf32(p + kPaneMove), rdf32(p + kPaneMove + 4), rdf32(p + 0x3C), rdf32(p + 0x40), rd8(p + kPaneFlags));
+        logf("pane %*s%s %08X at %.0f %.0f move %.0f %.0f size %.0f %.0f flags %02X alpha %d", depth * 2, "", (const char*)g_mem + p + kPaneName, p, rdf32(p + 0x54), rdf32(p + 0x64),
+             rdf32(p + kPaneMove), rdf32(p + kPaneMove + 4), rdf32(p + 0x3C), rdf32(p + 0x40), rd8(p + kPaneFlags), rd8(p + kPaneAlpha));
         int left = 200;
         for (uint32_t c = rd32(p + kPaneChildren); is_heap(c) && c != p + kPaneChildren && left-- && ++count < 3000; c = rd32(c)) walk(c, depth + 1);
     };

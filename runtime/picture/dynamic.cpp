@@ -12,6 +12,7 @@
 
 bool sheikah_menu_open();
 extern int g_sheikahFullW, g_sheikahFullH;
+bool sheikah_keep_picture(LatteTexture* tex);
 void sheikah_rt_forget_scene();
 void sheikah_taa_forget_scene();
 
@@ -211,6 +212,11 @@ namespace
 
 	bool finished_picture(const LatteTexture* t) { return t->width == 1280 && t->height == 720 && (uint32)t->format == 0x19; }
 
+	std::array<uint64, 8> s_events{};
+	size_t s_event = 0;
+
+	bool drawn_lately(const LatteTexture* t) { return !t->sliceMipInfo || t->sliceMipInfo[0].lastDynamicUpdate >= s_events[s_event % s_events.size()]; }
+
 	void remake_scene(bool resized)
 	{
 		const auto t0 = Clock::now();
@@ -230,7 +236,7 @@ namespace
 			sheikah_rt_forget_scene();
 			sheikah_taa_forget_scene();
 		}
-		int textures = 0;
+		int textures = 0, kept = 0;
 		while (!stale.empty())
 		{
 			const auto& all = LatteTexture::GetAllTextures();
@@ -239,12 +245,15 @@ namespace
 				break;
 			LatteTexture* const t = *next;
 			stale.erase(t);
-			LatteTexture_Delete(t);
 			textures++;
+			if (!drawn_lately(t) && sheikah_keep_picture(t))
+				kept++;
+			else
+				LatteTexture_Delete(t);
 		}
 		int w = 0, h = 0;
 		scene_next_size(w, h);
-		logf("scene: world at %dx%d, %zu shaders and %d pictures made again, %.1f ms", w, h, shaders, textures, seconds_since(t0) * 1000);
+		logf("scene: world at %dx%d, %zu shaders and %d pictures made again, %d kept, %.1f ms", w, h, shaders, textures, kept, seconds_since(t0) * 1000);
 	}
 
 	bool size_changed()
@@ -275,6 +284,7 @@ void sheikah_dynamic_present(double fps, double made)
 	static const char* const forced = getenv("SHEIKAH_DYNAMIC_STEP");
 	const bool active = sheikah_dynamic_active(), generated = made > 1;
 	s_generated.frame(fps, made, generated, active);
+	s_events[s_event++ % s_events.size()] = LatteTexture_getNextUpdateEventCounter();
 	if (std::exchange(was_active, active) && !active)
 		s_governor.restart();
 	const bool due = scene_due();

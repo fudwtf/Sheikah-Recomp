@@ -6,6 +6,7 @@
 #include <atomic>
 #include <chrono>
 #include <ctime>
+#include <fstream>
 #include <mutex>
 #include <optional>
 #include <thread>
@@ -283,6 +284,36 @@ std::string saves_stage_import(const fs::path& picked) {
     }
     logf("saves: staged an import from %s", u8s(user).c_str());
     return "Save imported. It replaces the current one the next time Sheikah Recomp starts (the current save is backed up first).";
+}
+
+fs::path saves_other_copy() {
+    if (os::launcher_data().empty()) return {};
+    const fs::path other = os::data_home() / "SheikahRecomp";
+    std::error_code ec;
+    if (fs::equivalent(other, g_cfg.user_root, ec) || !valid_user_dir(other / "save")) return {};
+    return other;
+}
+
+bool saves_none_yet() { return !has_files(save_root()); }
+
+std::string saves_take_other_copy() {
+    const fs::path other = saves_other_copy();
+    if (other.empty()) return "No other copy of Sheikah Recomp with a save was found.";
+    const std::string said = saves_stage_import(other / "save");
+    if (!saves_import_pending()) return said;
+    std::ifstream f(other / "settings.ini");
+    for (std::string line; std::getline(f, line);) {
+        const size_t eq = line.find('=');
+        if (eq == std::string::npos || line[0] == '#' || line[0] == ';') continue;
+        const std::string key = line.substr(0, eq);
+        std::string value = line.substr(eq + 1);
+        value.erase(value.find_last_not_of(" \r") + 1);
+        if (key == "base" || key == "update" || key == "dlc" || key == "mod" || key == "mod_choice" || key == "save_dir" || key == "save_profile") continue;
+        settings_apply(settings(), key, value);
+    }
+    settings_changed();
+    logf("settings: taken from %s", u8s(other).c_str());
+    return "The other copy's settings are in use. Its save takes its place when the game loads.";
 }
 
 std::string saves_startup() {

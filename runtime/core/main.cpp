@@ -312,6 +312,8 @@ int main(int argc, char** argv) {
     hle_init();
     mods_init();
     if (std::string note = saves_startup(); !note.empty()) overlay_notify(note, 6000);
+    if (saves_none_yet() && !saves_import_pending() && !saves_other_copy().empty())
+        overlay_notify("Another copy of Sheikah Recomp has a save. Press F1 and open Saves to bring it here.", 12000);
     if (g_first_setup) overlay_notify("Picture settings chosen for this PC: " + hardware_summary() + " Change them with F1.", 9000);
 #ifdef SHEIKAH_LATTE
     if (wants_start_screen()) {

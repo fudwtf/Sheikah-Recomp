@@ -611,6 +611,11 @@ Lists the archived ones next to the normal slots.	Elenca gli archiviati accanto 
 Import Save	Importa salvataggio
 Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Scegli una cartella di Cemu o SaveMii. Il salvataggio attuale viene copiato prima. Il nuovo vale quando il gioco si carica.
 Choose folder...	Scegli cartella...
+Use Other Copy's Save	Salvataggio dell'altra copia
+Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.	Un'altra copia di Sheikah Recomp su questo PC ha un salvataggio. Viene portato qui con le sue impostazioni. Il salvataggio attuale viene copiato prima.
+Bring over	Porta qui
+Another copy of Sheikah Recomp has a save. Press F# and open Saves to bring it here.	Un'altra copia di Sheikah Recomp ha un salvataggio. Premi F# e apri Salvataggi per portarlo qui.
+The other copy's settings are in use. Its save takes its place when the game loads.	Le impostazioni dell'altra copia sono in uso. Il suo salvataggio vale quando il gioco si carica.
 Export Save	Esporta salvataggio
 Copies your save to a folder, laid out for Cemu and SaveMii.	Copia il salvataggio in una cartella, pronto per Cemu e SaveMii.
 Save Folder	Cartella dei salvataggi

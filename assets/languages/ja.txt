@@ -611,6 +611,11 @@ Lists the archived ones next to the normal slots.	通常のスロットと並べ
 Import Save	セーブを取り込む
 Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	CemuのセーブフォルダーかSaveMiiのデータを選びます。今のセーブは先にバックアップされます。ゲームの読み込み時に入れ替わります。
 Choose folder...	フォルダーを選択...
+Use Other Copy's Save	別のコピーのセーブを使う
+Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.	このPCにある別のSheikah Recompにセーブがあります。設定と一緒にここへ移します。今のセーブは先にバックアップします。
+Bring over	取り込む
+Another copy of Sheikah Recomp has a save. Press F# and open Saves to bring it here.	別のSheikah Recompにセーブがあります。F#を押してセーブを開くと取り込めます。
+The other copy's settings are in use. Its save takes its place when the game loads.	別のコピーの設定を使っています。セーブはゲームの読み込み時に入れ替わります。
 Export Save	セーブを書き出す
 Copies your save to a folder, laid out for Cemu and SaveMii.	CemuとSaveMii用の形でフォルダーにコピーします。
 Save Folder	セーブフォルダー

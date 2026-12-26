@@ -611,6 +611,11 @@ Lists the archived ones next to the normal slots.	Показывает архи�
 Import Save	Импорт сохранения
 Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Выберите папку Cemu или SaveMii. Нынешнее сохранение сначала копируется. Новое действует после загрузки игры.
 Choose folder...	Выбрать папку...
+Use Other Copy's Save	Сохранение из другой копии
+Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.	В другой копии Sheikah Recomp на этом ПК есть сохранение. Оно переносится сюда вместе с настройками. Нынешнее сохранение сначала копируется.
+Bring over	Перенести
+Another copy of Sheikah Recomp has a save. Press F# and open Saves to bring it here.	В другой копии Sheikah Recomp есть сохранение. Нажмите F# и откройте раздел «Сохранения», чтобы перенести его.
+The other copy's settings are in use. Its save takes its place when the game loads.	Настройки другой копии уже действуют. Её сохранение встанет на место при загрузке игры.
 Export Save	Экспорт сохранения
 Copies your save to a folder, laid out for Cemu and SaveMii.	Копирует сохранение в папку в виде для Cemu и SaveMii.
 Save Folder	Папка сохранений

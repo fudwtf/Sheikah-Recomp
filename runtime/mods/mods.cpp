@@ -175,7 +175,7 @@ bool numbered(const fs::path& dir) {
     return false;
 }
 
-int add_tree(const fs::path& dir, std::string prefix, int priority, int owner) {
+int add_tree(const fs::path& dir, std::string prefix, int priority, int owner, bool partial) {
     int n = 0;
     std::error_code ec;
     if (prefix == "aoc/" && !numbered(dir) && looks_like_content(dir)) prefix += "0010/";
@@ -184,8 +184,8 @@ int add_tree(const fs::path& dir, std::string prefix, int priority, int owner) {
         if (!it->is_regular_file(ec)) continue;
         std::string path = prefix + u8s(it->path().lexically_relative(dir));
         std::replace(path.begin(), path.end(), '\\', '/');
-        MergeFrom from{owner, it->path(), "", ""};
-        own_language(path, from);
+        MergeFrom from{owner, it->path(), "", "", partial};
+        if (own_language(path, from) && fs::exists(it->path().parent_path() / u8p(path.substr(path.rfind('/') + 1)), ec)) continue;
         const std::string key = normalize(path);
         MergeItem& item = g_items[key];
         if (item.from.empty()) {
@@ -396,16 +396,18 @@ void mods_init() {
         }
         enabled++;
         int owner = owner_index(m.name), priority = kModPriorityBase + position;
-        if (!m.content_dir.empty()) m.content_files = add_tree(u8p(m.content_dir), "content/", priority, owner);
-        if (!m.aoc_dir.empty()) m.aoc_files = add_tree(u8p(m.aoc_dir), "aoc/", priority, owner);
+        std::error_code no;
+        const bool partial = fs::exists(u8p(m.folder) / "info.json", no) || fs::is_directory(u8p(m.folder) / "logs", no);
+        if (!m.content_dir.empty()) m.content_files = add_tree(u8p(m.content_dir), "content/", priority, owner, partial);
+        if (!m.aoc_dir.empty()) m.aoc_files = add_tree(u8p(m.aoc_dir), "aoc/", priority, owner, partial);
         add_notes(u8p(m.folder), owner);
         for (const ModOption& o : m.options) {
             const std::string folder = o.folders ? o.values[mod_option_chosen(m, o)] : "";
             if (folder.empty()) continue;
             const fs::path dir = os::any_case(u8p(m.folder) / "options" / u8p(folder));
             std::error_code ec;
-            if (const fs::path in = os::any_case(dir / "content"); fs::is_directory(in, ec)) m.content_files += add_tree(in, "content/", priority, owner);
-            if (const fs::path in = os::any_case(dir / "aoc"); fs::is_directory(in, ec)) m.aoc_files += add_tree(in, "aoc/", priority, owner);
+            if (const fs::path in = os::any_case(dir / "content"); fs::is_directory(in, ec)) m.content_files += add_tree(in, "content/", priority, owner, partial);
+            if (const fs::path in = os::any_case(dir / "aoc"); fs::is_directory(in, ec)) m.aoc_files += add_tree(in, "aoc/", priority, owner, partial);
             add_notes(dir, owner);
             add_packs(dir, m.id + "_" + folder, m);
         }

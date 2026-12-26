@@ -9,6 +9,7 @@ struct MergeFrom {
     int mod = 0;
     fs::path file;
     std::string from_language, to_language;
+    bool partial = false;
 };
 struct MergeItem {
     std::string path;

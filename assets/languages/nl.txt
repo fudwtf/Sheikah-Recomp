@@ -611,6 +611,11 @@ Lists the archived ones next to the normal slots.	Toont de gearchiveerde naast d
 Import Save	Save importeren
 Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Kies een savemap van Cemu of een SaveMii-dump. Je huidige save krijgt eerst een back-up. De nieuwe geldt zodra het spel laadt.
 Choose folder...	Map kiezen...
+Use Other Copy's Save	Save van de andere kopie
+Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.	Een andere kopie van Sheikah Recomp op deze pc heeft een save. Die komt hierheen met zijn instellingen. Je huidige save krijgt eerst een back-up.
+Bring over	Hierheen halen
+Another copy of Sheikah Recomp has a save. Press F# and open Saves to bring it here.	Een andere kopie van Sheikah Recomp heeft een save. Druk op F# en open Saves om die hierheen te halen.
+The other copy's settings are in use. Its save takes its place when the game loads.	De instellingen van de andere kopie zijn in gebruik. De save geldt zodra het spel laadt.
 Export Save	Save exporteren
 Copies your save to a folder, laid out for Cemu and SaveMii.	Kopieert je save naar een map, geschikt voor Cemu en SaveMii.
 Save Folder	Savemap

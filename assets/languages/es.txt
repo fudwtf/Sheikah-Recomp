@@ -611,6 +611,11 @@ Lists the archived ones next to the normal slots.	Muestra las archivadas junto a
 Import Save	Importar partida
 Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Elige una carpeta de partida de Cemu o de SaveMii. Tu partida actual se copia antes. La nueva ocupa su lugar cuando carga el juego.
 Choose folder...	Elegir carpeta...
+Use Other Copy's Save	Partida de la otra copia
+Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.	Otra copia de Sheikah Recomp en este PC tiene una partida. Se trae aquí con sus ajustes. Tu partida actual se copia antes.
+Bring over	Traer
+Another copy of Sheikah Recomp has a save. Press F# and open Saves to bring it here.	Otra copia de Sheikah Recomp tiene una partida. Pulsa F# y abre Partidas para traerla aquí.
+The other copy's settings are in use. Its save takes its place when the game loads.	Ya se usan los ajustes de la otra copia. Su partida ocupa su lugar cuando cargue el juego.
 Export Save	Exportar partida
 Copies your save to a folder, laid out for Cemu and SaveMii.	Copia tu partida a una carpeta, lista para Cemu y SaveMii.
 Save Folder	Carpeta de partidas

@@ -794,7 +794,7 @@ index a3bcb63..6f3741b 100644
  			WindowSystem::UpdateWindowTitles(false, false, 0.0);
  		}
 diff --git a/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp b/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp
-index f1556f8..8ffa8e3 100644
+index f1556f8..28603f1 100644
 --- a/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp
 +++ b/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp
 @@ -18,6 +18,8 @@
@@ -835,7 +835,23 @@ index f1556f8..8ffa8e3 100644
  	}
  	else
  	{
-@@ -921,6 +931,18 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
+@@ -882,6 +892,15 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
+ 
+ 	LatteRenderTarget_getScreenImageArea(&imageX, &imageY, &imageWidth, &imageHeight, &fullscreenWidth, &fullscreenHeight, isPadView);
+ 
++	const sint32 moreX = effectiveWidth - imageWidth, moreY = effectiveHeight - imageHeight;
++	if (moreX >= 0 && moreY >= 0 && moreX <= 8 && moreY <= 8)
++	{
++		imageX -= moreX / 2;
++		imageY -= moreY / 2;
++		imageWidth = effectiveWidth;
++		imageHeight = effectiveHeight;
++	}
++
+ 	bool clearBackground = false;
+ 	if (imageWidth != fullscreenWidth || imageHeight != fullscreenHeight)
+ 		clearBackground = true;
+@@ -921,6 +940,20 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
  		}
  	}
  
@@ -845,6 +861,8 @@ index f1556f8..8ffa8e3 100644
 +	{
 +		if (g_sheikahUpscaler == 1 && !downscaling)
 +			shader = renderUpsideDown ? RendererOutputShader::s_fsr_shader_ud : RendererOutputShader::s_fsr_shader;
++		else if (imageWidth != effectiveWidth || imageHeight != effectiveHeight)
++			shader = renderUpsideDown ? RendererOutputShader::s_fit_shader_ud : RendererOutputShader::s_fit_shader;
 +		else if (g_sheikahSharpness > 0.0f)
 +			shader = renderUpsideDown ? RendererOutputShader::s_cas_shader_ud : RendererOutputShader::s_cas_shader;
 +		if (shader)
@@ -854,7 +872,18 @@ index f1556f8..8ffa8e3 100644
  	if (shader == nullptr)
  	{
  		sint32 scaling_filter = downscaling ? GetConfig().downscale_filter : GetConfig().upscale_filter;
-@@ -1069,10 +1091,15 @@ void LatteRenderTarget_updateScissorBox()
+@@ -982,6 +1015,10 @@ void LatteRenderTarget_itHLECopyColorBufferToScanBuffer(MPTR colorBufferPtr, uin
+ 		return;
+ 	}
+ 
++	extern void sheikah_final_picture(LatteTexture* texture);
++	if (renderTarget & RENDER_TARGET_TV)
++		sheikah_final_picture(texView->baseTexture);
++
+ 	auto getVPADScreenActive = [](size_t n) -> std::pair<bool, bool> {
+ 		auto controller = InputManager::instance().get_vpad_controller(n);
+ 		if (!controller)
+@@ -1069,10 +1106,15 @@ void LatteRenderTarget_updateScissorBox()
  	uint32 scissorHeight = LatteGPUState.contextNew.PA_SC_GENERIC_SCISSOR_BR.get_BR_Y() - scissorY;
  	if( sLatteRenderTargetState.renderTargetIsResized )
  	{
@@ -2394,10 +2423,10 @@ index 96d7b7c..10b28b9 100644
  #endif
  
 diff --git a/src/Cafe/HW/Latte/Renderer/RendererOuputShader.cpp b/src/Cafe/HW/Latte/Renderer/RendererOuputShader.cpp
-index a43b7ee..a48715e 100644
+index a43b7ee..8b09371 100644
 --- a/src/Cafe/HW/Latte/Renderer/RendererOuputShader.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/RendererOuputShader.cpp
-@@ -11,6 +11,120 @@ void outputShader()
+@@ -11,6 +11,189 @@ void outputShader()
  }
  )";
  
@@ -2409,7 +2438,7 @@ index a43b7ee..a48715e 100644
 +
 +const std::string RendererOutputShader::s_cas_shader_source =
 +R"(
-+vec3 casTap(vec2 uv, vec2 o, vec2 px) { return textureLod(textureSrc, uv + o * px, 0.0).rgb; }
++vec3 casTap(vec2 uv, vec2 o, vec2 px) { return textureLod(textureSrc, clamp(uv + o * px, 0.5 * px, 1.0 - 0.5 * px), 0.0).rgb; }
 +void outputShader()
 +{
 +	vec2 px = 1.0 / textureSrcResolution;
@@ -2433,7 +2462,15 @@ index a43b7ee..a48715e 100644
 +
 +const std::string RendererOutputShader::s_fsr_shader_source =
 +R"(
-+vec3 easuTex(vec2 p) { return textureLod(textureSrc, p, 0.0).rgb; }
++vec3 crisper(vec3 c, vec3 ring, vec3 low, vec3 high)
++{
++	if (sharpness <= 0.0)
++		return c;
++	vec3 room = sqrt(clamp(min(low, 1.0 - high) / max(high, vec3(1.0 / 65536.0)), 0.0, 1.0));
++	vec3 w = room * -3.0 / mix(8.0, 5.0, clamp(sharpness, 0.0, 1.0));
++	return max((c + w * ring) / (1.0 + w), vec3(0.0));
++}
++vec3 easuTex(vec2 p) { vec2 rim = 0.5 / textureSrcResolution; return textureLod(textureSrc, clamp(p, rim, 1.0 - rim), 0.0).rgb; }
 +float easuLuma(vec3 c) { return c.b * 0.5 + (c.r * 0.5 + c.g); }
 +void easuSet(inout vec2 dir, inout float len, vec2 pp, int quad, float lA, float lB, float lC, float lD, float lE)
 +{
@@ -2511,14 +2548,75 @@ index a43b7ee..a48715e 100644
 +	easuTap(aC, aW, vec2(0, 2) - pp, dir, len2, lob, clp, n);
 +	vec3 mn4 = min(min(f, g), min(j, k));
 +	vec3 mx4 = max(max(f, g), max(j, k));
-+	colorOut0 = vec4(min(mx4, max(mn4, aC / aW)), 1.0);
++	vec3 low = min(mn4, min(min(min(b, c), min(e, h)), min(min(i, l), min(n, o))));
++	vec3 high = max(mx4, max(max(max(b, c), max(e, h)), max(max(i, l), max(n, o))));
++	colorOut0 = vec4(crisper(min(mx4, max(mn4, aC / aW)), (b + c + e + h + i + l + n + o) / 8.0, low, high), 1.0);
++}
++)";
++
++const std::string RendererOutputShader::s_fit_shader_source =
++R"(
++vec3 crisper(vec3 c, vec3 ring, vec3 low, vec3 high)
++{
++	if (sharpness <= 0.0)
++		return c;
++	vec3 room = sqrt(clamp(min(low, 1.0 - high) / max(high, vec3(1.0 / 65536.0)), 0.0, 1.0));
++	vec3 w = room * -3.0 / mix(8.0, 5.0, clamp(sharpness, 0.0, 1.0));
++	return max((c + w * ring) / (1.0 + w), vec3(0.0));
++}
++float fitCurve(float x)
++{
++	x = abs(x);
++	return x < 1.0 ? (1.5 * x - 2.5) * x * x + 1.0 : x < 2.0 ? ((-0.5 * x + 2.5) * x - 4.0) * x + 2.0 : 0.0;
++}
++void fitAxis(float at, float stretch, out vec4 spot, out vec4 part)
++{
++	float first = floor(at) - 3.0;
++	spot = vec4(0.0);
++	part = vec4(0.0);
++	for (int i = 0; i < 8; i++)
++	{
++		float texel = first + float(i), far = (texel - at) / stretch, w = fitCurve(far);
++		int group = far < -1.0 ? 0 : far <= 0.0 ? 1 : far < 1.0 ? 2 : 3;
++		spot[group] += texel * w;
++		part[group] += w;
++	}
++	for (int i = 0; i < 4; i++)
++		spot[i] = abs(part[i]) > 1e-5 ? spot[i] / part[i] : at;
++	part /= part.x + part.y + part.z + part.w;
++}
++void outputShader()
++{
++	vec2 stretch = clamp(textureSrcResolution / outputResolution, 1.0, 2.0), at = passUV * textureSrcResolution - 0.5;
++	vec4 sx, sy, wx, wy;
++	fitAxis(at.x, stretch.x, sx, wx);
++	fitAxis(at.y, stretch.y, sy, wy);
++	vec3 sum = vec3(0.0), ring = vec3(0.0), low = vec3(1e9), high = vec3(-1e9);
++	float whole = 0.0;
++	for (int y = 0; y < 4; y++)
++		for (int x = 0; x < 4; x++)
++		{
++			bool outerX = x == 0 || x == 3, outerY = y == 0 || y == 3;
++			if (outerX && outerY)
++				continue;
++			vec2 spot = clamp(vec2(sx[x], sy[y]) + 0.5, vec2(0.5), textureSrcResolution - 0.5);
++			vec3 c = textureLod(textureSrc, spot / textureSrcResolution, 0.0).rgb;
++			float w = wx[x] * wy[y];
++			sum += c * w;
++			whole += w;
++			low = min(low, c);
++			high = max(high, c);
++			if (outerX || outerY)
++				ring += c;
++		}
++	colorOut0 = vec4(crisper(clamp(sum / whole, low, high), ring / 8.0, low, high), 1.0);
 +}
 +)";
 +
  const std::string RendererOutputShader::s_copy_shader_source_mtl =
  R"(#include <metal_stdlib>
  using namespace metal;
-@@ -287,6 +401,9 @@ RendererOutputShader::OutputUniformVariables RendererOutputShader::FillUniformBl
+@@ -287,6 +470,9 @@ RendererOutputShader::OutputUniformVariables RendererOutputShader::FillUniformBl
  	vars.applySRGBEncoding = padView ? LatteGPUState.drcBufferUsesSRGB : LatteGPUState.tvBufferUsesSRGB;
  	vars.targetGamma = padView ? ActiveSettings::GetDRCGamma() : ActiveSettings::GetTVGamma();
  	vars.displayGamma = GetConfig().userDisplayGamma;
@@ -2528,7 +2626,7 @@ index a43b7ee..a48715e 100644
  
  	return vars;
  }
-@@ -300,6 +417,11 @@ RendererOutputShader* RendererOutputShader::s_bicubic_shader_ud;
+@@ -300,6 +486,13 @@ RendererOutputShader* RendererOutputShader::s_bicubic_shader_ud;
  RendererOutputShader* RendererOutputShader::s_hermit_shader;
  RendererOutputShader* RendererOutputShader::s_hermit_shader_ud;
  
@@ -2536,11 +2634,13 @@ index a43b7ee..a48715e 100644
 +RendererOutputShader* RendererOutputShader::s_cas_shader_ud;
 +RendererOutputShader* RendererOutputShader::s_fsr_shader;
 +RendererOutputShader* RendererOutputShader::s_fsr_shader_ud;
++RendererOutputShader* RendererOutputShader::s_fit_shader;
++RendererOutputShader* RendererOutputShader::s_fit_shader_ud;
 +
  std::string RendererOutputShader::GetOpenGlVertexSource(bool render_upside_down)
  {
  	// vertex shader
-@@ -457,6 +579,9 @@ uniform vec2 outputResolution;
+@@ -457,6 +650,9 @@ uniform vec2 outputResolution;
  uniform bool applySRGBEncoding;
  uniform float targetGamma;
  uniform float displayGamma;
@@ -2550,7 +2650,7 @@ index a43b7ee..a48715e 100644
  };
  
  float sRGBEncode(float linear)
-@@ -473,6 +598,21 @@ vec3 sRGBEncode(vec3 linear)
+@@ -473,6 +669,21 @@ vec3 sRGBEncode(vec3 linear)
  	return vec3(sRGBEncode(linear.r), sRGBEncode(linear.g), sRGBEncode(linear.b));
  }
  
@@ -2572,7 +2672,7 @@ index a43b7ee..a48715e 100644
  // fwd. declaration
  void outputShader();
  void main()
-@@ -485,7 +625,8 @@ void main()
+@@ -485,7 +696,8 @@ void main()
  		colorOut0 = pow(colorOut0, vec4(targetGamma / displayGamma) );
  	else
  		colorOut0 = vec4( sRGBEncode( pow(colorOut0.rgb, vec3(targetGamma)) ), 1.0f);
@@ -2582,7 +2682,7 @@ index a43b7ee..a48715e 100644
  }
  
  )" + shaderSrc;
-@@ -546,6 +687,11 @@ void RendererOutputShader::InitializeStatic()
+@@ -546,6 +758,13 @@ void RendererOutputShader::InitializeStatic()
  
      	s_hermit_shader = new RendererOutputShader(vertex_source, s_hermite_shader_source);
      	s_hermit_shader_ud = new RendererOutputShader(vertex_source_ud, s_hermite_shader_source);
@@ -2591,10 +2691,12 @@ index a43b7ee..a48715e 100644
 +		s_cas_shader_ud = new RendererOutputShader(vertex_source_ud, s_cas_shader_source);
 +		s_fsr_shader = new RendererOutputShader(vertex_source, s_fsr_shader_source);
 +		s_fsr_shader_ud = new RendererOutputShader(vertex_source_ud, s_fsr_shader_source);
++		s_fit_shader = new RendererOutputShader(vertex_source, s_fit_shader_source);
++		s_fit_shader_ud = new RendererOutputShader(vertex_source_ud, s_fit_shader_source);
  		break;
      }
  #endif
-@@ -562,4 +708,9 @@ void RendererOutputShader::ShutdownStatic()
+@@ -562,4 +781,11 @@ void RendererOutputShader::ShutdownStatic()
  
  	delete s_hermit_shader;
  	delete s_hermit_shader_ud;
@@ -2603,9 +2705,11 @@ index a43b7ee..a48715e 100644
 +	delete s_cas_shader_ud;
 +	delete s_fsr_shader;
 +	delete s_fsr_shader_ud;
++	delete s_fit_shader;
++	delete s_fit_shader_ud;
  }
 diff --git a/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h b/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h
-index 433a330..e5637e0 100644
+index 433a330..21283bd 100644
 --- a/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h
 +++ b/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h
 @@ -16,6 +16,9 @@ public:
@@ -2618,7 +2722,7 @@ index 433a330..e5637e0 100644
  	};
  	enum Shader
  	{
-@@ -50,6 +53,11 @@ public:
+@@ -50,6 +53,13 @@ public:
  	static RendererOutputShader* s_hermit_shader;
  	static RendererOutputShader* s_hermit_shader_ud;
  
@@ -2626,16 +2730,19 @@ index 433a330..e5637e0 100644
 +	static RendererOutputShader* s_cas_shader_ud;
 +	static RendererOutputShader* s_fsr_shader;
 +	static RendererOutputShader* s_fsr_shader_ud;
++	static RendererOutputShader* s_fit_shader;
++	static RendererOutputShader* s_fit_shader_ud;
 +
  	static std::string GetOpenGlVertexSource(bool render_upside_down);
  	static std::string GetVulkanVertexSource(bool render_upside_down);
  	static std::string GetMetalVertexSource(bool render_upside_down);
-@@ -65,6 +73,8 @@ private:
+@@ -65,6 +75,9 @@ private:
  	static const std::string s_copy_shader_source;
  	static const std::string s_bicubic_shader_source;
  	static const std::string s_hermite_shader_source;
 +	static const std::string s_cas_shader_source;
 +	static const std::string s_fsr_shader_source;
++	static const std::string s_fit_shader_source;
  
  	static const std::string s_bicubic_shader_source_vk;
  	static const std::string s_hermite_shader_source_vk;
@@ -4121,7 +4228,7 @@ index 7cba293..e6d90c1 100644
  };
 \ No newline at end of file
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
-index 599190a..262801b 100644
+index 599190a..2a812ff 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
 @@ -3,12 +3,17 @@
@@ -4896,7 +5003,36 @@ index 599190a..262801b 100644
  	// make sure all write operations to the src image have finished
  	barrier_image<SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER, SYNC_OP::ANY_TRANSFER>(srcVk, region.srcSubresource, VK_IMAGE_LAYOUT_GENERAL);
  	// make sure all read and write operations to the dst image have finished
-@@ -3854,6 +4177,8 @@ void VulkanRenderer::buffer_bindUniformBuffer(LatteConst::ShaderType shaderType,
+@@ -3736,6 +4059,28 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
+ 	barrier_image<SYNC_OP::ANY_TRANSFER, SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER>(dstVk, region.dstSubresource, dstVk->GetDefaultLayout());
+ }
+ 
++void VulkanRenderer::texture_stretch(LatteTexture* src, LatteTexture* dst)
++{
++	LatteTextureVk* srcVk = static_cast<LatteTextureVk*>(src);
++	LatteTextureVk* dstVk = static_cast<LatteTextureVk*>(dst);
++	draw_endRenderPass();
++	srcVk->GetImageObj()->flagForCurrentCommandBuffer();
++	dstVk->GetImageObj()->flagForCurrentCommandBuffer();
++	sint32 srcW, srcH, dstW, dstH;
++	src->GetEffectiveSize(srcW, srcH, 0);
++	dst->GetEffectiveSize(dstW, dstH, 0);
++	VkImageBlit region{};
++	region.srcSubresource = { srcVk->GetImageAspect(), 0, 0, 1 };
++	region.dstSubresource = { dstVk->GetImageAspect(), 0, 0, 1 };
++	region.srcOffsets[1] = { srcW, srcH, 1 };
++	region.dstOffsets[1] = { dstW, dstH, 1 };
++	barrier_image<SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER, SYNC_OP::ANY_TRANSFER>(srcVk, region.srcSubresource, VK_IMAGE_LAYOUT_GENERAL);
++	barrier_image<SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER, SYNC_OP::ANY_TRANSFER>(dstVk, region.dstSubresource, VK_IMAGE_LAYOUT_GENERAL);
++	vkCmdBlitImage(m_state.currentCommandBuffer, srcVk->GetImageObj()->m_image, VK_IMAGE_LAYOUT_GENERAL, dstVk->GetImageObj()->m_image, VK_IMAGE_LAYOUT_GENERAL, 1, &region, VK_FILTER_LINEAR);
++	barrier_image<SYNC_OP::ANY_TRANSFER, SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER>(srcVk, region.srcSubresource, srcVk->GetDefaultLayout());
++	barrier_image<SYNC_OP::ANY_TRANSFER, SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER>(dstVk, region.dstSubresource, dstVk->GetDefaultLayout());
++}
++
+ LatteTextureReadbackInfo* VulkanRenderer::texture_createReadback(LatteTextureView* textureView)
+ {
+ 	auto* result = new LatteTextureReadbackInfoVk(m_logicalDevice, textureView);
+@@ -3854,6 +4199,8 @@ void VulkanRenderer::buffer_bindUniformBuffer(LatteConst::ShaderType shaderType,
  	}
  }
  
@@ -4905,7 +5041,7 @@ index 599190a..262801b 100644
  void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
  {
  	m_importedMemBaseAddress = 0x10000000;
-@@ -3871,13 +4196,23 @@ void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
+@@ -3871,13 +4218,23 @@ void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
  		}
  	}
  	*/
@@ -4931,7 +5067,7 @@ index 599190a..262801b 100644
  
  	VKRSynchronizedRingAllocator& vkMemAllocator = memoryManager->getStagingAllocator();
  
-@@ -3886,26 +4221,61 @@ void VulkanRenderer::bufferCache_upload(uint8* buffer, sint32 size, uint32 buffe
+@@ -3886,26 +4243,61 @@ void VulkanRenderer::bufferCache_upload(uint8* buffer, sint32 size, uint32 buffe
  
  	vkMemAllocator.FlushReservation(uploadResv);
  
@@ -4941,12 +5077,7 @@ index 599190a..262801b 100644
 -			m_bufferCache, bufferOffset, size); // make sure all reads are completed before we overwrite the data
 +	m_pendingUploads.push_back({ uploadResv.vkBuffer, { uploadResv.bufferOffset, bufferOffset, (VkDeviceSize)size } });
 +}
- 
--	VkBufferCopy region;
--	region.srcOffset = uploadResv.bufferOffset;
--	region.dstOffset = bufferOffset;
--	region.size = size;
--	vkCmdCopyBuffer(m_state.currentCommandBuffer, uploadResv.vkBuffer, m_bufferCache, 1, &region);
++
 +void VulkanRenderer::bufferCache_barrier(VkPipelineStageFlags extraSrcStages)
 +{
 +	constexpr VkPipelineStageFlags stages = VK_PIPELINE_STAGE_VERTEX_INPUT_BIT | VK_PIPELINE_STAGE_VERTEX_SHADER_BIT | VK_PIPELINE_STAGE_GEOMETRY_SHADER_BIT | VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT | VK_PIPELINE_STAGE_TRANSFER_BIT;
@@ -4959,7 +5090,12 @@ index 599190a..262801b 100644
 +	vkCmdPipelineBarrier(m_state.currentCommandBuffer, stages | extraSrcStages, stages, 0, 1, &barrier, 0, nullptr, 0, nullptr);
 +	LatteStreamout_NotifyBarrier();
 +}
-+
+ 
+-	VkBufferCopy region;
+-	region.srcOffset = uploadResv.bufferOffset;
+-	region.dstOffset = bufferOffset;
+-	region.size = size;
+-	vkCmdCopyBuffer(m_state.currentCommandBuffer, uploadResv.vkBuffer, m_bufferCache, 1, &region);
 +void VulkanRenderer::bufferCache_flushUploads()
 +{
 +	if (m_pendingUploads.empty())
@@ -5004,7 +5140,7 @@ index 599190a..262801b 100644
  
  	bool isOverlapping = (srcOffset + size) > dstOffset && (srcOffset) < (dstOffset + size);
  	cemu_assert_debug(!isOverlapping);
-@@ -3916,7 +4286,7 @@ void VulkanRenderer::bufferCache_copy(uint32 srcOffset, uint32 dstOffset, uint32
+@@ -3916,7 +4308,7 @@ void VulkanRenderer::bufferCache_copy(uint32 srcOffset, uint32 dstOffset, uint32
  	bufferCopy.size = size;
  	vkCmdCopyBuffer(m_state.currentCommandBuffer, m_bufferCache, m_bufferCache, 1, &bufferCopy);
  
@@ -5013,7 +5149,7 @@ index 599190a..262801b 100644
  }
  
  void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uint32 dstOffset, uint32 size)
-@@ -3933,20 +4303,16 @@ void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uin
+@@ -3933,20 +4325,16 @@ void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uin
  	else
  		dstBuffer = m_bufferCache;
  
@@ -5039,7 +5175,7 @@ index 599190a..262801b 100644
  
  void VulkanRenderer::AppendOverlayDebugInfo()
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h
-index d975e11..f1efd03 100644
+index d975e11..ab86ee3 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h
 @@ -127,9 +127,12 @@ public:
@@ -5083,7 +5219,15 @@ index d975e11..f1efd03 100644
  	VkDevice GetLogicalDevice() const { return m_logicalDevice; }
  	VkPhysicalDevice GetPhysicalDevice() const { return m_physicalDevice; }
  
-@@ -370,6 +378,8 @@ private:
+@@ -308,6 +316,7 @@ public:
+ 	void texture_setLatteTexture(LatteTextureView* textureView, uint32 textureUnit) override;
+ 
+ 	void texture_copyImageSubData(LatteTexture* src, sint32 srcMip, sint32 effectiveSrcX, sint32 effectiveSrcY, sint32 srcSlice, LatteTexture* dst, sint32 dstMip, sint32 effectiveDstX, sint32 effectiveDstY, sint32 dstSlice, sint32 effectiveCopyWidth, sint32 effectiveCopyHeight, sint32 srcDepth) override;
++	void texture_stretch(LatteTexture* src, LatteTexture* dst);
+ 	LatteTextureReadbackInfo* texture_createReadback(LatteTextureView* textureView) override;
+ 
+ 	// surface copy
+@@ -370,6 +379,8 @@ private:
  
  		// pipeline
  		VkPipeline currentPipeline{ VK_NULL_HANDLE };
@@ -5092,7 +5236,7 @@ index d975e11..f1efd03 100644
  
  		// renderpass
  		CachedFBOVk* activeRenderpassFBO{}; // the FBO of the currently active Vulkan renderpass
-@@ -408,6 +418,8 @@ private:
+@@ -408,6 +419,8 @@ private:
  			prevPolygonFrontScaleU32 = 0xFFFFFFFF;
  			prevPolygonFrontClampU32 = 0xFFFFFFFF;
  			currentPipeline = VK_NULL_HANDLE;
@@ -5101,7 +5245,7 @@ index d975e11..f1efd03 100644
  			for (auto& itr : currentVertexBinding)
  			{
  				itr.offset = 0xFFFFFFFF;
-@@ -467,6 +479,8 @@ private:
+@@ -467,6 +480,8 @@ private:
  			bool shader_float_controls = false; // VK_KHR_shader_float_controls
  			bool present_wait = false; // VK_KHR_present_wait
  			bool depth_clip_enable = false; // VK_EXT_depth_clip_enable
@@ -5110,7 +5254,7 @@ index d975e11..f1efd03 100644
  			bool pipeline_robustness = false; // VK_EXT_pipeline_robustness
  			bool attachment_feedback_loop_layout = false; // VK_EXT_attachment_feedback_loop_layout
  			bool attachment_feedback_loop_dynamic_state = false; // VK_EXT_attachment_feedback_loop_dynamic_state (this is forced to false if VK_EXT_attachment_feedback_loop_layout is not supported)
-@@ -552,6 +566,7 @@ private:
+@@ -552,6 +567,7 @@ private:
  	void draw_updateVertexBuffersDirectAccess();
  	void draw_updateUniformBuffersDirectAccess(LatteDecompilerShader* shader, const uint32 uniformBufferRegOffset, LatteConst::ShaderType shaderType);
  
@@ -5118,7 +5262,7 @@ index d975e11..f1efd03 100644
  	void draw_prepareDynamicOffsetsForDescriptorSet(uint32 shaderStageIndex, uint32* dynamicOffsets, sint32& numDynOffsets, const PipelineInfo* pipeline_info);
  	VkDescriptorSetInfo* draw_getOrCreateDescriptorSet(PipelineInfo* pipeline_info, LatteDecompilerShader* shader);
  	void draw_prepareDescriptorSets(PipelineInfo* pipeline_info, VkDescriptorSetInfo*& vertexDS, VkDescriptorSetInfo*& pixelDS, VkDescriptorSetInfo*& geometryDS);
-@@ -603,6 +618,9 @@ private:
+@@ -603,6 +619,9 @@ private:
  
  	Semaphore m_pipeline_cache_semaphore;
  	std::shared_mutex m_pipeline_cache_save_mutex;
@@ -5128,7 +5272,7 @@ index d975e11..f1efd03 100644
  	std::thread m_pipeline_cache_save_thread;
  	VkPipelineCache m_pipeline_cache{ nullptr };
  	std::unordered_map<uint64, VkPipeline> m_backbufferBlitPipelineCache;
-@@ -618,13 +636,18 @@ private:
+@@ -618,13 +637,18 @@ private:
  	uint32 m_uniformVarBufferWriteIndex = 0;
  	uint32 m_uniformVarBufferReadIndex = 0;
  
@@ -5151,7 +5295,7 @@ index d975e11..f1efd03 100644
  
  	// texture readback
  	VkBuffer m_textureReadbackBuffer = VK_NULL_HANDLE;
-@@ -957,6 +980,11 @@ public:
+@@ -957,6 +981,11 @@ public:
  	bool HasSPRIVRoundingModeRTE32() const { return m_featureControl.shaderFloatControls.shaderRoundingModeRTEFloat32; }
  	bool IsDebugMarkersEnabled() const { return m_featureControl.usingDebugMarkerTool; }
  	bool IsTracingToolEnabled() const { return m_featureControl.usingTracingTool; }

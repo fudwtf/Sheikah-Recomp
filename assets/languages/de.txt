@@ -611,6 +611,11 @@ Lists the archived ones next to the normal slots.	Zeigt archivierte neben den no
 Import Save	Spielstand importieren
 Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.	Wähle einen Cemu-Speicherordner oder SaveMii-Dump. Dein jetziger Spielstand wird vorher gesichert. Der neue gilt, sobald das Spiel lädt.
 Choose folder...	Ordner wählen...
+Use Other Copy's Save	Spielstand der anderen Kopie
+Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.	Eine andere Kopie von Sheikah Recomp auf diesem PC hat einen Spielstand. Er wird mit seinen Einstellungen hierher geholt. Dein jetziger Spielstand wird vorher gesichert.
+Bring over	Holen
+Another copy of Sheikah Recomp has a save. Press F# and open Saves to bring it here.	Eine andere Kopie von Sheikah Recomp hat einen Spielstand. Drücke F# und öffne Spielstände, um ihn hierher zu holen.
+The other copy's settings are in use. Its save takes its place when the game loads.	Die Einstellungen der anderen Kopie gelten jetzt. Ihr Spielstand gilt, sobald das Spiel lädt.
 Export Save	Spielstand exportieren
 Copies your save to a folder, laid out for Cemu and SaveMii.	Kopiert deinen Spielstand in einen Ordner, passend für Cemu und SaveMii.
 Save Folder	Speicherordner

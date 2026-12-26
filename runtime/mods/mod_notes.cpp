@@ -516,6 +516,17 @@ Tree flags_by_name(const Archive& a) {
     return out;
 }
 
+std::map<std::string, std::string> flag_kinds(const Archive& a) {
+    std::map<std::string, std::string> out;
+    for (auto& f : a.files) {
+        const size_t from = f.name.rfind('/') + 1, end = f.name.rfind('_');
+        if (end == std::string::npos || end < from) continue;
+        const Tree t = read_tree(f.data).root;
+        if (t.map.size() == 1) out.emplace(f.name.substr(from, end - from), t.map.begin()->first);
+    }
+    return out;
+}
+
 Tree saved_by_id(const Archive& a) {
     Tree out;
     out.type = Tree::Map;
@@ -693,14 +704,21 @@ void join_animations(Params::Group& now, const Params::Group* base, Params::Grou
 }
 
 void join_flags(Bytes& now, const Bytes& base, const Bytes& mod) {
-    const Tree was = flags_by_name(read_archive(base)), has = flags_by_name(read_archive(mod));
+    const Archive old = read_archive(base), theirs = read_archive(mod);
+    const Tree was = flags_by_name(old), has = flags_by_name(theirs);
+    const std::map<std::string, std::string> old_kinds = flag_kinds(old), kinds = flag_kinds(theirs);
     Tree notes;
     notes.type = Tree::Map;
     for (auto& [group, flags] : has.map) {
-        const Tree& before = look(was, group);
-        Tree& add = notes.map[group].map["add"];
-        for (auto& [name, e] : flags.map)
-            if (!(look(before, name) == e)) add.map.emplace(name, e);
+        std::vector<std::string> homes;
+        for (auto& [g, kind] : old_kinds)
+            if (kind == kinds.at(group)) homes.insert(g == group ? homes.begin() : homes.end(), g);
+        if (homes.empty()) continue;
+        for (auto& [name, e] : flags.map) {
+            const auto home = std::find_if(homes.begin(), homes.end(), [&, n = name](const std::string& g) { return was.map.at(g).map.count(n) != 0; });
+            const std::string& to = home == homes.end() ? homes.front() : *home;
+            if (!(look(was.map.at(to), name) == e)) notes.map[to].map["add"].map.emplace(name, e);
+        }
     }
     change_flags(now, notes);
 }

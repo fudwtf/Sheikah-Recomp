@@ -955,6 +955,11 @@ namespace
 		toggle("archive_on_load_screen", Saves, sv, "Show Archived Saves", "Lists the archived ones next to the normal slots.", &Settings::native_save_history);
 		action("save_import", Saves, sv, "Import Save", "Pick a Cemu save folder or a SaveMii dump. The save you have now is backed up first. It takes its place when the game loads.",
 			"Choose folder...", [] { SDL_ShowOpenFolderDialog(import_picked, nullptr, nullptr, nullptr, false); });
+		action("save_other", Saves, sv, "Use Other Copy's Save", "Another copy of Sheikah Recomp on this PC has a save. This brings it here with its settings. The save you have now is backed up first.",
+			"Bring over", [] { set_status(s_save_status, saves_take_other_copy()); }).visible = [] {
+				static const bool found = !saves_other_copy().empty();
+				return found;
+			};
 		action("save_export", Saves, sv, "Export Save", "Copies your save to a folder, laid out for Cemu and SaveMii.", "Choose folder...",
 			[] { SDL_ShowOpenFolderDialog(export_picked, nullptr, nullptr, nullptr, false); });
 		action("save_folder", Saves, sv, "Save Folder", "Opens the folder with your save files.", "Open", [] { open_folder(saves_folder()); });

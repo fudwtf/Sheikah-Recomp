@@ -131,7 +131,8 @@ bool made_for_switch(const Bytes& d) {
 }
 
 Archive::File* Archive::find(const std::string& name) {
-    const auto it = std::find_if(files.begin(), files.end(), [&](const File& f) { return f.name == name; });
+    const auto bare = [](std::string_view n) { return n.starts_with('/') ? n.substr(1) : n; };
+    const auto it = std::find_if(files.begin(), files.end(), [&, want = bare(name)](const File& f) { return bare(f.name) == want; });
     return it == files.end() ? nullptr : &*it;
 }
 

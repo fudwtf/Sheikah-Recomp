@@ -44,6 +44,7 @@ using namespace guest;
 
 namespace {
 enum Side { Own = 9 };
+constexpr int kTitle = 1;
 struct Part {
     int screen;
     const char* name;
@@ -91,14 +92,14 @@ void put(Held& h, float x, float y, float sx, float sy) {
 
 struct Frame { float shape, right, top; bool tall, edges; };
 
-const Frame& frame() {
-    static const Frame f = [] {
-        const Settings& s = settings();
-        const float shape = scene_shape();
-        const bool tall = shape < 1;
-        return Frame{tall ? shape : 1.0f, shape > 1 && s.hud_edges ? 640 * shape : 640.0f, tall && !s.hud_edges ? 360 * shape : 360.0f, tall, s.hud_edges};
-    }();
-    return f;
+std::atomic<float> g_window{1};
+std::atomic<bool> g_squashed{false}, g_scope{false};
+
+Frame frame() {
+    const Settings& s = settings();
+    const float shape = g_window;
+    const bool tall = shape < 1, edges = s.hud_edges && !(tall && g_scope);
+    return {tall ? shape : 1.0f, shape > 1 && edges ? 640 * shape : 640.0f, tall && !edges ? 360 * shape : 360.0f, tall, edges};
 }
 
 void place(uint32_t pane, int ax, int ay, float k, float squash = 1) {
@@ -115,6 +116,30 @@ void place(uint32_t pane, int ax, int ay, float k, float squash = 1) {
     }
     const float from = squash != 1 ? ay * 360.0f : cy;
     put(h, cx + (h.x - cx) * k, cy + (h.y - from) * k * squash, h.sx * k, h.sy * k * squash);
+}
+
+void cover(uint32_t pane, int side) {
+    Held& h = hold(pane);
+    const float wide = 1 / frame().shape, edge = side * 640.0f;
+    put(h, edge + (h.x - edge) * wide, h.y, h.sx * wide, h.sy);
+}
+
+void fill_height(uint32_t pane) {
+    if (!pane) return;
+    Held& h = hold(pane);
+    put(h, h.x, h.y, h.sx, h.sy / frame().shape);
+}
+
+void fill_upwards(uint32_t pane) {
+    if (!pane) return;
+    Held& h = hold(pane);
+    const float height = rdf32(pane + kPaneSize + 4), top = h.y / frame().shape;
+    if (height > 0) put(h, h.x, top, h.sx, (top - h.y) / height + h.sy);
+}
+
+bool scope_open() {
+    const uint32_t root = screen_open(37) ? screen_root(37) : 0, scope = root ? find_pane(root, "Pa_CameraPointer_00", 2) : 0, view = scope ? find_pane(scope, "N_InOut_00", 1) : 0;
+    return view && rd8(view + kPaneAlpha) > 0;
 }
 
 template <typename F> void each_child(uint32_t pane, F fn) {
@@ -156,7 +181,20 @@ void tall_layout(uint32_t layout, uint32_t root) {
         });
         return;
     case 3: case 68:
-        each_child(root, [&](uint32_t c) { place(c, Own, 0, 1, squash); });
+        each_child(root, [&](uint32_t cursor) {
+            each_child(cursor, [&](uint32_t type) { each_child(type, [&](uint32_t corner) { place(corner, Own, 0, 1, squash); }); });
+        });
+        return;
+    case kTitle:
+        each_child(root, [&](uint32_t all) {
+            if (!pane_is(all, "N_InOut_00")) return;
+            each_child(all, [&](uint32_t c) {
+                if (is_any(c, {"N_1_Arrow_00", "N_2_Horse_00", "N_4_SenakaLink_00", "N_5_Gardian_00"})) cover(c, -1);
+                else if (is_any(c, {"N_0_MainV_00", "N_3_Gake_00", "N_6_MainVE_00"})) cover(c, 0);
+                else if (pane_is(c, "N_All_00")) each_child(c, [&](uint32_t part) { if (!is_any(part, {"N_Base_00", "N_Base_01"})) place(part, 0, 0, 1, squash); });
+                else if (!pane_is(c, "P_BackGround_00")) place(c, 0, 0, 1, squash);
+            });
+        });
         return;
     case 37:
         if (!edges) break;
@@ -177,7 +215,14 @@ void tall_layout(uint32_t layout, uint32_t root) {
         return;
     case 78:
         each_child(root, [&](uint32_t c) { if (!is_any(c, {"N_InOut_00", "N_InOutDemo_00"})) place(c, 0, 0, 1, squash); });
+        if (const uint32_t tips = find_pane(root, "N_LogoInOut_00", 1)) {
+            fill_height(find_pane(tips, "P_Black_00", 1));
+            fill_upwards(find_pane(tips, "P_Capture_00", 1));
+        }
         return;
+    case 53: case 57: case 58:
+        fill_height(find_pane(root, "P_Capture_00", 2));
+        break;
     }
     place(root, 0, 0, 1, squash);
 }
@@ -198,7 +243,7 @@ void hud_layout(uint32_t layout) {
             }
             return;
         }
-    if (frame().tall)
+    if (g_squashed)
         if (const uint32_t root = rd32(layout + 0xC); pane_is(root, "RootPane")) tall_layout(layout, root);
     int id = -1;
     bool mine = false;
@@ -223,6 +268,8 @@ bool hud_tick(bool world, int life) {
     static bool active = false;
     const Settings& s = settings();
     const double clock = play_clock();
+    g_window = scene_shape();
+    if (frame().tall) g_squashed = true;
     if (world && life < before) hurt = clock;
     before = life;
     const bool hides = std::find(s.hud_hide.begin(), s.hud_hide.end(), true) != s.hud_hide.end();
@@ -230,14 +277,15 @@ bool hud_tick(bool world, int life) {
     const uint32_t ui = rd32(kUi);
     const bool menu = ui && rd32(ui + kUiState) & 4 && rd32(ui + kUiMenu);
     g_menu = menu;
-    g_map_framed = menu && frame().tall && screen_open(42) && screen_open(44);
+    g_scope = world && !menu && frame().tall && scope_open();
+    g_map_framed = g_scope || (menu && frame().tall && screen_open(44));
     for (size_t i = 0; i < std::size(g_parts); i++) {
         const Part& p = g_parts[i];
         const bool gone = p.hide >= 0 && s.hud_hide[p.hide], markers = p.ax == Own, quiet = s.hud_dynamic && !markers && p.hide != HUD_PROMPTS && clock - hurt > 5;
         g_scale[i] = !on || menu ? 1.0f : gone || quiet ? 0.0f : s.hud_size / 100.0f;
     }
     g_talk = s.text_size / 100.0f;
-    if (on || s.text_size != 100 || frame().tall) {
+    if (on || s.text_size != 100 || g_squashed) {
         if (!active) g_forget = true;
         active = true;
         idle = clock;

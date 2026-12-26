@@ -13,12 +13,13 @@
 using namespace formats;
 
 namespace {
-constexpr int kVersion = 6;
+constexpr int kVersion = 7;
 
 struct Part {
     int mod = 0;
     const Bytes* data = nullptr;
     const Bytes* whole = nullptr;
+    bool partial = false;
 };
 
 Bytes read_all(const fs::path& p) {
@@ -271,17 +272,20 @@ struct Job {
     Bytes archives(const Bytes* base, const std::vector<Part>& parts, const std::string& home) {
         Archive now;
         if (base) now = read_archive(*base);
-        std::vector<std::pair<int, Archive>> mods;
-        for (const Part& p : parts) mods.emplace_back(p.mod, read_archive(*p.data));
+        struct Mod { int mod; bool partial; Archive a; };
+        std::vector<Mod> mods;
+        for (const Part& p : parts) mods.push_back({p.mod, p.partial, read_archive(*p.data)});
+        std::map<std::string, std::string> found;
+        for (auto& m : mods)
+            for (auto& f : m.a.files) found.emplace(f.name.substr(f.name.starts_with('/')), f.name);
         std::set<std::string> names;
-        for (auto& [mod, a] : mods)
-            for (auto& f : a.files) names.insert(f.name);
+        for (auto& [bare, name] : found) names.insert(name);
         for (const std::string& name : names) {
             Archive::File* here = now.find(name);
             std::vector<Part> theirs;
             uint32_t align = here ? here->align : 4;
-            for (auto& [mod, a] : mods)
-                if (const Archive::File* f = a.find(name)) theirs.push_back({mod, &f->data}), align = std::max(align, f->align);
+            for (auto& [mod, partial, a] : mods)
+                if (const Archive::File* f = a.find(name)) theirs.push_back({mod, &f->data, nullptr, partial}), align = std::max(align, f->align);
             const Bytes before = here ? here->data : Bytes();
             Bytes made = join(name, here ? &before : nullptr, theirs, home);
             if (here) here->data = std::move(made), here->align = align;
@@ -314,17 +318,17 @@ struct Job {
             plain.push_back(unpack(*p.data));
             if (base && plain.back() == old) continue;
             std::erase_if(changed, [&](const Part& c) { return *c.data == plain.back(); });
-            changed.push_back({p.mod, &plain.back(), p.data});
+            changed.push_back({p.mod, &plain.back(), p.data, p.partial});
         }
         if (changed.empty()) return base ? *base : *parts.back().data;
         const Bytes &last = *changed.back().data, &whole = *changed.back().whole;
         const bool archive = starts_with(last, "SARC");
-        if (changed.size() == 1 && !archive) return whole;
+        const bool flags = path.ends_with("GameData/gamedata.ssarc"), saved = path.ends_with("GameData/savedataformat.ssarc");
+        if (changed.size() == 1 && (!archive || flags || saved || !changed[0].partial)) return whole;
         const Bytes* before = base ? &old : nullptr;
         const int clashes = note.clashes;
         try {
             Bytes made;
-            const bool flags = path.ends_with("GameData/gamedata.ssarc"), saved = path.ends_with("GameData/savedataformat.ssarc");
             if (before && changed.size() > 1 && (flags || saved)) {
                 made = old;
                 for (const Part& p : changed) (flags ? join_flags : join_saved)(made, old, *p.data);
@@ -542,7 +546,7 @@ MergeResult mods_merge(std::vector<MergeItem> items, const MergeNotes& extra, co
                 for (auto& f : item.from) {
                     data.push_back(read_all(f.file));
                     rename_language(data.back(), f);
-                    parts.push_back({f.mod, &data.back()});
+                    parts.push_back({f.mod, &data.back(), nullptr, f.partial});
                 }
                 const Bytes old = item.original.empty() ? Bytes() : read_all(item.original);
                 const Bytes* base = old.empty() ? nullptr : &old;

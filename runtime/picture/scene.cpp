@@ -132,10 +132,18 @@ namespace
 		return want ? std::clamp(want, 20, 1000) : kNoLimit;
 	}
 
+	WindowSize shown_size()
+	{
+		const auto [w, h] = picture_size();
+		const double r = view_ratio();
+		const int high = std::max(1, std::min(h, (int)std::lround(w / r))), wide = std::max(1, std::min(w, (int)std::lround(high * r)));
+		return w - wide <= w / 100 && h - high <= h / 100 ? WindowSize{ w, h } : WindowSize{ wide, high };
+	}
+
 	int render_height(const Settings& s)
 	{
 		static const int heights[] = { 720, 1080, 1440, 2160 }, scales[] = { 50, 75, 100, 125, 150, 200 };
-		const int h = std::max(1, picture_size().h);
+		const int h = std::max(1, shown_size().h);
 		if (s.legacy_res >= 0)
 		{
 			Settings& w = settings();
@@ -157,15 +165,17 @@ namespace
 	Size pick_size(const Settings& s)
 	{
 		const double part[] = { 1 / 1.3, 1 / 1.5, 1 / 1.7, 0.5, 1.0, 1 / 3.0, 1 / sheikah_dynamic_factor() };
-		const int h = render_height(s), w = (int)std::lround(h * view_ratio());
+		const WindowSize shown = shown_size();
+		const int h = render_height(s), w = (int)std::lround((double)h * shown.w / shown.h);
+		auto whole = [](int v) { return std::max(8, (v + 7) / 8 * 8); };
 		auto even = [](double v) { return std::max(8, (int)std::lround(v / 8) * 8); };
 		if (s.upscaler >= 2)
 		{
 			const double k = part[std::clamp(s.upscale_quality, 0, 6)] * (s.upscale_quality == 4 ? 1.0 : std::min(s.render_scale, 100) / 100.0);
-			return { even(w * k), even(h * k), even(w), h, (int)std::lround(std::log2(k) * 64) - s.tex_sharpness * 32 };
+			return { even(w * k), even(h * k), whole(w), h, (int)std::lround(std::log2(k) * 64) - s.tex_sharpness * 32 };
 		}
 		const double k = s.upscaler ? (s.upscale_quality == 4 ? part[1] : part[std::clamp(s.upscale_quality, 0, 6)]) * std::min(s.render_scale, 100) / 100.0 : 1.0;
-		return { even(w * k), s.upscaler ? even(h * k) : h, 0, 0, -s.tex_sharpness * 32 };
+		return { s.upscaler ? even(w * k) : whole(w), s.upscaler ? even(h * k) : h, 0, 0, -s.tex_sharpness * 32 };
 	}
 
 	void use_size(const Size& z)

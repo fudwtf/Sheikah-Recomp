@@ -14,7 +14,17 @@ std::filesystem::path beside(std::string_view name) {
     return folder / fs::path(name);
 }
 
-fs::path launcher_data() { return path_from_env("RECOMPLAUNCHER_DATA"); }
+fs::path launcher_data() {
+    static const fs::path found = [] {
+        if (const fs::path given = path_from_env("RECOMPLAUNCHER_DATA"); !given.empty()) return given;
+        const fs::path here = program().parent_path();
+        std::error_code ec;
+        for (const fs::path& install : {here, here.parent_path().parent_path()})
+            if (const fs::path data = install / "recompdata"; fs::is_regular_file(data / "settings.ini", ec)) return data;
+        return fs::path();
+    }();
+    return found;
+}
 
 fs::path user_root() {
     for (const fs::path& given : {path_from_env("SHEIKAH_USER_ROOT"), launcher_data()})

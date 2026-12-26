@@ -745,6 +745,26 @@ void sheikah_texture_renew(LatteTexture* tex)
 		s_renew.push_back(tex);
 }
 
+void sheikah_final_picture(LatteTexture* tex)
+{
+	if (!g_sheikahFullW || s_fullAddr || (uint32)tex->format != kFinalFormat || tex->width != 1280 || tex->height != 720)
+		return;
+	s_fullAddr = tex->physAddress;
+	logf("upscale: final picture at %08X", s_fullAddr);
+	sheikah_texture_renew(tex);
+}
+
+bool sheikah_keep_picture(LatteTexture* tex)
+{
+	if (tex->isDepth || !tex->isUpdatedOnGPU || tex->mipLevels != 1 || tex->depth != 1 || Latte::IsCompressedFormat(tex->format) || (uint32)tex->format & 0x100)
+		return false;
+	LatteTexture* const now = LatteTexture_CreateTexture(tex->dim, tex->physAddress, tex->physMipAddress, tex->format, tex->width, tex->height, tex->depth, tex->pitch, tex->mipLevels, tex->swizzle, tex->tileMode, tex->isDepth)->baseTexture;
+	VulkanRenderer::GetInstance()->texture_stretch(tex, now);
+	LatteTexture_Delete(tex);
+	LatteTexture_TrackTextureGPUWrite(now, 0, 0, LatteTexture_getNextUpdateEventCounter());
+	return true;
+}
+
 void sheikah_sharper_frame();
 void sheikah_frame_rates(double& fps, double& made);
 

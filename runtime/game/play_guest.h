@@ -11,7 +11,7 @@ constexpr uint32_t kFastTravel = 0x02DE0328, kFastTravelFade = 0x034DE260, kFade
 constexpr uint32_t kFlagRupees = 0x23149BF8;
 constexpr uint32_t kPouch = 0x10469978, kGiveItem = 0x02B769C4, kTakeItem = 0x02EB6258;
 constexpr uint32_t kScreens = 0x1047E650, kUi = 0x1046BDD8, kUiMenu = 0x40804, kUiState = 0x40814, kUiEvent = 0x800, kUiBusy = 0xFFF800, kTextState = 0x1E8;
-constexpr uint32_t kPaneParent = 0xC, kPaneChildren = 0x14, kPaneMove = 0x1C, kPaneScale = 0x34, kPaneFlags = 0x44, kPaneName = 0x80, kMapPane = 0x3444;
+constexpr uint32_t kPaneParent = 0xC, kPaneChildren = 0x14, kPaneMove = 0x1C, kPaneScale = 0x34, kPaneSize = 0x3C, kPaneFlags = 0x44, kPaneAlpha = 0x45, kPaneName = 0x80, kMapPane = 0x3444;
 constexpr uint32_t kEvents = 0x1046D3AC, kEventLatest = 0x94, kEventName = 0x24;
 constexpr uint32_t kPouchLock = 0x030BB668, kPouchUnlock = 0x030BB69C, kPutOn = 0x02EB5BBC, kMenuModel = 0x02FF1BF4, kMenuCell = 0x02FE3238, kDoll = 0x10467BFC, kDollBusy = 0x148;
 
