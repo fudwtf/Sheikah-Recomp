@@ -11,7 +11,7 @@ AREAS = [
         (100, 'World', 'A tour of about 490 places in all regions, and the entrances of all 136 shrines, the four Divine Beasts and the Final Trial; the shrines were not all completed'),
         (100, 'Sound and movies', 'Music, voices and effects play. All 36 movies decode without a fault, and the 19 we watched in the game kept their exact speed'),
         (100, 'Correct picture', 'The same as Cemu side by side in 14 places and menus, by day and night, and in rain, thunder, snow and fog; not compared with a real Wii U'),
-        (100, 'Physics above 30 FPS', 'Compared with 30 FPS at up to 160 FPS: falling, jumping, throwing, Magnesis and shield surfing stay within 1 to 5%. A chest launched with Stasis tumbles the same way and comes to rest within half a metre'),
+        (100, 'Physics above 30 FPS', 'Made to behave as at 30 FPS at any rate from 24 to 240 FPS. Running, jumping (also in shallow water), climbing, swimming, gliding, shield surfing, wind bombs, thrown objects and being thrown by a horse were measured; about 200 later fixes for enemies, bosses, Koroks, runes, the raft sail and Vah Medoh follow from reading the code and were not all seen in the game'),
         (100, 'DLC', 'Both packs load'),
         (100, 'Game over screen', 'Seen after dying without a fairy; Continue brings back the last save'),
         (100, 'Story from start to end', 'The start up to the first shrine, Impa, a memory, the Master Sword, the bosses, Dark Beast Ganon, the ending and the credits were seen; not played through in one go yet'),

@@ -105,13 +105,13 @@ All keys can be changed under **Controls**. The search box in the menu finds any
 
 ### DLSS, FSR 3 and XeSS
 
-These need a file from the maker, placed beside `SheikahRecomp.exe`:
+AMD FSR 3 and its frame generation work on any card and need nothing else. The others need a file from the maker, placed beside
+`SheikahRecomp.exe`. RecompLauncher can fetch both DLSS files while it sets the game up:
 
 | Option | File | From |
 |---|---|---|
 | DLSS and DLAA (GeForce RTX) | `nvngx_dlss.dll` | [NVIDIA/DLSS](https://github.com/NVIDIA/DLSS) |
 | DLSS Frame Generation (GeForce RTX 40 or newer) | `nvngx_dlssg.dll` | [NVIDIA/DLSS](https://github.com/NVIDIA/DLSS) |
-| FSR 3 and its frame generation | `amd_fidelityfx_vk.dll` | [FidelityFX SDK](https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK) |
 | XeSS | `libxess.dll` | [XeSS](https://github.com/intel/xess) |
 
 ### Mods

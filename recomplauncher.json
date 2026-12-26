@@ -41,6 +41,17 @@
     "program": ["SheikahBuilder.exe", "SheikahRecomp-linux-x86_64.AppImage", "SheikahRecomp"],
     "args": ["--prepare", "--base={input:game}", "--update={input:update}", "--dlc={input:dlc}"],
     "label": "Building the game from your copy (15 to 30 minutes)",
+    "options": [
+      {
+        "id": "dlss_frames",
+        "label": "NVIDIA DLSS Frame Generation",
+        "note": "For GeForce RTX 40 and newer. Downloads one file from NVIDIA. AMD FSR 3 frame generation is there without it.",
+        "gpu": "nvidia",
+        "os": ["windows"],
+        "args": ["--fetch-dlss-frames", "--accept-nvidia-license"],
+        "license": { "name": "NVIDIA RTX SDKs license", "url": "https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt" }
+      }
+    ],
     "done": ["{data}/game/work/build.stamp"]
   },
   "start": {
@@ -104,7 +115,7 @@
     },
     {
       "id": "upscaler", "label": "Upscaling", "group": "Graphics",
-      "help": "Renders fewer pixels and rebuilds the rest. DLSS needs a GeForce RTX card. FSR 3 and XeSS need a file from their makers.",
+      "help": "Renders fewer pixels and rebuilds the rest. DLSS needs a GeForce RTX card. XeSS needs a file from Intel.",
       "choices": [
         { "label": "Off", "set": { "gfx.upscaler": "0" } },
         { "label": "AMD FSR 1", "set": { "gfx.upscaler": "1" } },
@@ -127,6 +138,16 @@
         { "label": "Dynamic", "set": { "gfx.upscale_quality": "6" } }
       ],
       "defaults": { "gfx.upscale_quality": "1" }
+    },
+    {
+      "id": "frame_gen", "label": "Frame Generation", "group": "Graphics",
+      "help": "Windows only. Adds generated frames between the real ones. FSR 3 works on any card, DLSS needs a GeForce RTX 40 or newer and its file.",
+      "choices": [
+        { "label": "Off", "set": { "gfx.frame_gen": "0" } },
+        { "label": "AMD FSR 3", "set": { "gfx.frame_gen": "1" } },
+        { "label": "NVIDIA DLSS", "set": { "gfx.frame_gen": "2" } }
+      ],
+      "defaults": { "gfx.frame_gen": "0" }
     },
     {
       "id": "aa", "label": "Anti-Aliasing", "group": "Graphics",

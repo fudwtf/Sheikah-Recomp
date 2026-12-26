@@ -650,7 +650,9 @@ namespace
 				return std::string("Dynamic upscaling turned this off, because it did not raise the FPS here.");
 			if (sheikah_dynamic_frames_useless() && settings().frame_gen)
 				return std::string("This does not raise the FPS here. Dynamic upscaling would turn it off.");
-			const std::string why = settings().frame_gen == 2 ? sheikah_dlss_frames_problem() : settings().frame_gen == 1 ? sheikah_vendor_problem(kVendorFsr) : std::string();
+			if (!settings().frame_gen)
+				return sheikah_fsr_offered() || sheikah_dlss_frames_ready() ? std::string() : sheikah_vendor_problem(kVendorFsr);
+			const std::string why = settings().frame_gen == 2 ? sheikah_dlss_frames_problem() : sheikah_vendor_problem(kVendorFsr);
 			return why.empty() ? why : settings().frame_gen == 2 ? "AMD FSR 3 runs instead. " + why : "It is off. " + why;
 		};
 		Option& times = choice("frame_gen_times", Graphics, f, "Frame Generation Multiplier", "2x adds one frame after each real one. 3x and 4x are for the GeForce RTX 50 series with DLSS.",

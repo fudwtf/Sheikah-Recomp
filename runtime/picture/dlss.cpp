@@ -41,7 +41,7 @@ namespace
 		VkDevice, PFN_vkGetInstanceProcAddr, PFN_vkGetDeviceProcAddr, NVSDK_NGX_Version, const NVSDK_NGX_FeatureCommonInfo*);
 
 	constexpr const char* kProject = "5f0c2f0e-8f0b-4c39-9a53-6d1c7be0a2d4";
-	constexpr const char* kEngine = "0.1.2";
+	constexpr const char* kEngine = "0.1.3";
 
 	struct
 	{

@@ -225,7 +225,7 @@ struct Builder
 	std::map<std::string, std::string> ini;
 	int jobs = 1, default_jobs = 1;
 	double memory_gb = 0;
-	bool preparing = false;
+	bool preparing = false, dlss_frames = false;
 
 	struct Slot { std::string dir, status, region; bool ok = false, checking = false; };
 
@@ -791,6 +791,31 @@ int wrong_input(Builder& b)
 	return 1;
 }
 
+#ifdef _WIN32
+constexpr const char* kDlssFrames = "nvngx_dlssg.dll";
+constexpr const char* kDlssFramesFrom = "https://raw.githubusercontent.com/NVIDIA/DLSS/9981c6350dc58c0ce21f024fd65e31e851c31689/lib/Windows_x86_64/rel/nvngx_dlssg.dll";
+constexpr const char* kDlssFramesSum = "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7";
+
+bool fetch_dlss_frames(Builder& b)
+{
+	const fs::path to = b.root / kDlssFrames, part = b.root / "nvngx_dlssg.part";
+	if (sha256_file(to) == kDlssFramesSum)
+		return true;
+	printf("progress 0 Downloading NVIDIA's frame generation\n");
+	fflush(stdout);
+	const char* windows = getenv("SystemRoot");
+	const fs::path curl = fs::path(windows ? windows : "C:\\Windows") / "System32" / "curl.exe";
+	std::string said;
+	b.run({ u8(curl), "-fsSL", "--retry", "2", "--connect-timeout", "20", "-o", u8(part), kDlssFramesFrom }, b.root, [&](const std::string& line) { said = line; });
+	const bool whole = sha256_file(part) == kDlssFramesSum, kept = whole && replace_file(part, to);
+	std::error_code ec;
+	fs::remove(part, ec);
+	if (!kept)
+		printf("NVIDIA's frame generation could not be %s. Try again, or set the game up without it. %s\n", whole ? "saved" : "downloaded", said.c_str());
+	return kept;
+}
+#endif
+
 int run_console(Builder& b, const std::string (&dirs)[KindCount], bool check_only)
 {
 	os::use_terminal();
@@ -810,6 +835,10 @@ int run_console(Builder& b, const std::string (&dirs)[KindCount], bool check_onl
 	{
 		if (!b.problem().empty())
 			return wrong_input(b);
+#ifdef _WIN32
+		if (b.dlss_frames && !fetch_dlss_frames(b))
+			return 1;
+#endif
 		std::error_code ec;
 		fs::create_directories(os::user_root() / "mods", ec);
 		const std::string release = b.release_stamp();
@@ -1399,7 +1428,7 @@ int main(int argc, char** argv)
 	b.jobs = b.default_jobs = std::clamp((int)std::thread::hardware_concurrency(), 1, std::max(1, (int)(b.memory_gb * 0.75)));
 
 	std::string dirs[KindCount];
-	bool console = false, check_only = false;
+	bool console = false, check_only = false, accepted = false;
 	std::vector<std::string> args;
 	for (const std::string& a : os::arguments(argc, argv))
 	{
@@ -1421,10 +1450,20 @@ int main(int argc, char** argv)
 			b.preparing = console = true;
 		else if (a == "--check")
 			check_only = console = true;
+		else if (a == "--fetch-dlss-frames")
+			b.dlss_frames = true;
+		else if (a == "--accept-nvidia-license")
+			accepted = true;
 		else if (a == "--jobs" && i + 1 < args.size())
 			b.jobs = std::max(1, atoi(args[++i].c_str()));
 	}
 
+	if (b.dlss_frames && !accepted)
+	{
+		os::use_terminal();
+		printf("NVIDIA's license was not accepted: https://github.com/NVIDIA/DLSS/blob/main/LICENSE.txt\n");
+		return 1;
+	}
 	if (b.ini.empty())
 	{
 		constexpr const char* kMissing = "The builder folder next to this program is missing or incomplete.";

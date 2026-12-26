@@ -45,7 +45,11 @@ constexpr int kFrames = 8;
 struct Pace {
     float fps30 = 60, times1 = 2, times_half = 1;
     float over30 = 15, over1_5 = 0.75f, over1 = 0.5f;
+    float waited = 0;
+    int counts = 1;
+    uint32_t frame = 0;
 } g_pace;
+double g_clock30 = 0;
 float g_recent[kFrames];
 int g_recent_at = 0;
 float g_stick_speed = 1;
@@ -60,6 +64,10 @@ void set_pace(float fps) {
     g_pace.over30 = 900 / fps;
     g_pace.over1_5 = 45 / fps;
     g_pace.over1 = 30 / fps;
+    g_pace.waited = std::min(g_pace.waited + g_pace.over1, 1.5f);
+    g_pace.counts = g_pace.waited > 0.99f;
+    if (g_pace.counts) g_pace.waited -= 1;
+    g_pace.frame++;
 }
 
 float frame_ticks() {
@@ -73,6 +81,7 @@ float frame_ticks() {
 }
 
 bool on_frame(PPCContext& ctx) {
+    g_clock30 += g_pace.over1;
     const uint32_t self = ctx.r[30];
     wr32(self + 0x78, ctx.r[0]);
     constexpr uint32_t kSpeedMark = 0x10327D60;
@@ -111,6 +120,89 @@ template <int R, int Thousandths> bool load_decay(PPCContext& ctx) {
     return false;
 }
 
+template <int R, int Thousandths> bool load_share(PPCContext& ctx) {
+    set(ctx, R, 1 - std::pow(1 - Thousandths / 1000.0f, g_pace.over1));
+    return false;
+}
+
+float share_now(float share) { return 1 - std::pow(1 - std::clamp(share, 0.0f, 1.0f), g_pace.over1); }
+
+template <int R, int At, int Offset = 0> bool read_step(PPCContext& ctx) {
+    set(ctx, R, rdf32(ctx.r[At] + Offset) * g_pace.over1);
+    return false;
+}
+
+template <int R, int At, int Offset = 0> bool read_share(PPCContext& ctx) {
+    set(ctx, R, share_now(rdf32(ctx.r[At] + Offset)));
+    return false;
+}
+
+template <int R, int At, int Offset> bool read_odds(PPCContext& ctx) {
+    ctx.r[R] = std::max(1, (int)std::lround(rd32(ctx.r[At] + Offset) * g_pace.times1));
+    return false;
+}
+
+template <int R, int A, int B> bool share_of(PPCContext& ctx) {
+    set(ctx, R, share_now(get(ctx, A) * get(ctx, B)));
+    return false;
+}
+
+template <int R, int A, int B> bool multiply_step(PPCContext& ctx) {
+    set(ctx, R, get(ctx, A) * get(ctx, B) * g_pace.over1);
+    return false;
+}
+
+template <int R, int A, int B> bool times_rate(PPCContext& ctx) {
+    set(ctx, R, get(ctx, A) * get(ctx, B) * g_pace.times1);
+    return false;
+}
+
+template <int R, int From, int Factor> bool grow_step(PPCContext& ctx) {
+    set(ctx, R, get(ctx, From) * std::pow(get(ctx, Factor), g_pace.over1));
+    return false;
+}
+
+template <int R, int From, int Step> bool add_step(PPCContext& ctx) {
+    set(ctx, R, get(ctx, From) + get(ctx, Step) * g_pace.over1);
+    return false;
+}
+
+template <int R, int From, int Step> bool take_step(PPCContext& ctx) {
+    set(ctx, R, get(ctx, From) - get(ctx, Step) * g_pace.over1);
+    return false;
+}
+
+template <int R, int Top, int Bottom> bool divide_step(PPCContext& ctx) {
+    set(ctx, R, get(ctx, Top) / get(ctx, Bottom) * g_pace.over1);
+    return false;
+}
+
+template <int R, int From, int By> bool count(PPCContext& ctx) {
+    ctx.r[R] = ctx.r[From] + By * g_pace.counts;
+    return false;
+}
+
+template <int R, int From> bool count_down(PPCContext& ctx) {
+    ctx.r[R] = ctx.r[From] - g_pace.counts;
+    ctx.cmp_s(0, (int32_t)ctx.r[R], 0);
+    return false;
+}
+
+template <int R, int From> bool count_float(PPCContext& ctx) {
+    set(ctx, R, get(ctx, From) - g_pace.counts);
+    return false;
+}
+
+template <int R, int From, int Step> bool take_to_zero(PPCContext& ctx) {
+    set(ctx, R, std::max(0.0f, get(ctx, From) - get(ctx, Step) * g_pace.over1));
+    return false;
+}
+
+template <int R, int At, int Offset> bool store_count(PPCContext& ctx) {
+    if (g_pace.counts) wr32(ctx.r[At] + Offset, ctx.r[R]);
+    return false;
+}
+
 bool on_surf_grip(PPCContext& ctx) {
     wrf32(ctx.r[30] + 0x4C, std::pow(get(ctx, 0), g_pace.over1));
     return false;
@@ -136,6 +228,44 @@ bool on_surf_drag(PPCContext& ctx) {
     return false;
 }
 
+bool on_surf_leap(PPCContext& ctx) {
+    static uint32_t rising = 0;
+    static float ticks = 0;
+    const uint32_t board = ctx.r[30];
+    ctx.r[4] = ctx.r[1] + 0xE8;
+    if (rdf32(board + 0x4C) <= 0) {
+        if (rising == board) rising = 0;
+        return false;
+    }
+    if (rising != board) { rising = board; ticks = 0; }
+    ticks += g_pace.over1;
+    if (ticks < 0.99f) wr32(board + 0x5C, rd32(board + 0x5C) & ~6u);
+    return false;
+}
+
+template <int R, int From> bool on_glide_brake(PPCContext& ctx) {
+    set(ctx, R, rdf32(ctx.r[From]) * g_pace.over1);
+    return false;
+}
+
+bool on_scope_sides(PPCContext& ctx) {
+    constexpr float kSides = 160, kWide = 9 / 16.0f;
+    const float tall = g_now.scene_w > 0 ? (float)g_now.scene_h / g_now.scene_w : kWide;
+    const bool scope = rd8(ctx.r[28] + 0xC1C) == 2;
+    set(ctx, 29, scope ? std::clamp(kSides - 800 * (tall - kWide), 1.0f, kSides) : kSides);
+    return false;
+}
+
+bool on_scope_heading(PPCContext& ctx) {
+    const uint32_t eye = ctx.r[28] + 0x550, aim = ctx.r[28] + 0x55C;
+    const float x = rdf32(eye), z = rdf32(eye + 8), rounded = rdf32(ctx.r[1] + 0x10), kept = rdf32(ctx.r[30] + 0x130);
+    const float away = std::hypot(rdf32(aim) - x, rdf32(aim + 8) - z), far = std::max(std::fabs(x), std::fabs(z));
+    const float grain = std::nextafter(far, 1e9f) - far;
+    const float apart = std::fabs(std::remainder(kept - rounded, 360.0f));
+    set(ctx, 9, away > 0 && apart < 1.5f * grain / away * 57.29578f ? kept : rounded);
+    return false;
+}
+
 bool on_surf_tilt(PPCContext& ctx) {
     const float keep = std::pow(0.5f, g_pace.over1);
     set(ctx, 30, 1 + keep - 2 * std::sqrt(keep) * std::cos(0.78539816f * g_pace.over1));
@@ -158,13 +288,180 @@ bool on_bow_time(PPCContext& ctx) {
     return false;
 }
 
-bool on_leaf_path(PPCContext& ctx) { set(ctx, 25, 30); return false; }
+bool on_reach_speed(PPCContext& ctx) {
+    constexpr uint32_t kOwnSteps[] = {0x023BF5E4, 0x028CB228, 0x03349904, 0x0218430C};
+    uint32_t caller = rd32(rd32(ctx.r[1]) + 4);
+    if (caller == 0x0344B19C || caller == 0x0344B1BC) caller = rd32(rd32(rd32(ctx.r[1])) + 4);
+    const bool own = std::find(std::begin(kOwnSteps), std::end(kOwnSteps), caller) != std::end(kOwnSteps);
+    set(ctx, 25, own ? 30 / get(ctx, 1) : get(ctx, 27) / get(ctx, 13));
+    return false;
+}
+
+bool on_turn_angle(PPCContext& ctx) {
+    constexpr uint32_t kNearlyOne = 0x3F7FFCB9, kBarelyOver = 0x3F8001A3;
+    const uint32_t turn = ctx.r[3], whole = rd32(turn + 12) & 0x7FFFFFFF;
+    if (whole < kNearlyOne || whole > kBarelyOver) {
+        ctx.r[0] = ctx.lr;
+        return false;
+    }
+    const float angle = 2 * std::hypot(rdf32(turn), rdf32(turn + 4), rdf32(turn + 8));
+    set(ctx, 1, angle);
+    set(ctx, 0, angle);
+    ctx.r[3] = ctx.r[4] = std::bit_cast<uint32_t>(angle);
+    return true;
+}
+
+template <int R> bool on_per_frame(PPCContext& ctx) {
+    set(ctx, R, get(ctx, 1) * g_pace.over1);
+    return false;
+}
+
+bool on_beast_turn(PPCContext& ctx) { set(ctx, 26, get(ctx, 10) - get(ctx, 27)); return false; }
+bool on_beast_turn_limit(PPCContext& ctx) { set(ctx, 27, get(ctx, 25)); return false; }
+bool on_sail_push(PPCContext& ctx) { set(ctx, 13, get(ctx, 12) * get(ctx, 28) * g_pace.over1); return false; }
+bool on_sail_turn(PPCContext& ctx) { set(ctx, 9, get(ctx, 9) + get(ctx, 1) * g_pace.over1); return false; }
+bool on_throw_lead(PPCContext& ctx) { set(ctx, 13, g_pace.times1); return false; }
+bool on_throw_touch(PPCContext& ctx) { set(ctx, 1, std::pow(0.5f, g_pace.times1)); return false; }
+bool on_rain_path(PPCContext& ctx) {
+    const uint32_t at = ctx.r[28] + 0x60;
+    const float before = rdf32(at);
+    wrf32(at, before + (get(ctx, 9) - before) * g_pace.over1);
+    return false;
+}
+bool on_device_brake(PPCContext& ctx) {
+    set(ctx, 12, (get(ctx, 13) >= 0 ? get(ctx, 12) : get(ctx, 6)) * g_pace.over1);
+    return false;
+}
+bool on_dragon_speed(PPCContext& ctx) {
+    set(ctx, 6, get(ctx, 13) * share_now(get(ctx, 31)) + get(ctx, 8));
+    return false;
+}
+
+thread_local uint32_t t_gust = 0;
+
+void scale_gust(uint32_t object, float by) {
+    for (uint32_t at = object + 0xA0; at < object + 0xAC; at += 4) wrf32(at, rdf32(at) * by);
+}
+
+bool on_gust_fade(PPCContext& ctx) {
+    const float fade = std::pow(get(ctx, 0), g_pace.over1);
+    set(ctx, 0, fade);
+    set(ctx, 10, get(ctx, 10) * fade);
+    return false;
+}
+
+bool on_gust_compare(PPCContext& ctx) {
+    t_gust = ctx.r[29];
+    scale_gust(t_gust, g_pace.times1);
+    set(ctx, 7, rdf32(ctx.r[29] + 0xE4));
+    return false;
+}
+
+bool on_gust_compared(PPCContext& ctx) {
+    if (t_gust == ctx.r[29]) scale_gust(t_gust, g_pace.over1);
+    t_gust = 0;
+    set(ctx, 12, rdf32(ctx.r[1] + 0x1C));
+    return false;
+}
+
+bool on_magnet_pull(PPCContext& ctx) {
+    set(ctx, 28, get(ctx, 28) * g_pace.over1);
+    ctx.r[10] = rd8(ctx.r[1] + 8);
+    return false;
+}
+
+bool on_stored_hits(PPCContext& ctx) {
+    ctx.r[0] = std::clamp((int)std::lround(4 * g_pace.times1) - 1, 0, 255);
+    return false;
+}
+
+bool on_held_rope(PPCContext& ctx) {
+    ctx.r[4] = ctx.r[1] + 0x5C;
+    for (uint32_t i = 0; i < 12; i += 4) {
+        const float old = rdf32(ctx.r[1] + 0xC8 + i);
+        wrf32(ctx.r[4] + i, old + (rdf32(ctx.r[4] + i) - old) * g_pace.over1);
+    }
+    return false;
+}
+
+bool on_bird_bank(PPCContext& ctx) {
+    const float same = std::clamp(get(ctx, 26) * get(ctx, 6) + get(ctx, 10), -1.0f, 1.0f);
+    set(ctx, 1, std::cos(std::min(3.14159265f, std::acos(same) * g_pace.times1)));
+    return false;
+}
+
+bool on_fish_turn(PPCContext& ctx) {
+    static constexpr uint32_t kCallers[] = {0x02230364, 0x022304A4, 0x022C2918, 0x02466970, 0x024669EC, 0x02466A44};
+    if (std::find(std::begin(kCallers), std::end(kCallers), ctx.lr) != std::end(kCallers)) {
+        set(ctx, 1, share_now(get(ctx, 1)));
+        set(ctx, 2, get(ctx, 2) * g_pace.over1);
+        set(ctx, 3, get(ctx, 3) * g_pace.over1);
+    }
+    wr32(ctx.r[1] - 0x108, ctx.r[1]);
+    ctx.r[1] -= 0x108;
+    return false;
+}
+
+bool on_drop_wait(PPCContext& ctx) {
+    ctx.r[0] = ctx.r[12] - ctx.r[4];
+    ctx.cmp_s(0, g_pace.counts ? (int32_t)ctx.r[0] : 1, 0);
+    return false;
+}
+
+bool on_eye_blink(PPCContext& ctx) { set(ctx, 9, g_pace.over1 / 60); return false; }
+bool on_rain_brake(PPCContext& ctx) { set(ctx, 11, get(ctx, 9) * get(ctx, 10) * g_pace.over1); return false; }
+bool on_horse_pitch(PPCContext& ctx) {
+    set(ctx, 1, get(ctx, 13) + get(ctx, 7) * (1 - std::pow(1 - get(ctx, 31), g_pace.over1)));
+    return false;
+}
+
+bool on_stick_circle(PPCContext& ctx) {
+    ctx.r[31] = g_pace.counts ? ctx.r[0] & ctx.r[25] : (int32_t)rd32(ctx.r[30] + 0x19C0) < 0 ? 0xFFFFFFFF : 0;
+    return false;
+}
+
+bool on_limp_wait(PPCContext& ctx) {
+    ctx.r[9] -= g_pace.counts;
+    ctx.cr0((int32_t)ctx.r[9]);
+    return false;
+}
+
+bool on_crank_speed(PPCContext& ctx) {
+    struct Turn { std::array<float, 3> speed; uint32_t seen; };
+    static std::mutex mutex;
+    static std::unordered_map<uint32_t, Turn> turns;
+    const uint32_t speed = ctx.r[1] + 8, now = g_pace.frame;
+    const float share = std::min(g_pace.over1, 1.0f);
+    std::lock_guard lock(mutex);
+    if (turns.size() > 256) turns.clear();
+    const auto [turn, fresh] = turns.try_emplace(ctx.r[28]);
+    Turn& t = turn->second;
+    const bool again = !fresh && now - t.seen < 4;
+    for (int i = 0; i < 3; i++) {
+        const float read = rdf32(speed + i * 4);
+        t.speed[i] = again ? t.speed[i] + (read - t.speed[i]) * share : read;
+        wrf32(speed + i * 4, t.speed[i]);
+    }
+    t.seen = now;
+    set(ctx, 0, rdf32(ctx.r[28] + 0x3C));
+    return false;
+}
+
+bool on_fork_flight(PPCContext& ctx) { set(ctx, 0, rdf32(ctx.r[31] + 0x34) * g_pace.over1); return false; }
+bool on_leaf_waits(PPCContext& ctx) { set(ctx, 13, get(ctx, 13) + g_pace.over1); return false; }
 bool on_leaf_rest(PPCContext& ctx) { set(ctx, 0, get(ctx, 12) + g_pace.over1); return false; }
 bool on_cycle(PPCContext& ctx) { set(ctx, 0, rdf32(ctx.r[9] + 0x36B4) / g_pace.times1); return false; }
 bool on_ragdoll(PPCContext& ctx) { set(ctx, 12, 0.03333334f); return false; }
 bool on_water_drag(PPCContext& ctx) {
     const float per_tick = get(ctx, 1), ticks = 1 / std::max(get(ctx, 2), 1e-3f);
     if (per_tick > 0 && per_tick < 1) set(ctx, 1, 1 - std::pow(1 - per_tick, ticks));
+    return false;
+}
+
+bool on_current(PPCContext& ctx) {
+    constexpr uint32_t kPhysicsTime = 0x1047C3D8;
+    const float ticks = rdf32(rd32(kPhysicsTime) + 0x4C);
+    set(ctx, 12, get(ctx, 10) * get(ctx, 30) / (ticks > 1e-3f ? ticks : 1));
     return false;
 }
 
@@ -201,6 +498,8 @@ struct Leap { float start; uint32_t seen; };
 std::unordered_map<uint32_t, Leap> g_leaps;
 uint32_t g_world_steps = 0;
 float g_last_step = 1 / 30.0f;
+float g_carry_time = 1;
+std::unordered_map<uint32_t, double> g_launches;
 
 float leap_start(uint32_t body) {
     Leap& leap = g_leaps.try_emplace(body, Leap{g_last_step, g_world_steps}).first->second;
@@ -221,9 +520,13 @@ bool on_walker_speed(PPCContext& ctx) {
     }
     const float gravity = rdf32(input + 0xB4), change = (speed - rdf32(input + 0xA4)) * rdf32(input + 0x8C);
     const bool in_air = rd32(rd32(self + 0x14) + 0x10) != 0;
-    if (!in_air) g_leaps.erase(body);
+    const bool launched = in_air && gravity < 0 && speed > 1 && speed - rdf32(input + 0xA4) > 1;
+    if (!in_air || launched) g_leaps.erase(body);
+    if (launched && missing > 0) g_carry_time = 0;
+    if ((launched || rd8(input + 8)) && missing > 0) g_launches[self] = g_clock30;
     const float share = in_air ? missing / 2 + step - leap_start(body) : 0;
-    if (share != 0 && gravity < 0 && change < 0) g_falls[body] = {speed, -std::max(change, gravity) * share};
+    if (share != 0 && gravity < 0 && (change < 0 || launched))
+        g_falls[body] = {speed, -(launched ? gravity : std::max(change, gravity)) * share};
     else g_falls.erase(body);
     return false;
 }
@@ -241,10 +544,11 @@ void take_falls() {
         const uint32_t entity = rd32(body + 0x5C), at = entity + 0x1B4;
         if (!f.added || !entity) continue;
         const float raised = f.speed + f.extra, now = rdf32(at), left = now / raised;
-        if (std::fabs(now - raised) < 1e-3f) wrf32(at, f.speed);
+        if (std::fabs(now - raised) < 1e-3f || (g_carry_time < 0.034f && f.speed > 1 && left > 0.5f && left < 1)) wrf32(at, f.speed);
         else if (raised * f.speed > 0 && left >= 0 && left <= 1) wrf32(at, f.speed * left);
     }
     g_falls.clear();
+    g_carry_time += g_last_step;
 }
 
 std::atomic<bool> g_rest_step{true};
@@ -272,8 +576,25 @@ template <int Count, int Masked> bool on_rest_count(PPCContext& ctx) {
 constexpr uint32_t kRestFlags = 0x32D, kRestCount = 0x32F;
 thread_local std::array<uint8_t, 3> g_rest_flags;
 
+void keep_slow_things(uint32_t world) {
+    struct Share { float given, made; };
+    static std::mutex mutex;
+    static std::unordered_map<uint32_t, std::array<Share, 4>> worlds;
+    std::lock_guard lock(mutex);
+    std::array<Share, 4>& shares = worlds[world];
+    for (uint32_t i = 0; i < 4; i++) {
+        const uint32_t at = world + 0x29C + i * 0x20;
+        const float now = rdf32(at);
+        if (now != shares[i].made) shares[i].given = now;
+        if (!(shares[i].given > 0.5f && shares[i].given < 1)) continue;
+        shares[i].made = std::pow(shares[i].given, std::clamp(g_pace.over1, 0.01f, 2.0f));
+        wrf32(at, shares[i].made);
+    }
+}
+
 bool on_world_rest(PPCContext& ctx) {
     const uint32_t world = ctx.r[5];
+    keep_slow_things(world);
     ctx.r[6] = rd8(world + kRestCount);
     for (int i = 0; i < 3; i++) g_rest_flags[i] = rd8(world + kRestFlags + i);
     return false;
@@ -301,6 +622,65 @@ bool on_world_stepped(PPCContext& ctx) {
     g_last_step = rdf32(ctx.r[31] + 0x44);
     g_world_steps++;
     return false;
+}
+
+template <int Self, bool Stepped> bool on_support(PPCContext& ctx) {
+    std::lock_guard lk(g_fall_lock);
+    if (const auto l = g_launches.find(ctx.r[Self]); l != g_launches.end()) {
+        if (g_clock30 - l->second + (Stepped ? g_pace.over1 : 0) < 0.98) ctx.r[3] = 0;
+        else if (!Stepped) g_launches.erase(l);
+    }
+    ctx.cmp_s(0, (int32_t)ctx.r[3], 0);
+    return false;
+}
+
+struct Climb { uint32_t body = 0; double at = 0; std::array<float, 3> from{}, step{}; float owed = 0; } g_climb;
+
+bool on_climb_target(PPCContext& ctx) {
+    constexpr uint32_t kStep = 0x34, kPlace = 0x120;
+    constexpr float kReached = 0.967f;
+    const uint32_t climb = ctx.r[31], body = rd32(climb + 0xC), entity = body ? rd32(body + 0x70) : 0;
+    ctx.r[3] = climb + 0x70;
+    if (!entity || g_pace.over1 > 0.97f) return false;
+    std::array<float, 3> place, step;
+    for (int i = 0; i < 3; i++) {
+        place[i] = rdf32(entity + kPlace + i * 4);
+        step[i] = rdf32(climb + kStep + i * 4);
+    }
+    const auto dot = [](const auto& a, const auto& b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+    const float before = dot(g_climb.step, g_climb.step);
+    if (body == g_climb.body && g_clock30 - g_climb.at < 3 && before > 1e-8f) {
+        const std::array<float, 3> moved = {place[0] - g_climb.from[0], place[1] - g_climb.from[1], place[2] - g_climb.from[2]};
+        g_climb.owed = std::clamp(g_climb.owed + kReached - dot(moved, g_climb.step) / before, -1.0f, 1.0f);
+    }
+    g_climb = {body, g_clock30, place, step, g_climb.owed};
+    for (int i = 0; i < 3; i++) wrf32(climb + kStep + i * 4, step[i] * (1 + g_climb.owed / 2));
+    return false;
+}
+
+bool on_balloon(PPCContext& ctx) {
+    struct Seen { double at = -9; float height = 0, error = 0; };
+    static std::mutex mutex;
+    static std::unordered_map<uint32_t, Seen> all;
+    std::lock_guard lock(mutex);
+    if (all.size() > 256) all.clear();
+    Seen& seen = all[ctx.r[30]];
+    const float height = get(ctx, 31), speed = get(ctx, 25), frame = g_pace.over1, passed = (float)(g_clock30 - seen.at);
+    if (passed > 0.5f * frame && passed < 3) {
+        const float error = (height - seen.height) * 30 / passed - speed;
+        if (std::abs(error) < 3) seen.error += (error / frame - seen.error) * std::min(passed / 4, 1.0f);
+    } else {
+        seen.error = 0;
+    }
+    seen = {g_clock30, height, seen.error};
+    if (frame < 0.97f) set(ctx, 25, speed - seen.error * (1 - frame));
+    return false;
+}
+
+template <int Reg, int From, uint32_t Off, bool Word> bool on_balloon_at(PPCContext& ctx) {
+    if (Word) ctx.r[Reg] = rd32(ctx.r[From] + Off);
+    else set(ctx, Reg, rdf32(ctx.r[From] + Off));
+    return on_balloon(ctx);
 }
 
 struct Drop { uint32_t at; float moves[3], after[3]; };
@@ -722,6 +1102,13 @@ void set_any_rate() {
     site(0x020E3EB8, load<13, &Pace::times_half>);
     site(0x020E5398, load<13, &Pace::times_half>);
     site(0x033609E0, load<0, &Pace::over1>);
+    site(0x02CB82BC, on_glide_brake<0, 10>);
+    site(0x02CB82F4, on_glide_brake<8, 5>);
+    site(0x02CB8474, on_glide_brake<0, 8>);
+    site(0x02CB84B8, on_glide_brake<7, 10>);
+    site(0x03361F68, on_surf_leap);
+    site(0x02B92A50, on_scope_heading);
+    for (uint32_t at : {0x03402220u, 0x034022A4u, 0x03402318u, 0x03402398u}) site(at, on_scope_sides);
     site(0x0335FD9C, load_decay<12, 960>);
     site(0x0335FDD4, load_decay<12, 960>);
     site(0x0335FF10, on_surf_rub);
@@ -737,7 +1124,215 @@ void set_any_rate() {
     site(0x03361F84, load_step<13, 20>);
     site(0x02B951F0, load<11, &Pace::over1_5>);
     site(0x02B95240, load<9, &Pace::fps30>);
-    site(0x0348BA3C, on_leaf_path);
+    site(0x0348BA3C, on_reach_speed);
+    site(0x03F96270, on_turn_angle);
+    site(0x026EF3B0, on_per_frame<31>);
+    site(0x02204A8C, on_fork_flight);
+    site(0x022CA334, on_leaf_waits);
+    site(0x0222C664, on_beast_turn);
+    site(0x0222C6C8, on_beast_turn_limit);
+    site(0x02161688, on_sail_push);
+    for (uint32_t at : {0x021616B0u, 0x021616E8u, 0x0216173Cu}) site(at, on_sail_turn);
+    site(0x02B15BF4, on_throw_lead);
+    site(0x02425FB8, on_throw_touch);
+    site(0x02916D0C, on_crank_speed);
+    site(0x0256278C, load_step<13, 300>);
+    site(0x0256274C, load_step<11, 10>);
+    site(0x0212EAEC, read_step<10, 6>);
+    site(0x0212EBDC, read_step<13, 11>);
+    site(0x0212ECB4, read_step<13, 10>);
+    site(0x0344D7B8, load_decay<13, 950>);
+    site(0x02124F88, count<12, 12, -1>);
+    site(0x02124FA0, count<12, 12, -1>);
+    site(0x021242A0, read_step<0, 8>);
+    site(0x0212431C, on_rain_path);
+    site(0x021250DC, load_share<0, 330>);
+    site(0x02125138, load_share<8, 100>);
+    site(0x0212A008, load_decay<0, 980>);
+    site(0x0212A218, load_decay<7, 900>);
+    site(0x02129F44, on_device_brake);
+    site(0x0212A1C8, count<10, 10, 1>);
+    site(0x023BF468, divide_step<2, 1, 7>);
+    site(0x023BF4AC, divide_step<2, 1, 13>);
+    site(0x023BF4FC, on_rain_brake);
+    site(0x023BF51C, load_share<0, 330>);
+    site(0x028CE308, load_share<6, 100>);
+    site(0x02724614, load_share<7, 100>);
+    site(0x02963AC8, load_share<13, 100>);
+    site(0x020797F8, read_step<12, 6>);
+    site(0x02378160, load_share<0, 100>);
+    site(0x023793C4, load_share<12, 100>);
+    site(0x029000F4, load<13, &Pace::over1>);
+    site(0x02B2361C, load_share<10, 50>);
+    site(0x02B236D4, on_eye_blink);
+    site(0x02B2385C, load_step<28, 10>);
+    site(0x026EDABC, take_step<10, 10, 30>);
+    site(0x026F084C, take_to_zero<0, 8, 29>);
+    site(0x026F2324, add_step<8, 10, 12>);
+    site(0x020BC4E8, read_step<7, 10>);
+    site(0x028F3A08, add_step<6, 6, 30>);
+    site(0x028F3B1C, add_step<6, 6, 30>);
+    site(0x0207C4FC, load_decay<0, 950>);
+    site(0x0277C938, take_step<7, 7, 8>);
+    site(0x02409E7C, load_share<10, 200>);
+    site(0x0240A078, load_step<12, 10>);
+    site(0x02057DFC, load_share<12, 400>);
+    site(0x02058304, load_share<9, 100>);
+    site(0x0205DD28, load_share<0, 700>);
+    site(0x02A0E128, load<13, &Pace::over1>);
+    site(0x0296ADB4, take_to_zero<12, 11, 30>);
+    site(0x023B15C4, add_step<7, 7, 30>);
+    site(0x021CE5C4, add_step<12, 12, 31>);
+    site(0x0211B2CC, load_share<13, 50>);
+    site(0x0211A498, load_share<12, 20>);
+    site(0x024974B0, load_share<10, 100>);
+    site(0x025486EC, load_share<13, 160>);
+    site(0x0257FC10, load_share<10, 10>);
+    site(0x02579C00, load_share<0, 50>);
+    site(0x0260EADC, load_share<8, 800>);
+    site(0x0260EA48, load_share<13, 200>);
+    site(0x02D5BA94, on_stick_circle);
+    site(0x02D5BCCC, count<0, 9, -1>);
+    site(0x02D62380, store_count<8, 30, 0x16AC>);
+    site(0x0335495C, load_share<12, 200>);
+    site(0x03354974, load_share<12, 50>);
+    site(0x0335B690, take_step<10, 12, 31>);
+    site(0x0335B6E0, load_step<0, 10>);
+    site(0x0335B40C, on_limp_wait);
+    site(0x032ECFC4, on_horse_pitch);
+    site(0x0334212C, store_count<8, 31, 0x16C>);
+    site(0x0266919C, count<11, 11, 1>);
+    site(0x024C4298, add_step<0, 0, 13>);
+    site(0x024C7950, add_step<8, 8, 0>);
+    site(0x02451BA8, add_step<10, 11, 31>);
+    site(0x02451C08, add_step<10, 11, 31>);
+    site(0x02723E70, read_share<1, 30, 0x84>);
+    site(0x02724384, read_share<1, 30, 0x84>);
+    site(0x027244F0, read_share<1, 30, 0x84>);
+    site(0x028CDB8C, read_share<1, 30, 0xE4>);
+    site(0x028CE0A0, read_share<1, 30, 0xE4>);
+    site(0x028CE208, read_share<1, 30, 0xE4>);
+    site(0x027FBC74, add_step<31, 31, 30>);
+    site(0x02577EEC, on_dragon_speed);
+    site(0x02577EC8, load_share<1, 10>);
+    site(0x02577DB0, load_share<1, 20>);
+    site(0x0257883C, add_step<12, 0, 31>);
+    site(0x0257FBF0, load_share<1, 10>);
+    site(0x0257FAD0, load_share<1, 20>);
+    site(0x026411C8, divide_step<2, 0, 11>);
+    site(0x028B20EC, add_step<10, 10, 11>);
+    site(0x026F1770, grow_step<0, 0, 13>);
+    site(0x026F1794, add_step<7, 12, 0>);
+    site(0x026F18E0, add_step<6, 6, 9>);
+    site(0x026F18D0, grow_step<28, 28, 12>);
+    site(0x02938880, read_step<8, 10>);
+    site(0x02938AEC, read_step<7, 10>);
+    site(0x02938D54, times_rate<0, 11, 12>);
+    site(0x02938D64, add_step<0, 6, 10>);
+    site(0x02938DB8, add_step<0, 6, 10>);
+    site(0x02938F08, times_rate<0, 13, 9>);
+    site(0x02938F18, add_step<12, 6, 12>);
+    site(0x02938F6C, add_step<12, 6, 12>);
+    site(0x029390C8, times_rate<12, 0, 8>);
+    site(0x029390D8, add_step<11, 6, 13>);
+    site(0x029390F8, add_step<11, 6, 13>);
+    site(0x028CCFB0, load_share<1, 160>);
+    site(0x028CCFEC, load_share<1, 160>);
+    site(0x028D4DF0, load_share<12, 60>);
+    site(0x028B4B8C, load_step<31, 200>);
+    site(0x028B4C70, load_step<31, 200>);
+    site(0x0277C96C, take_step<7, 7, 8>);
+    site(0x02A0E144, add_step<12, 12, 13>);
+    site(0x026A3B30, load_step<12, -500>);
+    site(0x026A3B4C, load_step<0, 500>);
+    site(0x028C60F8, load<1, &Pace::over1>);
+    site(0x026690BC, count<5, 4, 1>);
+    site(0x0256A7AC, count<0, 7, -1>);
+    site(0x02576938, count_down<5, 12>);
+    site(0x026E3320, count<5, 7, -1>);
+    site(0x029032A8, count<11, 11, -1>);
+    site(0x0276FF00, count<10, 10, 1>);
+    site(0x024C78AC, count<9, 9, -1>);
+    site(0x0264DC38, count<0, 7, -1>);
+    site(0x029AC2CC, count<12, 12, -1>);
+    site(0x02536F98, count<7, 7, 1>);
+    site(0x02075390, add_step<0, 0, 13>);
+    site(0x032D1F74, multiply_step<24, 7, 8>);
+    site(0x024AFFDC, multiply_step<1, 12, 0>);
+    site(0x0236B9D4, add_step<9, 9, 10>);
+    site(0x031A710C, load_step<1, 50>);
+    site(0x0366F068, load_step<9, 200>);
+    site(0x0319CC1C, on_gust_fade);
+    site(0x0319CC30, on_gust_compare);
+    site(0x0319CF78, on_gust_compared);
+    site(0x0319B3BC, load_step<12, 10>);
+    site(0x0319B4D0, load_step<8, 10>);
+    site(0x03193080, load_step<2, 20>);
+    site(0x0319D6B0, load_step<0, 15000>);
+    site(0x036634FC, read_step<6, 29, 0x154>);
+    site(0x03666F90, count_float<12, 12>);
+    site(0x0366764C, count_float<7, 9>);
+    site(0x03666A34, read_odds<22, 31, 0x378>);
+    site(0x03666AA0, read_odds<22, 31, 0x378>);
+    site(0x03666FF4, read_odds<24, 31, 0x37C>);
+    site(0x03667028, count<9, 9, -1>);
+    site(0x0366CE10, load_step<0, 1>);
+    site(0x0366D030, divide_step<12, 31, 11>);
+    site(0x0366D050, divide_step<12, 31, 11>);
+    site(0x0366D0D8, read_step<10, 11, 0x23E4>);
+    site(0x0366D0FC, read_step<12, 8, 0x23E4>);
+    site(0x0366D118, read_step<13, 12, -0x41A0>);
+    site(0x0366D144, read_step<13, 12, -0x41A0>);
+    site(0x02B01124, on_magnet_pull);
+    site(0x02AF17E0, on_stored_hits);
+    site(0x020A33AC, multiply_step<13, 27, 28>);
+    site(0x03384EA0, on_held_rope);
+    site(0x020B6E18, read_step<0, 27, 0x1C>);
+    site(0x0246859C, load_step<10, 9000>);
+    site(0x032A7D68, take_step<10, 0, 31>);
+    site(0x032A7E6C, take_step<12, 12, 31>);
+    site(0x032A7E80, take_step<12, 30, 31>);
+    site(0x032A7EBC, take_step<11, 11, 31>);
+    site(0x032A7ED0, take_step<11, 30, 31>);
+    site(0x032A7EFC, take_step<13, 13, 31>);
+    site(0x0222AD14, read_step<25, 12>);
+    site(0x0222AD90, read_step<1, 10>);
+    site(0x02230C90, read_step<24, 7>);
+    site(0x02231074, on_bird_bank);
+    site(0x0222DA68, read_step<24, 30, 0xB0>);
+    site(0x0222DE44, read_step<27, 10, -0x39C8>);
+    site(0x0222DF1C, read_step<1, 10, -0x39C8>);
+    site(0x02331160, read_step<24, 12>);
+    site(0x0233354C, read_step<24, 30, 0x6C>);
+    site(0x037CDB00, on_fish_turn);
+    site(0x02244CDC, load_share<1, 100>);
+    site(0x02342044, load_decay<1, 950>);
+    site(0x0212CDEC, load_share<30, 100>);
+    site(0x02169A08, divide_step<11, 30, 13>);
+    site(0x0215A494, divide_step<2, 30, 13>);
+    site(0x02205AD0, read_share<1, 11>);
+    site(0x0208B3D4, count<0, 9, 1>);
+    site(0x022BEA10, count<10, 10, 1>);
+    site(0x02062BB0, load_step<7, 2500>);
+    site(0x02062C3C, load_step<7, 2500>);
+    site(0x0201D438, load_share<13, 300>);
+    site(0x0201D468, load_share<13, 300>);
+    site(0x0201D618, load_share<13, 300>);
+    site(0x02060CF4, share_of<7, 31, 13>);
+    site(0x02060DE0, share_of<7, 31, 13>);
+    site(0x022B2AB4, count<11, 12, 1>);
+    site(0x022B2AB8, on_drop_wait);
+    site(0x02170498, count_down<12, 12>);
+    site(0x020A305C, count<6, 6, -1>);
+    site(0x0216A678, count<0, 12, -1>);
+    site(0x032BE92C, read_step<24, 9>);
+    site(0x0379B484, add_step<13, 13, 12>);
+    site(0x0382B640, add_step<12, 12, 13>);
+    site(0x037A6590, read_step<1, 10>);
+    site(0x0315586C, read_step<0, 10>);
+    site(0x032E2D84, read_step<7, 12>);
+    site(0x0228B23C, read_step<13, 9>);
+    site(0x0228B380, read_step<6, 6>);
     site(0x022AC944, on_leaf_rest);
     site(0x0209FFC0, on_cycle);
     site(0x0333D350, on_ragdoll);
@@ -745,7 +1340,13 @@ void set_any_rate() {
     site(0x034859C4, on_hinge_speed<0x03488B40, false>);
     site(0x034A8134, on_water_drag);
     site(0x034A81AC, on_water_drag);
+    site(0x034A8368, on_current);
     site(0x0344AD78, on_walker_speed);
+    site(0x0344D16C, on_support<31, false>);
+    site(0x0344E340, on_support<30, true>);
+    site(0x033450CC, on_climb_target);
+    site(0x02102B28, on_balloon_at<13, 30, 0x58, false>);
+    site(0x02102BF8, on_balloon_at<8, 30, 0xC, true>);
     site(0x037FFAE8, on_world_step);
     site(0x037FFAFC, on_world_stepped);
     site(0x040CA8F8, on_rest_count<4, 7>);

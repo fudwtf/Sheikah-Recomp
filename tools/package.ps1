@@ -16,7 +16,7 @@ if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
 New-Item -ItemType Directory -Force $dest | Out-Null
 
 Copy-Item $builder $dest
-Get-ChildItem $Build -Filter *.dll | Where-Object Name -notmatch "^(nvngx_|amd_fidelityfx|libxess)" | Copy-Item -Destination $dest
+Get-ChildItem $Build -Filter *.dll | Where-Object Name -notmatch "^(nvngx_|libxess)" | Copy-Item -Destination $dest
 Get-ChildItem assets | Copy-Item -Recurse -Destination $dest
 Copy-Item -Recurse licenses (Join-Path $dest "licenses")
 Copy-Item README.md, THIRD_PARTY_NOTICES.md, recomplauncher.json $dest

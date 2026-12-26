@@ -137,6 +137,8 @@ void fill_upwards(uint32_t pane) {
     if (height > 0) put(h, h.x, top, h.sx, (top - h.y) / height + h.sy);
 }
 
+bool fits_scope() { return frame().shape >= 0.74f; }
+
 bool scope_open() {
     const uint32_t root = screen_open(37) ? screen_root(37) : 0, scope = root ? find_pane(root, "Pa_CameraPointer_00", 2) : 0, view = scope ? find_pane(scope, "N_InOut_00", 1) : 0;
     return view && rd8(view + kPaneAlpha) > 0;
@@ -197,9 +199,13 @@ void tall_layout(uint32_t layout, uint32_t root) {
         });
         return;
     case 37:
-        if (!edges) break;
+        if (!edges) {
+            if (const uint32_t scope = fits_scope() ? find_pane(root, "Pa_CameraPointer_00", 2) : 0) place(scope, 0, 0, 1 / squash);
+            break;
+        }
         each_child(root, [&](uint32_t all) {
             each_child(all, [&](uint32_t c) {
+                if (fits_scope() && pane_is(c, "Pa_CameraPointer_00")) return cover(c, 0);
                 const float y = hold(c).y;
                 const bool low = y < -100 || is_any(c, {"Pa_Weather_00", "Pa_LocationName_00", "Pa_LocationNameS_00"});
                 squash_unless_part(c, 0, low ? -1 : y > 10 || pane_is(c, "N_State_00") ? 1 : 0);
@@ -277,7 +283,7 @@ bool hud_tick(bool world, int life) {
     const uint32_t ui = rd32(kUi);
     const bool menu = ui && rd32(ui + kUiState) & 4 && rd32(ui + kUiMenu);
     g_menu = menu;
-    g_scope = world && !menu && frame().tall && scope_open();
+    g_scope = world && !menu && frame().tall && !fits_scope() && scope_open();
     g_map_framed = g_scope || (menu && frame().tall && screen_open(44));
     for (size_t i = 0; i < std::size(g_parts); i++) {
         const Part& p = g_parts[i];

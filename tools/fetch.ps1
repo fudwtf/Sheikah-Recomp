@@ -59,4 +59,11 @@ foreach ($sdk in $headers) {
         $web.DownloadFile("https://raw.githubusercontent.com/$($sdk.From)/$($sdk.Files[$file])", $to)
     }
 }
+$fsr = Join-Path $tp "fsr/amd_fidelityfx_vk.dll"
+if (-not (Test-Path $fsr)) {
+    $part = "$fsr.part"
+    $web.DownloadFile("https://raw.githubusercontent.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK/c6efa6bf7f2027b3ec94f28578bb5965eabb9e55/PrebuiltSignedDLL/amd_fidelityfx_vk.dll", $part)
+    if ((Get-FileHash $part -Algorithm SHA256).Hash -ne "A1624CC4238FEF046F30C4D80CE3F47BE63FC5F5373F49E3EE9EDB9960F54C78") { throw "amd_fidelityfx_vk.dll is not the expected file" }
+    Move-Item $part $fsr
+}
 Write-Host "third_party ready"
