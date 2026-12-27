@@ -31,8 +31,8 @@ HERE = PROJECT / 'tools' / 'physics'
 PROGRAM = 'PhysicsTest.exe'
 MODES = {
     '30': '30', '30again': '30', '60': '60', '120': '120', '160': '160',
-    **{n: n for n in ('24', '37', '45', '52', '75', '90', '100', '144', '200', '240')},
-    'uneven': '0 5 33', 'fastmix': '0 4 12', 'hitches': '0 7 10 60 45', 'slow': '0 20 50',
+    **{n: n for n in ('20', '24', '37', '45', '52', '75', '90', '100', '144', '200', '240')},
+    'uneven': '0 5 33', 'fastmix': '0 4 12', 'hitches': '0 7 10 60 45', 'slow': '0 20 50', '10': '0 100 100', '12': '0 83.3 83.3', '15': '0 66.7 66.7', 'slower': '0 60 100', 'stutter': '0 15 18 100 30', 'pauses': '0 15 18 600 200', 'weak': '0 50 72 133 8',
 }
 OBJECTS = {
     'crate': 'Kibako_Contain_01', 'barrel': 'Barrel', 'boulder': 'FldObj_PushRock_A_M_01', 'apple': 'Item_Fruit_A', 'orb': 'DgnObj_AncientBall_02',
@@ -234,7 +234,9 @@ def read(text):
         if kind == 'RATE': mode = name
         elif kind == 'T': found[name, mode] = {'rows': [], 'end': ''}
         elif kind in 'SL' and (name, mode) in found: found[name, mode]['rows'].append([float(x) for x in rest])
-        elif kind == 'E': found[name, mode]['end'] = rest[0]
+        elif kind == 'E':
+            found[name, mode]['end'] = rest[0]
+            if len(rest) > 2: found[name, mode]['clocks'] = (float(rest[1]), float(rest[2]))
     return {k: v for k, v in found.items() if v['end'] and len(v['rows']) > 5}
 
 
@@ -288,8 +290,13 @@ def gap(numbers, name, mode):
 def paces(found):
     steps = {}
     for (_, mode), one in found.items(): steps.setdefault(mode, []).extend(r[1] for r in one['rows'])
+    clocks = {}
+    for (_, mode), one in found.items():
+        if 'clocks' in one: clocks.setdefault(mode, []).append(one['clocks'])
     for mode in MODES:
-        if mode in steps: print('%-9s %4.0f FPS, frames of %.1f to %.1f ms' % (mode, 1 / statistics.mean(steps[mode]), 1e3 * min(steps[mode]), 1e3 * max(steps[mode])))
+        if mode not in steps: continue
+        speed = ', game time %.1f%% of real time' % (100 * statistics.median(c[1] / c[0] for c in clocks[mode])) if mode in clocks else ''
+        print('%-9s %4.0f FPS, frames of %.1f to %.1f ms%s' % (mode, 1 / statistics.mean(steps[mode]), 1e3 * min(steps[mode]), 1e3 * max(steps[mode]), speed))
 
 
 def shift(numbers, name, mode, key):

@@ -41,12 +41,13 @@ namespace
 		VkDevice, PFN_vkGetInstanceProcAddr, PFN_vkGetDeviceProcAddr, NVSDK_NGX_Version, const NVSDK_NGX_FeatureCommonInfo*);
 
 	constexpr const char* kProject = "5f0c2f0e-8f0b-4c39-9a53-6d1c7be0a2d4";
-	constexpr const char* kEngine = "0.1.3";
+	constexpr const char* kEngine = "0.1.4";
 
 	struct
 	{
 		HMODULE core = nullptr;
-		bool checked = false, offered = false, framesOffered = false, addresses = false;
+		bool checked = false, offered = false, framesOffered = false, addresses = false, older = false;
+		float part = 1;
 		std::atomic<bool> ready{ false }, failed{ false }, framesReady{ false };
 		std::atomic<int> framesMax{ 1 };
 		bool framesFake = false;
@@ -195,6 +196,7 @@ namespace
 		vkGetPhysicalDeviceProperties(gpu, &props);
 		if (props.vendorID != 0x10DE)
 			return no("It needs a GeForce RTX card.");
+		d.older = strstr(props.deviceName, "RTX 2") || strstr(props.deviceName, "RTX 3");
 		d.core = load_core();
 		if (!d.core)
 			return no("The NVIDIA driver has no DLSS support files.");
@@ -340,6 +342,8 @@ static unsigned wanted_model()
 {
 	constexpr unsigned models[] = { NVSDK_NGX_DLSS_Hint_Render_Preset_K, NVSDK_NGX_DLSS_Hint_Render_Preset_J, NVSDK_NGX_DLSS_Hint_Render_Preset_K,
 		NVSDK_NGX_DLSS_Hint_Render_Preset_L, NVSDK_NGX_DLSS_Hint_Render_Preset_M };
+	if (!settings().dlss_model && !d.older && d.part < 0.54f)
+		return d.part < 0.42f ? NVSDK_NGX_DLSS_Hint_Render_Preset_L : NVSDK_NGX_DLSS_Hint_Render_Preset_M;
 	return models[std::clamp(settings().dlss_model, 0, 4)];
 }
 
@@ -350,13 +354,14 @@ bool sheikah_dlss_start(VkCommandBuffer cmd, uint32 inW, uint32 inH, uint32 outW
 	sheikah_dlss_stop();
 	if (!sheikah_dlss_ready())
 		return false;
-	const float part = (float)inH / outH;
+	const float part = d.part = (float)inH / outH;
 	const int quality = part > 0.99f ? NVSDK_NGX_PerfQuality_Value_DLAA : part > 0.62f ? NVSDK_NGX_PerfQuality_Value_MaxQuality :
-		part > 0.54f ? NVSDK_NGX_PerfQuality_Value_Balanced : NVSDK_NGX_PerfQuality_Value_MaxPerf;
+		part > 0.54f ? NVSDK_NGX_PerfQuality_Value_Balanced : part > 0.42f ? NVSDK_NGX_PerfQuality_Value_MaxPerf : NVSDK_NGX_PerfQuality_Value_UltraPerformance;
 	Params* p = d.params;
 	const unsigned model = d.model = wanted_model();
 	for (const char* hint : { NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_DLAA, NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Quality,
-			NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Balanced, NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Performance })
+			NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Balanced, NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_Performance,
+			NVSDK_NGX_Parameter_DLSS_Hint_Render_Preset_UltraPerformance })
 		p->Set(hint, model);
 	p->Set(NVSDK_NGX_Parameter_CreationNodeMask, 1u);
 	p->Set(NVSDK_NGX_Parameter_VisibilityNodeMask, 1u);

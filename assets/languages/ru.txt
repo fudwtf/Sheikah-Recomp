@@ -446,8 +446,6 @@ Dynamic HUD	Живой интерфейс
 Fades the HUD away while you roam and brings it back for # seconds after a hit.	Прячет интерфейс в пути и возвращает на # секунд после удара.
 Menu Cursor Speed	Скорость курсора
 Cursor speed on the inventory, map and system screens.	Скорость курсора в сумке, на карте и в системе.
-HD Text	Текст HD
-Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Рисует буквы крупнее и чище. Немного иначе, чем в оригинале.
 HD Menu Icons	Значки меню HD
 Redraws menu frames and icons larger and cleaner for big screens.	Рисует рамки и значки крупнее и чище.
 HUD Elements	Части интерфейса
@@ -964,6 +962,8 @@ Steam's shortcut list could not be written.	Не удалось записать
 Steam's shortcut list could not be replaced.	Не удалось заменить список ярлыков Steam.
 Added. Start Steam to see it in your library.	Добавлено. Запустите Steam, и игра появится в библиотеке.
 Picture settings chosen for this PC: {a} Change them with F#.	Настройки графики выбраны для этого ПК: {a} Меняются в меню F#.
+The frame rate is low. F#, Graphics Preset: Low raises it.	Низкий FPS. F#, Набор графики: Низкий повысит его.
+The frame rate is low. F#, Ray Tracing: Off raises it.	Низкий FPS. F#, Трассировка лучей: Выкл. повысит его.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} до # FPS для {b} и экрана #x#.
 {a} with DLAA	{a} с DLAA
 {a} with DLSS	{a} с DLSS

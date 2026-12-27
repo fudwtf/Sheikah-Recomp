@@ -27,10 +27,12 @@ namespace
 		bool shadow;
 		float addW, addH;
 		int format;
+		bool hud = false;
 	};
 	const std::vector<SizeRule> kSizes = {
 		{ {{1280, 720}, {640, 360}}, {0x001, 0x005, 0x007, 0x019, 0x01a, 0x41a, 0x806, 0x80e, 0x816, 0x820}, -1, 0, false, 0.0f, 0.0f, 0 },
-		{ {{864, 480}, {854, 480}, {128, 720}, {110, 720}, {1504, 720}, {1500, 720}, {1280, 608}, {1280, 400}, {192, 192}}, {0x019}, 0, 0, false, 0.0f, 0.0f, 0 },
+		{ {{864, 480}, {854, 480}}, {0x019}, 0, 0, false, 0.0f, 0.0f, 0 },
+		{ {{128, 720}, {110, 720}, {1504, 720}, {1500, 720}, {1280, 608}, {1280, 400}, {192, 192}}, {0x019}, 0, 0, false, 0.0f, 0.0f, 0, true },
 		{ {{640, 368}}, {0x001, 0x005, 0x007, 0x019, 0x01a, 0x41a, 0x806, 0x80e, 0x816, 0x820}, 0, 0, false, 0.0f, 0.49f, 0 },
 		{ {{384, 192}}, {0x001}, 0, 0, false, 0.99f, 0.99f, 0 },
 		{ {{320, 192}}, {0x001, 0x005, 0x007, 0x019, 0x01a, 0x41a, 0x806, 0x80e, 0x816, 0x820}, 0, 0, false, 0.99f, 0.99f, 0 },
@@ -49,14 +51,14 @@ namespace
 		{ {{960, 544}}, {0x005, 0x007, 0x019, 0x01a, 0x41a, 0x806, 0x80e, 0x816}, 0, 0, false, 0.0f, 0.0f, 0 },
 		{ {{512, 272}}, {0x001, 0x005}, 0, 1, false, 0.0f, 0.0f, 0 },
 		{ {{480, 272}, {480, 270}}, {0x001, 0x01a, 0x80e, 0x816, 0x820}, 0, 0, false, 0.0f, 0.0f, 0 },
-		{ {{1920, 912}}, {0x001}, 0, 0, false, 0.0f, 0.0f, 0 },
+		{ {{1920, 912}}, {0x001}, 0, 0, false, 0.0f, 0.0f, 0, true },
 		{ {{512, 288}}, {0x01a, 0x80e}, 0, 0, false, 0.0f, 0.0f, 0 },
 		{ {{1280, 720}, {640, 360}, {320, 180}, {128, 720}, {110, 720}}, {0x019}, 0, 0, false, 0.0f, 0.0f, 0x1f },
 		{ {{640, 368}}, {0x019}, 0, 0, false, 0.0f, 0.49f, 0x1f },
 		{ {{320, 192}}, {0x019}, 0, 0, false, 0.99f, 0.99f, 0x1f },
-		{ {{1280, 288}, {1280, 278}}, {0x019}, 4, 1, false, 0.0f, 0.0f, 0 },
-		{ {{512, 256}, {256, 128}}, {0x001}, 4, 1, false, 0.0f, 0.0f, 0 },
-		{ {{293, 185}, {512, 96}, {500, 94}, {480, 32}, {464, 28}}, {0x01a}, 4, 1, false, 0.0f, 0.0f, 0 },
+		{ {{1280, 288}, {1280, 278}}, {0x019}, 4, 1, false, 0.0f, 0.0f, 0, true },
+		{ {{512, 256}, {256, 128}}, {0x001}, 4, 1, false, 0.0f, 0.0f, 0, true },
+		{ {{293, 185}, {512, 96}, {500, 94}, {480, 32}, {464, 28}}, {0x01a}, 4, 1, false, 0.0f, 0.0f, 0, true },
 		{ {{768, 720}, {720, 720}, {384, 368}, {384, 360}, {360, 360}}, {0x005}, 0, 0, true, 0.0f, 0.0f, 0 },
 	};
 	constexpr int kNoTileVideo = -1;
@@ -76,7 +78,7 @@ namespace
 
 	struct Look
 	{
-		int w = 1280, h = 720, hud = 0;
+		int w = 1280, h = 720, fullW = 1280, fullH = 720, hud = 0;
 		double shadow = 1;
 		bool fxaa = false, blur = true;
 		int anisotropy = 0;
@@ -86,7 +88,8 @@ namespace
 
 	std::mutex s_mtx;
 	Look s_look;
-	bool s_known = false;
+	bool s_known = false, s_whole = false;
+	int s_shown = 0;
 	std::vector<std::pair<SceneShaderId, std::string>> s_sources;
 	std::atomic<bool> s_ready{false};
 
@@ -171,11 +174,11 @@ namespace
 		auto even = [](double v) { return std::max(8, (int)std::lround(v / 8) * 8); };
 		if (s.upscaler >= 2)
 		{
-			const double k = part[std::clamp(s.upscale_quality, 0, 6)] * (s.upscale_quality == 4 ? 1.0 : std::min(s.render_scale, 100) / 100.0);
+			const double k = s_whole ? 1.0 : part[std::clamp(s.upscale_quality, 0, 6)];
 			return { even(w * k), even(h * k), whole(w), h, (int)std::lround(std::log2(k) * 64) - s.tex_sharpness * 32 };
 		}
-		const double k = s.upscaler ? (s.upscale_quality == 4 ? part[1] : part[std::clamp(s.upscale_quality, 0, 6)]) * std::min(s.render_scale, 100) / 100.0 : 1.0;
-		return { s.upscaler ? even(w * k) : whole(w), s.upscaler ? even(h * k) : h, 0, 0, -s.tex_sharpness * 32 };
+		const double k = s.upscaler ? (s.upscale_quality == 4 ? part[1] : part[std::clamp(s.upscale_quality, 0, 6)]) * (s.upscale_quality == 6 ? std::min(s.render_scale, 100) / 100.0 : 1.0) : 1.0;
+		return { s.upscaler ? even(w * k) : whole(w), s.upscaler ? even(h * k) : s.render_scale == 100 ? h : (h + 1) / 2 * 2, 0, 0, -s.tex_sharpness * 32 };
 	}
 
 	void use_size(const Size& z)
@@ -191,6 +194,8 @@ namespace
 		Look l;
 		l.w = z.w;
 		l.h = z.h;
+		l.fullW = z.fullW ? z.fullW : z.w;
+		l.fullH = z.fullH ? z.fullH : z.h;
 		l.hud = view_ratio() > 16.0 / 9 ? (s.hud_edges ? 1 : 2) : 0;
 		l.shadow = shadows[std::clamp(s.shadow_res, 0, 4)] / 720;
 		l.fxaa = s.anti_aliasing == 1 && s.upscaler < 2;
@@ -328,6 +333,7 @@ namespace
 		Look look;
 		Tweaks tweaks;
 		int lodBias = 0, fullW = 0, fullH = 0;
+		bool whole = false;
 		bool operator==(const Wanted&) const = default;
 	};
 
@@ -341,6 +347,7 @@ namespace
 		w.lodBias = z.lodBias;
 		w.fullW = z.fullW;
 		w.fullH = z.fullH;
+		w.whole = s_whole && s.upscale_quality != 4;
 		if (sheikah_dynamic_active())
 		{
 			w.look.w = w.look.h = w.tweaks.scene_w = w.tweaks.scene_h = 0;
@@ -392,20 +399,42 @@ SceneSize scene_texture(int w, int h, int depth, uint32 format, int tile)
 	std::lock_guard lk(s_mtx);
 	if (!s_known)
 		return out;
+	bool hud = false;
 	for (const SizeRule& r : kSizes)
 	{
 		if ((r.depth && r.depth != depth) || (r.tile == kNoTileVideo ? tile == 1 : r.tile && r.tile != tile) ||
 			std::find(r.sizes.begin(), r.sizes.end(), std::pair{ w, h }) == r.sizes.end() || std::find(r.formats.begin(), r.formats.end(), format) == r.formats.end())
 			continue;
 		out.resized = true;
-		out.w = (int)(r.shadow ? w * s_look.shadow + 1e-6 : (s_look.w + 1e-6) / 1280 * w + r.addW);
-		out.h = (int)(r.shadow ? h * s_look.shadow + 1e-6 : (s_look.h + 1e-6) / 720 * h + r.addH);
+		hud |= r.hud;
+		out.w = (int)(r.shadow ? w * s_look.shadow + 1e-6 : ((hud ? s_look.fullW : s_look.w) + 1e-6) / 1280 * w + r.addW);
+		out.h = (int)(r.shadow ? h * s_look.shadow + 1e-6 : ((hud ? s_look.fullH : s_look.h) + 1e-6) / 720 * h + r.addH);
 		if (r.format)
 			out.format = r.format;
+	}
+	if (!out.resized && h == 720 && w > 1504 && depth == 1 && tile == 4 && format == 0x19)
+	{
+		out.resized = true;
+		out.h = s_look.fullH;
+		out.w = (int)std::lround((double)w * out.h / h);
 	}
 	if ((s_look.anisotropy || !s_look.blur) && tile != 1 && std::find(std::begin(kNeverSmoothed), std::end(kNeverSmoothed), format) == std::end(kNeverSmoothed))
 		out.anisotropy = s_look.anisotropy;
 	return out;
+}
+
+void sheikah_target_scale(int w, int h, int toW, int toH, float& x, float& y)
+{
+	x = (float)toW / w;
+	y = (float)toH / h;
+	std::lock_guard lk(s_mtx);
+	const double exactX = s_look.w / 1280.0, exactY = s_look.h / 720.0;
+	auto rounded = [](int from, int to, double scale) { return to > from * scale - 0.01 && to < from * scale + 1; };
+	if (s_known && rounded(w, toW, exactX) && rounded(h, toH, exactY))
+	{
+		x = (float)exactX;
+		y = (float)exactY;
+	}
 }
 
 bool sheikah_color_float(bool isDepth, uint32 format, uint32 width, uint32 height);
@@ -462,6 +491,14 @@ bool scene_next_size(int& w, int& h)
 
 bool scene_due() { return s_due; }
 
+bool scene_whole() { return s_whole; }
+
+void scene_world_back()
+{
+	s_shown = 0;
+	s_whole = false;
+}
+
 size_t scene_apply()
 {
 	const Settings& s = settings();
@@ -482,12 +519,21 @@ void scene_update(bool editing)
 {
 	if (!s_ready)
 		return;
+	constexpr int kPictureTaken = 12;
+	s_shown = g_inventory && settings().upscaler >= 2 ? std::min(s_shown + 1, kPictureTaken) : 0;
+	const bool was = std::exchange(s_whole, s_shown == kPictureTaken), turned = was != s_whole;
 	const Wanted now = wanted_now();
 	const auto time = std::chrono::steady_clock::now();
 	if (now == s_used)
 	{
 		s_waiting = now;
 		s_due = false;
+		return;
+	}
+	if (turned)
+	{
+		s_waiting = now;
+		s_due = true;
 		return;
 	}
 	if (now != s_waiting)

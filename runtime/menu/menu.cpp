@@ -187,10 +187,10 @@ namespace
 		for (int i = 0; i < kPresetCount; i++)
 		{
 			const Preset& p = kPresets[i];
-			const bool dlss = !p.upscaler && s.upscaler == 3 && s.anti_aliasing == 3 && s.render_scale == 100;
+			const bool dlss = !p.upscaler && s.upscaler == 3 && s.anti_aliasing == 3;
 			const bool size = s.anti_aliasing == p.aa && s.upscaler == p.upscaler && (!p.upscaler || s.upscale_quality == p.quality) && s.render_scale == p.scale;
 			if (s.legacy_res < 0 && s.draw_distance == p.dd && s.shadow_res == p.shadow && s.bloom == p.bloom && s.anisotropy == p.af && (size || dlss) && s.depth_of_field == p.dof && s.lens_flare == p.lens &&
-				s.light_shafts == p.extras && s.ambient_occlusion == p.extras && s.local_lights == p.extras && s.tone_mapper == p.extras)
+				s.light_shafts == p.extras && s.ambient_occlusion == p.extras && s.local_lights == p.extras && s.tone_mapper)
 				return i;
 		}
 		return kPresetCount;
@@ -215,7 +215,8 @@ namespace
 		s.depth_of_field = p.dof;
 		s.lens_flare = p.lens;
 		s.async_shaders = true;
-		s.light_shafts = s.ambient_occlusion = s.local_lights = s.tone_mapper = p.extras;
+		s.light_shafts = s.ambient_occlusion = s.local_lights = p.extras;
+		s.tone_mapper = true;
 		if (i == 0)
 			s.sharpening = 80;
 		if (i == kPresetCount - 1)
@@ -388,9 +389,7 @@ namespace
 		percent("menu_speed", Gameplay, h, "Menu Cursor Speed", "Cursor speed on the inventory, map and system screens.", &Settings::menu_speed,
 			{ 70, 80, 90, 100, 125, 150, 175, 200, 250, 300 });
 
-		for (auto& [id, name, help, field] : { std::tuple{ "sharper_text", "HD Text", "Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.", &Settings::sharper_text },
-			std::tuple{ "sharper_menus", "HD Menu Icons", "Redraws menu frames and icons larger and cleaner for big screens.", &Settings::sharper_menus } })
-			choice(id, Gameplay, h, name, help, field, { "Off", "2x", "4x" }, 0, { 0, 2, 4 });
+		choice("sharper_menus", Gameplay, h, "HD Menu Icons", "Redraws menu frames and icons larger and cleaner for big screens.", &Settings::sharper_menus, { "Off", "2x", "4x" }, 0, { 0, 2, 4 });
 
 		static const struct { const char *id, *label, *help; } parts[HUD_COUNT] = {
 			{ "hide_hearts", "Hearts", "The heart row at the top left." },
@@ -1926,6 +1925,8 @@ namespace
 				for (auto& o : s_options)
 					if (o.page == page && o.set && o.id != "preset" && o.id != "color_preset" && o.id != "hdr_preset")
 						o.set(settings(), o.get(defaults()));
+				if (page == Graphics)
+					hardware_recommend(settings());
 				mark_dirty();
 			}
 		}
@@ -2092,6 +2093,19 @@ void menu_game_loads()
 }
 
 void menu_preset(Settings& s, int level) { apply_preset(s, level); }
+
+std::string menu_preset_name(const Settings& s)
+{
+	const int i = current_preset(s);
+	return i < kPresetCount ? kPresets[i].name : "Custom";
+}
+
+void menu_preset_named(Settings& s, const std::string& name)
+{
+	for (int i = 0; i < kPresetCount; i++)
+		if (name == kPresets[i].name)
+			apply_preset(s, i);
+}
 
 void menu_opened(int page)
 {

@@ -6,7 +6,10 @@
 #include <cmath>
 #include <cstring>
 #include <filesystem>
+#include <sstream>
 #include <thread>
+#include <tuple>
+#include <vector>
 
 void menu_preset(Settings& s, int level);
 
@@ -36,6 +39,13 @@ int number_after(const std::string& name, const char* word) {
     return n;
 }
 
+struct Named { const char* in; double power; };
+double named(const std::string& name, std::initializer_list<Named> list) {
+    for (const Named& one : list)
+        if (name.find(one.in) != std::string::npos) return one.power;
+    return 0;
+}
+
 double nvidia_power(int n) {
     if (n < 1000 || n > 9999) return 0;
     const int year = n / 100, kind = n % 100 / 10;
@@ -44,64 +54,108 @@ double nvidia_power(int n) {
     return by_year * by_kind[kind];
 }
 
+double old_nvidia_power(const std::string& name) {
+    if (const int n = number_after(name, "GTX"); n >= 400 && n < 1000) {
+        static const double by_kind[] = {0.05, 0.05, 0.05, 0.05, 0.08, 0.19, 0.25, 0.38, 0.45, 0.54};
+        const double by_year = n >= 900 ? 1.0 : n >= 800 ? 0.9 : n >= 700 ? 0.75 : 0.6;
+        return by_year * by_kind[n % 100 / 10] * (name.find(std::to_string(n) + "M") != std::string::npos ? 0.6 : 1);
+    }
+    if (const int n = number_after(name, "Quadro M")) return 0.06 + n * 0.00005;
+    if (const int n = number_after(name, "Quadro P")) return 0.05 + n * 0.0001;
+    if (const double power = named(name, {{"MX570", 0.26}, {"MX550", 0.18}, {"MX450", 0.17}, {"MX", 0.1}, {"GT ", 0.08}, {"Quadro K", 0.12}, {"T400", 0.14}, {"T500", 0.17}})) return power;
+    const int n = number_after(name, "GeForce");
+    return n >= 100 && n < 1000 && name.find("GTX") == std::string::npos ? 0.07 : 0;
+}
+
 double amd_power(int n) {
     if (n >= 9000 && n < 10000) return n % 100 >= 70 ? 2.1 : 1.2;
     if (n >= 5000 && n < 8000) {
         static const double by_kind[] = {0.2, 0.2, 0.3, 0.35, 0.4, 0.6, 1.0, 1.4, 1.8, 2.5};
         return by_kind[n / 100 % 10] * (n >= 7000 ? 1.0 : n >= 6000 ? 0.85 : 0.7);
     }
-    return n >= 400 && n < 600 ? 0.4 : 0;
+    static const double by_kind[] = {0.08, 0.08, 0.08, 0.08, 0.08, 0.11, 0.23, 0.32, 0.4, 0.42};
+    return n >= 400 && n < 700 ? by_kind[n % 100 / 10] * (n < 500 ? 0.9 : 1) : 0;
 }
 
-double power_of(const Pc& p, bool own_memory) {
+double old_amd_power(const std::string& name) {
+    if (const double power = named(name, {{"Vega M", 0.25}, {"R5 ", 0.05}, {"R7 2", 0.08}, {"R7 3", 0.15}, {"R7 M", 0.07}, {"R9 M", 0.15}, {"R9 27", 0.17}, {"R9 28", 0.24},
+            {"R9 36", 0.15}, {"R9 37", 0.19}, {"R9 38", 0.24}, {"R9 2", 0.36}, {"R9 3", 0.36}, {"HD 79", 0.24}, {"HD ", 0.1}, {"WX 2", 0.09}, {"WX 3", 0.12},
+            {"WX 4", 0.18}, {"WX 5", 0.24}, {"WX 7", 0.35}, {"FirePro", 0.15}})) return power;
+    const int n = number_after(name, "Radeon");
+    return n >= 400 && n < 700 && name.find("Pro") == std::string::npos ? 0.08 : amd_power(n);
+}
+
+bool built_in(const Pc& p) {
+    if (p.maker == kNvidia) return false;
+    if (p.card_gb <= 2.2) return true;
+    if (p.maker == kIntel) return !number_after(p.card, "Arc") && p.card.find("Xe MAX") == std::string::npos;
+    if (p.maker != kAmd || p.card.find("(RADV") != std::string::npos) return false;
+    const int vega = number_after(p.card, "Vega");
+    return (vega > 1 && vega < 12) || named(p.card, {{"Radeon(TM) Graphics", 1}, {"Radeon (TM) Graphics", 1}, {"Radeon Graphics", 1}, {"R2 Graphics", 1}, {"R3 Graphics", 1}, {"R4 Graphics", 1},
+        {"R5 Graphics", 1}, {"R6 Graphics", 1}, {"R7 Graphics", 1}, {" 610M", 1}, {" 660M", 1}, {" 680M", 1}, {" 740M", 1}, {" 760M", 1}, {" 780M", 1}, {" 840M", 1}, {" 860M", 1},
+        {" 880M", 1}, {" 890M", 1}, {"8040S", 1}, {"8050S", 1}, {"8060S", 1}});
+}
+
+double power_of(const Pc& p) {
     const std::string& n = p.card;
+    if (built_in(p)) {
+        const double power = named(n, {{"8060S", 0.8}, {"8050S", 0.8}, {"8040S", 0.4}, {" 890M", 0.33}, {" 880M", 0.3}, {" 860M", 0.27}, {" 840M", 0.17}, {" 780M", 0.3}, {" 760M", 0.2},
+            {" 740M", 0.16}, {" 680M", 0.27}, {" 660M", 0.16}, {"Arc", 0.3}});
+        return power > 0 ? power : 0.12;
+    }
     const bool laptop = n.find("Laptop") != std::string::npos || n.find("Mobile") != std::string::npos;
     double power = 0;
-    if (own_memory && p.maker == kNvidia) power = nvidia_power(n.find("RTX") != std::string::npos ? number_after(n, "RTX") : number_after(n, "GTX"));
-    else if (own_memory && p.maker == kAmd) power = amd_power(number_after(n, "RX"));
-    else if (own_memory && p.maker == kIntel) {
+    if (p.maker == kNvidia) {
+        power = n.find("GTX") != std::string::npos ? nvidia_power(number_after(n, "GTX")) : n.find("GeForce RTX") != std::string::npos ? nvidia_power(number_after(n, "RTX")) : 0;
+        if (power <= 0) power = std::min(old_nvidia_power(n), p.card_gb / 10);
+    } else if (p.maker == kAmd) {
+        power = amd_power(number_after(n, "RX"));
+        if (power <= 0) power = old_amd_power(n);
+    } else if (p.maker == kIntel) {
         const int arc = number_after(n, "Arc");
-        power = arc % 1000 >= 700 ? 0.85 : arc % 1000 >= 500 ? 1.0 : arc ? 0.35 : 0;
+        power = arc % 1000 >= 700 ? 0.85 : arc % 1000 >= 500 ? 1.0 : arc ? 0.35 : 0.13;
     }
     if (power > 0) return laptop ? power * 0.8 : power;
-    if (own_memory) return std::clamp(p.card_gb / 10, 0.1, 1.2);
-    for (const char* quick : {"8060S", "8050S"})
-        if (n.find(quick) != std::string::npos) return 0.8;
-    for (const char* recent : {"890M", "880M", "780M", "760M", "680M", "660M", "Arc"})
-        if (n.find(recent) != std::string::npos) return 0.3;
-    return 0.12;
+    return std::clamp(p.card_gb / 10, 0.1, 1.2);
 }
 
-Pc look() {
+std::vector<Pc> look() {
     Pc p;
     p.threads = (int)std::thread::hardware_concurrency();
     p.ram_gb = (int)std::lround(os::memory_total() / 1073741824.0);
     os::screen(p.width, p.height, p.hz);
-    for (const os::Card& card : os::cards()) {
-        Pc one = p;
-        one.card = card.name;
-        one.maker = card.maker;
-        one.card_gb = card.memory / 1073741824.0;
-        one.rtx = one.card.find("RTX") != std::string::npos;
-        one.power = power_of(one, one.card_gb > 2.2 || one.maker == kNvidia);
-        const std::string& wanted = settings().graphics_card;
-        if (one.card == wanted || (one.power > p.power && (wanted.empty() || p.card != wanted))) p = one;
+    std::vector<Pc> all;
+    if (const char* e = getenv("SHEIKAH_PC")) {
+        std::istringstream parts(e);
+        for (std::string part; std::getline(parts, part, ';');) {
+            Pc one = p;
+            char name[128] = {};
+            if (sscanf(part.c_str(), "%127[^,],%x,%lf,%d,%d,%dx%d,%d", name, &one.maker, &one.card_gb, &one.threads, &one.ram_gb, &one.width, &one.height, &one.hz) < 3) continue;
+            one.card = name;
+            all.push_back(one);
+        }
     }
-    return p;
+    if (all.empty())
+        for (const os::Card& card : os::cards()) {
+            Pc one = p;
+            one.card = card.name;
+            one.maker = card.maker;
+            one.card_gb = card.memory / 1073741824.0;
+            all.push_back(one);
+        }
+    for (Pc& one : all) {
+        one.rtx = one.card.find("RTX") != std::string::npos;
+        one.power = power_of(one);
+    }
+    if (all.empty()) all.push_back(p);
+    return all;
 }
 
 const Pc& pc() {
     static const Pc p = [] {
-        Pc found = look();
-        if (const char* e = getenv("SHEIKAH_PC")) {
-            char name[128] = {};
-            if (sscanf(e, "%127[^,],%x,%lf,%d,%d,%dx%d,%d", name, &found.maker, &found.card_gb, &found.threads, &found.ram_gb, &found.width, &found.height, &found.hz) >= 3) {
-                found.card = name;
-                found.rtx = found.card.find("RTX") != std::string::npos;
-                found.power = power_of(found, found.card_gb > 2.2 || found.maker == kNvidia);
-            }
-        }
-        return found;
+        const auto rank = [](const Pc& one) { return std::tuple(one.card == settings().graphics_card, !built_in(one), one.card_gb, one.power); };
+        const std::vector<Pc> all = look();
+        return *std::max_element(all.begin(), all.end(), [&](const Pc& a, const Pc& b) { return rank(a) < rank(b); });
     }();
     return p;
 }

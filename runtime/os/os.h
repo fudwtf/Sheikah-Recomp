@@ -49,6 +49,28 @@ void lower_priority(int steps);
 void start_thread(void (*fn)(void*), void* user);
 unsigned long thread_id();
 
+class Bell {
+public:
+    Bell();
+    void ring() {
+        std::atomic_thread_fence(std::memory_order_seq_cst);
+        if (m_waits.load(std::memory_order_relaxed) && m_waits.exchange(0)) sound();
+    }
+    template <class F>
+    void wait(uint64_t ns, F ready) {
+        m_waits.store(1);
+        if (!ready()) rest(ns);
+        m_waits.store(0, std::memory_order_relaxed);
+    }
+
+private:
+    void sound();
+    void rest(uint64_t ns);
+    std::atomic<uint32_t> m_waits{0};
+    void* m_event = nullptr;
+    void* m_timer = nullptr;
+};
+
 std::filesystem::path program();
 std::filesystem::path outer_program();
 std::filesystem::path beside(std::string_view name);

@@ -70,7 +70,7 @@ struct Settings {
     bool auto_continue = false;
     int text_speed = 0;
     int text_size = 100;
-    int sharper_text = 0, sharper_menus = 0;
+    int sharper_menus = 0;
     bool equip_sets = false;
     bool keep_crouch = false;
     bool map_rate = false;
@@ -246,7 +246,7 @@ FreeInput input_free_mouse();
 void input_tilt_mouse(float& x, float& y);
 bool input_has_gyro();
 std::string sheikah_motion_status();
-extern std::atomic<bool> g_cutscene, g_map_framed, g_in_dungeon, g_motion_aiming, g_game_menu, g_wheel_zooms, g_tilt_device;
+extern std::atomic<bool> g_cutscene, g_map_framed, g_in_dungeon, g_motion_aiming, g_game_menu, g_inventory, g_wheel_zooms, g_tilt_device;
 bool problem_report(std::string& said);
 
 std::filesystem::path saves_folder();

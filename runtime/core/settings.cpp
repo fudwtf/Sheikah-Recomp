@@ -12,6 +12,9 @@
 
 std::atomic<bool> g_settings_dirty{false};
 
+std::string menu_preset_name(const Settings& s);
+void menu_preset_named(Settings& s, const std::string& name);
+
 namespace {
 Settings g_settings;
 std::mutex g_save_mtx;
@@ -102,7 +105,6 @@ const IntKey kInts[] = {
     {"start_background", &Settings::start_picture, 0, 2},
     {"text_size", &Settings::text_size, 85, 150},
     {"menu_speed", &Settings::menu_speed, 70, 300},
-    {"sharper_text", &Settings::sharper_text, 0, 4},
     {"sharper_menus", &Settings::sharper_menus, 0, 4},
     {"day_length", &Settings::day_length, 24, 96},
     {"rain_frequency", &Settings::rain_frequency, 0, 4},
@@ -308,6 +310,15 @@ bool apply_table(Settings& s, const std::string& k, const std::string& v) {
         if (k == e.key) { s.*e.at = parse_bool(v); return true; }
     return apply_old(s, k, v);
 }
+
+bool is_default(const std::string& k, const std::string& v) {
+    static const Settings plain;
+    for (auto& e : kInts)
+        if (k == e.key) return parse_int(v, plain.*e.at) == plain.*e.at;
+    for (auto& e : kBools)
+        if (k == e.key) return parse_bool(v) == plain.*e.at;
+    return k == "gfx.draw_distance" && parse_int(v, 1) == plain.draw_distance;
+}
 }
 
 const char* pad_button_name(int b) { return b >= 0 && b < PB_COUNT ? kButtons[b].name : "?"; }
@@ -481,6 +492,9 @@ void settings_apply(Settings& s, const std::string& key, const std::string& v) {
                 s.keys[i][1] = comma == std::string::npos ? kUnbound : parse_int(v.substr(comma + 1), kUnbound);
             }
         }
+    } else if (k == "gfx.preset") {
+        if (v == "Automatic") hardware_recommend(s);
+        else menu_preset_named(s, v);
     } else if (k == "gfx.draw_distance") s.draw_distance = std::clamp(parse_int(v, 1), 0, 4);
     else if (k == "gfx.contact_shadows") s.contact_shadows = parse_int(v, 0) == 1 ? 100 : std::clamp(parse_int(v, 0), 0, 100);
     else if (k == "gfx.lut") s.color_lut = v;
@@ -507,26 +521,34 @@ void settings_load() {
     s.reset_input_defaults();
     std::ifstream f(g_cfg.user_root / "settings.ini");
     std::string line;
-    bool icons = false, acts = false, picture = false, own = false;
+    bool icons = false, acts = false, toned = false, picture = false, own = false;
+    std::string preset, preset_saved;
     std::vector<std::pair<std::string, std::string>> chosen;
     while (std::getline(f, line)) {
         auto eq = line.find('=');
         if (eq == std::string::npos || line[0] == '#' || line[0] == ';') continue;
         std::string k = line.substr(0, eq), v = line.substr(eq + 1);
         v.erase(v.find_last_not_of(" \r") + 1);
+        if (k == "gfx.preset" || k == "gfx.preset_saved") { (k == "gfx.preset" ? preset : preset_saved) = v; continue; }
         icons |= k == "button_icons";
         acts |= k == "act_bindings";
+        toned |= k == "tone_checked";
         picture |= k.rfind("gfx.", 0) == 0;
         own |= k.rfind("key.", 0) == 0;
         settings_apply(s, k, v);
         chosen.emplace_back(std::move(k), std::move(v));
     }
     const bool outside = !own && !os::launcher_data().empty();
+    if (preset.empty() && !preset_saved.empty()) preset = "Automatic";
+    const bool preset_picked = !preset.empty() && preset != preset_saved;
     const auto recommend = [&] {
         hardware_recommend(s);
-        if (outside)
-            for (auto& [k, v] : chosen)
-                if (k.rfind("gfx.", 0) == 0) settings_apply(s, k, v);
+        if (preset_picked) menu_preset_named(s, preset);
+        if (!outside) return;
+        const int scale = s.render_scale;
+        for (auto& [k, v] : chosen)
+            if (k.rfind("gfx.", 0) == 0 && !is_default(k, v)) settings_apply(s, k, v);
+        if (s.render_scale < 100) s.render_scale = std::min(s.render_scale, scale);
     };
     if (std::exchange(g_by_letter, false)) {
         std::swap(s.pad[PB_A], s.pad[PB_B]);
@@ -536,6 +558,7 @@ void settings_load() {
     else if (!icons && getenv("RECOMPLAUNCHER_PAD")) s.button_icons = 6;
     if (!acts)
         for (int id = 0; id < kActions; id++) s.follow_button(id);
+    if (!toned && !s.light_shafts && !s.ambient_occlusion && !s.local_lights && s.bloom == 0) s.tone_mapper = true;
     if (platform_handheld()) {
         if (!s.handheld_setup) {
             s.handheld_setup = true;
@@ -545,14 +568,17 @@ void settings_load() {
             s.fps_limit = 60;
             s.fov = 80;
             s.hud_edges = true;
-            s.sharper_text = s.sharper_menus = 4;
+            s.sharper_menus = 4;
             logf("settings: this is a PC handheld, its own settings are used the first time");
-        }
+        } else if (preset_picked) settings_apply(s, "gfx.preset", preset);
         if (s.fps_limit <= 0) s.fps_limit = 60;
     } else if (!picture || outside) {
         recommend();
         g_first_setup = true;
         logf("settings: first start, %s", hardware_summary().c_str());
+    } else if (preset_picked) {
+        settings_apply(s, "gfx.preset", preset);
+        logf("settings: the graphics preset %s was picked outside the game", preset.c_str());
     }
 }
 
@@ -577,11 +603,12 @@ std::string settings_text() {
     static const Settings plain = [] { Settings d; d.reset_input_defaults(); return d; }();
     for (int i = 0; i < MK_COUNT; i++)
         if (s.stick_pads[i] != plain.stick_pads[i]) o << "stipad." << kStickKeyNames[i] << "=" << s.stick_pads[i] << "\n";
-    o << "act_bindings=1\n";
+    o << "act_bindings=1\ntone_checked=1\n";
     for (int i = 0; i < kActions; i++)
         if (s.act_keys[i] != plain.act_keys[i] || s.act_pads[i] != plain.act_pads[i])
             o << "act." << i << "=" << s.act_keys[i][0] << "," << s.act_keys[i][1] << "," << s.act_pads[i][0] << "," << s.act_pads[i][1] << "\n";
     for (int i = 0; i < MK_COUNT; i++) o << "stick." << kStickKeyNames[i] << "=" << s.stick_keys[i] << "\n";
+    o << "gfx.preset=" << menu_preset_name(s) << "\ngfx.preset_saved=" << menu_preset_name(s) << "\n";
     if (s.legacy_res >= 0) o << "gfx.resolution=" << s.legacy_res << "\n";
     o << "gfx.draw_distance=" << s.draw_distance << "\ngfx.contact_shadows=" << s.contact_shadows << "\ngfx.lut=" << s.color_lut << "\n";
     for (auto& e : kInts)

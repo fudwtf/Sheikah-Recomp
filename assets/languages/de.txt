@@ -446,8 +446,6 @@ Dynamic HUD	Dynamisches HUD
 Fades the HUD away while you roam and brings it back for # seconds after a hit.	Blendet das HUD beim Erkunden aus und nach einem Treffer # Sekunden ein.
 Menu Cursor Speed	Cursortempo
 Cursor speed on the inventory, map and system screens.	Cursortempo in Inventar, Karte und System.
-HD Text	HD-Text
-Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Zeichnet Buchstaben größer und sauberer. Etwas anders als das Original.
 HD Menu Icons	HD-Menüsymbole
 Redraws menu frames and icons larger and cleaner for big screens.	Zeichnet Rahmen und Symbole größer und sauberer.
 HUD Elements	HUD-Elemente
@@ -964,6 +962,8 @@ Steam's shortcut list could not be written.	Die Steam-Liste konnte nicht geschri
 Steam's shortcut list could not be replaced.	Die Steam-Liste konnte nicht ersetzt werden.
 Added. Start Steam to see it in your library.	Hinzugefügt. Starte Steam, dann steht es in deiner Bibliothek.
 Picture settings chosen for this PC: {a} Change them with F#.	Bildeinstellungen für diesen PC gewählt: {a} Mit F# änderbar.
+The frame rate is low. F#, Graphics Preset: Low raises it.	Die Bildrate ist niedrig. F#, Grafikvorgabe: Niedrig erhöht sie.
+The frame rate is low. F#, Ray Tracing: Off raises it.	Die Bildrate ist niedrig. F#, Raytracing: Aus erhöht sie.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} bei bis zu # FPS, für {b} und einen Bildschirm mit #x#.
 {a} with DLAA	{a} mit DLAA
 {a} with DLSS	{a} mit DLSS

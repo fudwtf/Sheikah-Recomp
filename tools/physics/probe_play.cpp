@@ -221,7 +221,13 @@ void run_trials(PPCContext& ctx) {
         return;
     }
     if (at < 0) return;
-    if (!act && at < probe_frame_step() * 1.5) probe_out("T %s", now.name.c_str());
+    static Clock::time_point real;
+    static double game = 0;
+    if (!act && at < probe_frame_step() * 1.5) {
+        probe_out("T %s", now.name.c_str());
+        real = Clock::now();
+        game = t;
+    }
     probe_out("L %s %.5f %.5f %.4f %.4f %.4f %.4f", now.name.c_str(), at, probe_frame_step(), s.x, s.y, s.z, s.stamina);
     const FreeCamera eye = play_camera();
     probe_out("C %s %.5f %.4f %.4f", now.name.c_str(), at, eye.yaw, eye.pitch);
@@ -251,7 +257,7 @@ void run_trials(PPCContext& ctx) {
             logf("probe: %s %s", actor, make_actor(ctx, actor, {(float)s.x + v.x, (float)s.y + v.y, (float)s.z + v.z}) ? "made" : "refused");
         else logf("probe: %s -> %s", what.c_str(), console_run(what).substr(0, 80).c_str());
     }
-    if (at > now.launch.seconds) { console_run("release all"); probe_shots(""); probe_watch("", {}, 0); probe_out("E %s time", now.name.c_str()); done(0.6); }
+    if (at > now.launch.seconds) { console_run("release all"); probe_shots(""); probe_watch("", {}, 0); probe_out("E %s time %.4f %.4f", now.name.c_str(), std::chrono::duration<double>(Clock::now() - real).count(), t - game); done(0.6); }
 }
 }
 

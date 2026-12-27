@@ -446,8 +446,6 @@ Dynamic HUD	Dynamische HUD
 Fades the HUD away while you roam and brings it back for # seconds after a hit.	Verbergt de HUD tijdens het verkennen en toont hem # seconden na een klap.
 Menu Cursor Speed	Cursorsnelheid
 Cursor speed on the inventory, map and system screens.	Cursorsnelheid in inventaris, kaart en systeem.
-HD Text	HD-tekst
-Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Tekent letters groter en schoner. Iets anders dan het origineel.
 HD Menu Icons	HD-menupictogrammen
 Redraws menu frames and icons larger and cleaner for big screens.	Tekent kaders en pictogrammen groter en schoner.
 HUD Elements	HUD-onderdelen
@@ -964,6 +962,8 @@ Steam's shortcut list could not be written.	De snelkoppelingenlijst van Steam ko
 Steam's shortcut list could not be replaced.	De snelkoppelingenlijst van Steam kon niet worden vervangen.
 Added. Start Steam to see it in your library.	Toegevoegd. Start Steam om het in je bibliotheek te zien.
 Picture settings chosen for this PC: {a} Change them with F#.	Beeldinstellingen gekozen voor deze pc: {a} Te wijzigen met F#.
+The frame rate is low. F#, Graphics Preset: Low raises it.	De FPS is laag. F#, Grafische voorinstelling: Laag verhoogt die.
+The frame rate is low. F#, Ray Tracing: Off raises it.	De FPS is laag. F#, Raytracing: Uit verhoogt die.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} tot # FPS, voor {b} en een scherm van #x#.
 {a} with DLAA	{a} met DLAA
 {a} with DLSS	{a} met DLSS

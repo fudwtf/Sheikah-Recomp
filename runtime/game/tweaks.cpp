@@ -39,7 +39,7 @@ void number(uint32_t at, float value, bool on = true) {
     if (rdf32(at) != want) wrf32(at, want);
 }
 
-constexpr float kTicksPerSecond = 62156250, kSlowest = 20;
+constexpr float kTicksPerSecond = 62156250, kSlowest = 10, kPause = kTicksPerSecond / 4;
 constexpr int kFrames = 8;
 
 struct Pace {
@@ -52,6 +52,7 @@ struct Pace {
 double g_clock30 = 0;
 float g_recent[kFrames];
 int g_recent_at = 0;
+float g_owed = 0;
 float g_stick_speed = 1;
 float g_scene_limit = 0;
 uint32_t g_scene_id = 0;
@@ -70,14 +71,31 @@ void set_pace(float fps) {
     g_pace.frame++;
 }
 
+void add_frame(float ticks) {
+    if (ticks > kPause) {
+        float sorted[kFrames];
+        std::copy(std::begin(g_recent), std::end(g_recent), sorted);
+        std::nth_element(std::begin(sorted), sorted + kFrames / 2, std::end(sorted));
+        ticks = sorted[kFrames / 2];
+    }
+    g_recent[g_recent_at] = ticks;
+    g_recent_at = (g_recent_at + 1) % kFrames;
+}
+
 float frame_ticks() {
+    constexpr float kMostOwed = kTicksPerSecond / 4, kMostPaid = 0.25f;
     float sorted[kFrames], sum = 0, last = 0;
     std::copy(std::begin(g_recent), std::end(g_recent), sorted);
     std::sort(std::begin(sorted), std::end(sorted));
-    sorted[kFrames - 1] = std::min(sorted[kFrames - 1], sorted[kFrames - 2] * 2);
+    const float cut = std::max(sorted[kFrames - 1] - sorted[kFrames - 2] * 2, 0.0f);
+    sorted[kFrames - 1] -= cut;
     for (float t : sorted) sum += t;
     for (int i = 1; i <= 3; i++) last = std::max(last, g_recent[(g_recent_at + kFrames - i) % kFrames]);
-    return std::min(sum / kFrames, last * 1.5f);
+    const float calm = std::min(sum / kFrames, last * 1.5f);
+    g_owed = std::min(g_owed + sum / kFrames - calm + cut / kFrames, kMostOwed);
+    const float paid = calm * std::min(g_owed / kMostOwed, kMostPaid);
+    g_owed -= paid;
+    return calm + paid;
 }
 
 bool on_frame(PPCContext& ctx) {
@@ -93,14 +111,15 @@ bool on_frame(PPCContext& ctx) {
     hle_call("gx2", "GX2SetSwapInterval", {0});
     const float ticks = (float)(int32_t)ctx.r[12];
     if (g_scene_limit != 0) {
-        const float spare = std::max(0.0f, kTicksPerSecond / g_scene_limit - ticks);
-        hle_call("coreinit", "OSSleepTicks", {0, (uint32_t)spare});
-        set_pace(g_scene_limit);
+        const float whole = kTicksPerSecond / g_scene_limit;
+        hle_call("coreinit", "OSSleepTicks", {0, (uint32_t)std::max(0.0f, whole - ticks)});
+        add_frame(std::max(whole, ticks));
+        const float passed = frame_ticks();
+        set_pace(passed > whole * 1.05f ? kTicksPerSecond / passed : g_scene_limit);
         return false;
     }
     if (ticks <= 0) return false;
-    g_recent[g_recent_at] = ticks;
-    g_recent_at = (g_recent_at + 1) % kFrames;
+    add_frame(ticks);
     set_pace(kTicksPerSecond / frame_ticks());
     return false;
 }
@@ -587,7 +606,7 @@ void keep_slow_things(uint32_t world) {
         const float now = rdf32(at);
         if (now != shares[i].made) shares[i].given = now;
         if (!(shares[i].given > 0.5f && shares[i].given < 1)) continue;
-        shares[i].made = std::pow(shares[i].given, std::clamp(g_pace.over1, 0.01f, 2.0f));
+        shares[i].made = std::pow(shares[i].given, std::clamp(g_pace.over1, 0.01f, 30 / kSlowest));
         wrf32(at, shares[i].made);
     }
 }
@@ -607,10 +626,13 @@ bool on_world_rested(PPCContext& ctx) {
     return false;
 }
 
+constexpr uint32_t kSoftBounce = 0x1040A320;
+
 bool on_world_step(PPCContext& ctx) {
     set(ctx, 1, rdf32(ctx.r[31] + 0x44));
     std::lock_guard lk(g_fall_lock);
     count_rest(ctx.r[31], rdf32(ctx.r[31] + 0x44));
+    wrf32(kSoftBounce, rdf32(ctx.r[31] + 0x44) < 0.0325f ? 0 : 0.3f);
     add_falls();
     return false;
 }
@@ -693,7 +715,7 @@ void drop_more(PPCContext& ctx) {
     const uint32_t body = ctx.r[18], kind = rd8(body + 8), speed = body + 0xD0;
     const double step = rdf32(ctx.r[25] + 8), part = step / whole;
     t_drop.at = 0;
-    if (kind == 4 || kind == 7 || step <= 0 || step == (float)whole || part > 2) return;
+    if (kind == 4 || kind == 7 || step <= 0 || step == (float)whole || part > 4) return;
     const double drag = wide(rd16(body + 0xB4)), pull = wide(rd16(body + 0x11E)) * wide(rd16(body + 0xB8)), slowed = 1 - drag * step, kept = 1 - drag * whole;
     if (drag < 0 || kept <= 0) return;
     const double kept_part = std::pow(kept, part), lost = 1 - kept;
@@ -835,6 +857,7 @@ bool on_object_fade(PPCContext& ctx) {
 
 bool on_tree_sight(PPCContext& ctx) { set(ctx, 12, g_now.trees); return false; }
 bool on_view_angle(PPCContext& ctx) { set(ctx, 1, rdf32(ctx.r[31] + 0x68) * g_now.fov); return false; }
+bool on_mark_view_angle(PPCContext& ctx) { set(ctx, 3, rdf32(ctx.r[30] + 0x68) * g_now.fov); return false; }
 bool on_wear(PPCContext& ctx) { set(ctx, 31, get(ctx, 1) * g_now.wear); return false; }
 
 bool on_draw_speed(PPCContext& ctx) { set(ctx, 0, g_now.arrow_speed); return false; }
@@ -919,6 +942,8 @@ struct Placed {
 };
 constexpr std::array<uint32_t, 4> kPaneParts = {0x1C, 0x34, 0x38, 0x3C};
 constexpr uint32_t kPaneFlags = 0x44, kPaneMoved = 0x10;
+constexpr float kMapWide = 1500;
+constexpr uint32_t kMapView = 0x1052BC4C;
 std::mutex g_placed_lock;
 std::unordered_map<uint32_t, Placed> g_placed;
 std::unordered_map<uint32_t, std::array<float, 2>> g_strips;
@@ -957,6 +982,13 @@ void place(uint32_t size, uint32_t pane, const PaneRule& rule) {
 }
 
 void place_map() {
+    const float half = !g_map_small && g_shape.hud ? 640 * g_shape.wide : 640;
+    if (rdf32(kMapView)) wrf32(kMapView, 2 * half);
+    number(0x10219A74, half + 100);
+    number(0x10219A78, !g_map_small && g_shape.ratio < 1.77f ? 335 : 460);
+    number(0x10221740, half);
+    number(0x10221750, 150 - half);
+    number(0x10221754, half - 150);
     if (g_map_pane) wrf32(g_map_pane + kPaneParts[0], g_shape.hud == 1 && g_map_small ? g_shape.side : 0);
 }
 
@@ -1037,7 +1069,14 @@ bool on_pane_moving(PPCContext& ctx) {
         const bool gauge = !strcmp(name, "Pa_TempMeter_00") || !strcmp(name, "Pa_SoundGauge_00") || !strcmp(name, "Pa_Sensor_00");
         if (gauge && !strcmp(above, "N_All_00")) set(ctx, 1, v = (v - 392) * g_shape.narrow + 392);
     }
-    wrf32(ctx.r[7] + ctx.r[29], v);
+    const uint32_t to = ctx.r[7] + ctx.r[29];
+    if (v == kMapWide && to == pane + kPaneParts[3] && g_shape.hud) {
+        char name[kNameLength + 1];
+        copy_name(name, pane + 0x80, 0);
+        for (const char* wide : {"N_Cut_00", "N_Cut_01", "N_Capture_00", "P_MapCapture_00", "N_IconArea_00", "W_Shadow_00"})
+            if (!strcmp(name, wide)) set(ctx, 1, v *= g_shape.wide);
+    }
+    wrf32(to, v);
     return false;
 }
 
@@ -1048,14 +1087,30 @@ bool on_map_place(PPCContext& ctx) {
     return false;
 }
 
+constexpr uint32_t kFollowPane = 0x04000000;
+
 bool on_pane_view(PPCContext& ctx) {
-    wr32(ctx.r[4] + 0x10, ctx.r[0]);
+    const bool loose = !strncmp((const char*)g_mem + rd32(ctx.r[31] + 0x18), "P_IconSeekMainR_01", 28);
+    wr32(ctx.r[4] + 0x10, ctx.r[0] | (loose ? kFollowPane : 0));
     if (!g_part_weather) return false;
     std::lock_guard lock(g_placed_lock);
     const uint32_t at = ctx.r[4] + 8;
     auto& [own, made] = g_strips[at];
     own = made = rdf32(at);
     if (g_shape.hud) wrf32(at, made = g_shape.narrow);
+    return false;
+}
+
+bool on_flat_effects(PPCContext& ctx) {
+    const uint32_t view = ctx.r[31] = ctx.r[4], shown = view + 0x80;
+    if (g_shape.hud && rdf32(view + 0x40) == 2.0f / 1280 && rdf32(view + 0x54) == 2.0f / 720 && rdf32(shown) == 2.0f / 1280) scale(shown, g_shape.narrow);
+    return false;
+}
+
+bool on_flat_emitter(PPCContext& ctx) {
+    ctx.r[9] = rd32(ctx.r[31] + 0x2C);
+    const uint32_t at = ctx.r[4] + 0x40;
+    if (g_shape.hud && rdf32(at + 0x2C) == -1000 && std::fabs(rdf32(at + 0xC)) <= 700 && std::fabs(rdf32(at + 0x1C)) <= 400) scale(at + 0xC, g_shape.wide);
     return false;
 }
 
@@ -1074,6 +1129,8 @@ void set_shape(const Tweaks& t) {
     site(0x03C46298, t.hud ? on_pane_moving : nullptr);
     site(0x02F60204, on_map_place);
     site(0x03C56CD0, on_pane_view);
+    site(0x03B66EA0, on_flat_effects);
+    site(0x03B6BA2C, on_flat_emitter);
     if (moved && g_started) place_again();
 }
 
@@ -1400,6 +1457,7 @@ void set_options(const Tweaks& t) {
     site(0x033CB550, sight ? on_tree_sight : nullptr);
     number(0x1030A774, t.grass, sight);
     site(0x0386CFE8, t.fov != 1 ? on_view_angle : nullptr);
+    site(0x0318FEB8, t.fov != 1 ? on_mark_view_angle : nullptr);
     site(0x024ACBF4, t.wear != 1 ? on_wear : nullptr);
     word(0x029E949C, t.amiibo ? 0x7D7D5B78 : 0);
     word(0x02EB6758, t.arrows ? kNop : 0);

@@ -13,6 +13,7 @@
 #include "vendor.h"
 #include "gen.h"
 #include "dynamic.h"
+#include "scene.h"
 #include "core/bridge.h"
 
 #include <algorithm>
@@ -158,8 +159,6 @@ void main()
 		}
 	vec3 mu = m1 / 9.0;
 	vec3 sig = sqrt(max(m2 / 9.0 - mu * mu, vec3(0.0)));
-	lo = max(lo, mu - 1.25 * sig);
-	hi = min(hi, mu + 1.25 * sig);
 
 	vec2 uvu = (vec2(dp) + 0.5 - pc.jit.xy) * pc.inSize.zw;
 	vec4 clip = pc.reproj * vec4(uvu.x * 2.0 - 1.0, 1.0 - uvu.y * 2.0, dmin * 2.0 - 1.0, 1.0);
@@ -207,7 +206,14 @@ void main()
 	}
 	vec2 huv = uv + vel;
 
-	float a = max(pc.jit.z, doubt);
+	float calm = 0.0;
+#if UPSCALE == 0 && MOTION == 0
+	calm = clamp(1.0 - length(vel * pc.outSize.xy) * 2.0, 0.0, 1.0) * smoothstep(20.0, 80.0, z);
+#endif
+	float reach = mix(1.25, 3.0, calm);
+	lo = max(lo, mu - reach * sig);
+	hi = min(hi, mu + reach * sig);
+	float a = max(pc.jit.z * mix(1.0, 1.5 * exp(-dot(pc.jit.xy, pc.jit.xy) * 6.0), calm), doubt);
 	vec3 cy = toY(cur.rgb);
 #if UPSCALE == 1
 	cy = clamp(sum / max(wsum, 1e-4), lo, hi);
@@ -754,14 +760,18 @@ void sheikah_final_picture(LatteTexture* tex)
 	sheikah_texture_renew(tex);
 }
 
+void LatteTexture_GatherTextureRelations(LatteTexture* texture);
+
 bool sheikah_keep_picture(LatteTexture* tex)
 {
 	if (tex->isDepth || !tex->isUpdatedOnGPU || tex->mipLevels != 1 || tex->depth != 1 || Latte::IsCompressedFormat(tex->format) || (uint32)tex->format & 0x100)
 		return false;
 	LatteTexture* const now = LatteTexture_CreateTexture(tex->dim, tex->physAddress, tex->physMipAddress, tex->format, tex->width, tex->height, tex->depth, tex->pitch, tex->mipLevels, tex->swizzle, tex->tileMode, tex->isDepth)->baseTexture;
 	VulkanRenderer::GetInstance()->texture_stretch(tex, now);
+	const uint64 drawn = tex->sliceMipInfo[0].lastDynamicUpdate;
 	LatteTexture_Delete(tex);
-	LatteTexture_TrackTextureGPUWrite(now, 0, 0, LatteTexture_getNextUpdateEventCounter());
+	LatteTexture_GatherTextureRelations(now);
+	LatteTexture_TrackTextureGPUWrite(now, 0, 0, drawn);
 	return true;
 }
 
@@ -888,6 +898,13 @@ bool sheikah_taa_resolve(VkCommandBuffer cmd, LatteTextureView* color, LatteText
 	auto* ctex = static_cast<LatteTextureVk*>(scene->baseTexture);
 	auto* dtex = static_cast<LatteTextureVk*>(best->depthView->baseTexture);
 	const VkFormat outFormat = rtex->GetFormat();
+	if (g_sheikahTAA && scene_whole() && s.inW && w != s.inW)
+	{
+		s.viewValid = false;
+		s.histValid = false;
+		reset_frame();
+		return false;
+	}
 	if (g_sheikahTAA && (w != s.inW || h != s.inH || outW != s.width || outH != s.height || outFormat != s.outFormat ||
 		s.vendor != (sheikah_vendor_ready() ? g_sheikahVendor : 0) || (s.vendor == kVendorDlss && sheikah_dlss_stale())))
 	{

@@ -63,7 +63,7 @@ Part g_parts[] = {
     {12, "RootPane", 0, 0, -1, HUD_PROMPTS},
 };
 
-struct Held { uint32_t pane; float x, y, sx, sy, wx, wy, wsx, wsy; };
+struct Held { uint32_t pane, name; float x, y, sx, sy, wx, wy, wsx, wsy; };
 std::vector<Held> g_held;
 
 Held& hold(uint32_t pane) {
@@ -76,7 +76,7 @@ Held& hold(uint32_t pane) {
             if (sy != h.wsy) h.sy = h.wsy = sy;
             return h;
         }
-    g_held.push_back({pane, x, y, sx, sy, x, y, sx, sy});
+    g_held.push_back({pane, rd32(pane + kPaneName), x, y, sx, sy, x, y, sx, sy});
     return g_held.back();
 }
 
@@ -90,16 +90,32 @@ void put(Held& h, float x, float y, float sx, float sy) {
     wr8(h.pane + kPaneFlags, rd8(h.pane + kPaneFlags) | 0x10);
 }
 
-struct Frame { float shape, right, top; bool tall, edges; };
+struct Frame {
+    float shape = 1, right = 640, top = 360;
+    bool tall = false, edges = false;
+    bool operator==(const Frame&) const = default;
+};
 
 std::atomic<float> g_window{1};
 std::atomic<bool> g_squashed{false}, g_scope{false};
+Frame g_frame;
 
-Frame frame() {
+Frame wanted_frame() {
     const Settings& s = settings();
     const float shape = g_window;
     const bool tall = shape < 1, edges = s.hud_edges && !(tall && g_scope);
     return {tall ? shape : 1.0f, shape > 1 && edges ? 640 * shape : 640.0f, tall && !edges ? 360 * shape : 360.0f, tall, edges};
+}
+
+const Frame& frame() { return g_frame; }
+
+void let_go() {
+    for (Held& h : g_held)
+        if (rd32(h.pane + kPaneName) == h.name) {
+            hold(h.pane);
+            put(h, h.x, h.y, h.sx, h.sy);
+        }
+    g_held.clear();
 }
 
 void place(uint32_t pane, int ax, int ay, float k, float squash = 1) {
@@ -137,7 +153,16 @@ void fill_upwards(uint32_t pane) {
     if (height > 0) put(h, h.x, top, h.sx, (top - h.y) / height + h.sy);
 }
 
-bool fits_scope() { return frame().shape >= 0.74f; }
+bool fits_scope(const Frame& f) { return f.shape >= 0.74f; }
+
+void darken_edges(uint32_t pane) {
+    constexpr float kHeight = 758, kFrame = 107, kTop = 253;
+    if (!pane) return;
+    Held& h = hold(pane);
+    const float shape = frame().shape, thick = (360 - kTop * shape) / kFrame;
+    wrf32(pane + kPaneSize + 4, (kHeight - 2 * kFrame) * shape / thick + 2 * kFrame);
+    put(h, h.x, h.y * shape, h.sx, h.sy * thick);
+}
 
 bool scope_open() {
     const uint32_t root = screen_open(37) ? screen_root(37) : 0, scope = root ? find_pane(root, "Pa_CameraPointer_00", 2) : 0, view = scope ? find_pane(scope, "N_InOut_00", 1) : 0;
@@ -176,7 +201,12 @@ void tall_layout(uint32_t layout, uint32_t root) {
         return std::any_of(names.begin(), names.end(), [&](const char* n) { return pane_is(pane, n); });
     };
     switch (id) {
-    case 0: case 29: case 30: case 69: case 94: case 95: return;
+    case 0: case 30: case 69: case 94: case 95: return;
+    case 29:
+        for (const char* line : {"W_Line_00", "W_Line_02"})
+            if (const uint32_t pane = find_pane(root, line, 3)) place(pane, 0, 0, 1, squash);
+        darken_edges(find_pane(root, "W_BlackBG_00", 3));
+        return;
     case 2:
         each_child(root, [&](uint32_t c) {
             if (!is_any(c, {"N_EnemyMark_00", "N_EnemyGauge_00"})) squash_unless_part(c, Own, 0);
@@ -200,24 +230,27 @@ void tall_layout(uint32_t layout, uint32_t root) {
         return;
     case 37:
         if (!edges) {
-            if (const uint32_t scope = fits_scope() ? find_pane(root, "Pa_CameraPointer_00", 2) : 0) place(scope, 0, 0, 1 / squash);
+            if (const uint32_t scope = fits_scope(frame()) ? find_pane(root, "Pa_CameraPointer_00", 2) : 0) place(scope, 0, 0, 1 / squash);
             break;
         }
         each_child(root, [&](uint32_t all) {
             each_child(all, [&](uint32_t c) {
-                if (fits_scope() && pane_is(c, "Pa_CameraPointer_00")) return cover(c, 0);
+                if (fits_scope(frame()) && pane_is(c, "Pa_CameraPointer_00")) return cover(c, 0);
                 const float y = hold(c).y;
-                const bool low = y < -100 || is_any(c, {"Pa_Weather_00", "Pa_LocationName_00", "Pa_LocationNameS_00"});
+                const bool low = y < -100 || is_any(c, {"Pa_Weather_00", "Pa_LocationNameS_00"});
                 squash_unless_part(c, 0, low ? -1 : y > 10 || pane_is(c, "N_State_00") ? 1 : 0);
             });
         });
         return;
-    case 24: case 25: case 26: case 27: case 28: case 42:
+    case 24: case 25: case 26: case 27: case 28: case 42: case 84:
         if (!edges || g_menu) break;
         place(root, 0, -1, 1, squash);
         return;
     case 45:
-        each_child(root, [&](uint32_t c) { if (is_any(c, {"N_All_00", "N_CaptureText_00", "N_CaptureTextBlur_00"})) place(c, 0, 0, 1, squash); });
+        each_child(root, [&](uint32_t c) {
+            if (edges && pane_is(c, "N_All_00")) each_child(c, [&](uint32_t part) { squash_unless_part(part, 0, 0); });
+            else if (is_any(c, {"N_All_00", "N_CaptureText_00", "N_CaptureTextBlur_00"})) place(c, 0, 0, 1, squash);
+        });
         return;
     case 78:
         each_child(root, [&](uint32_t c) { if (!is_any(c, {"N_InOut_00", "N_InOutDemo_00"})) place(c, 0, 0, 1, squash); });
@@ -236,6 +269,10 @@ void tall_layout(uint32_t layout, uint32_t root) {
 
 void hud_layout(uint32_t layout) {
     if (g_forget.exchange(false)) g_held.clear();
+    if (const Frame now = wanted_frame(); now != g_frame) {
+        let_go();
+        g_frame = now;
+    }
     auto owns = [&](int id) { const uint32_t s = screen(id); return is_heap(s) && rd32(s + 0x18) == layout; };
     for (int id : {17, 74, 75, 76})
         if (owns(id)) {
@@ -262,7 +299,7 @@ void hud_layout(uint32_t layout) {
             p.pane = root ? find_pane(root, p.name, p.depth) : 0;
             if (!p.pane) continue;
         }
-        const float k = g_scale[i], squash = p.screen == 2 || p.screen == 12 || (p.screen == 37 && frame().edges && pane_is(rd32(p.pane + kPaneParent), "N_All_00")) ? frame().shape : 1;
+        const float k = g_scale[i], squash = p.screen == 2 || p.screen == 12 || ((p.screen == 37 || p.screen == 45) && frame().edges && pane_is(rd32(p.pane + kPaneParent), "N_All_00")) ? frame().shape : 1;
         if (!p.children) { place(p.pane, p.ax, p.ay, k, squash); continue; }
         each_child(p.pane, [&](uint32_t c) { place(c, Own, 0, k, squash); });
     }
@@ -275,7 +312,8 @@ bool hud_tick(bool world, int life) {
     const Settings& s = settings();
     const double clock = play_clock();
     g_window = scene_shape();
-    if (frame().tall) g_squashed = true;
+    const Frame now = wanted_frame();
+    if (now.tall) g_squashed = true;
     if (world && life < before) hurt = clock;
     before = life;
     const bool hides = std::find(s.hud_hide.begin(), s.hud_hide.end(), true) != s.hud_hide.end();
@@ -283,8 +321,8 @@ bool hud_tick(bool world, int life) {
     const uint32_t ui = rd32(kUi);
     const bool menu = ui && rd32(ui + kUiState) & 4 && rd32(ui + kUiMenu);
     g_menu = menu;
-    g_scope = world && !menu && frame().tall && !fits_scope() && scope_open();
-    g_map_framed = g_scope || (menu && frame().tall && screen_open(44));
+    g_scope = world && !menu && now.tall && !fits_scope(now) && scope_open();
+    g_map_framed = g_scope || (menu && now.tall && screen_open(44));
     for (size_t i = 0; i < std::size(g_parts); i++) {
         const Part& p = g_parts[i];
         const bool gone = p.hide >= 0 && s.hud_hide[p.hide], markers = p.ax == Own, quiet = s.hud_dynamic && !markers && p.hide != HUD_PROMPTS && clock - hurt > 5;

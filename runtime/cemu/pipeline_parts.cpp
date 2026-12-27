@@ -109,13 +109,14 @@ namespace
 
 	bool suits(const PipelineCompiler& c)
 	{
-		return s_on && c.m_vkVertexShader && c.m_vkPixelShader && !sheikah_rt_reads(c.m_vkPixelShader->BaseHash());
+		return s_on && c.m_vkVertexShader && c.m_vkPixelShader && !c.rasterizer.rasterizerDiscardEnable && !sheikah_rt_reads(c.m_vkPixelShader->BaseHash());
 	}
 
 	VkPipeline pixel_part(PipelineCompiler& c, const VkGraphicsPipelineCreateInfo& whole, bool* missed = nullptr)
 	{
 		std::string key = "p";
 		add_shader(key, c.m_vkPixelShader);
+		add(key, c.m_limitOutput);
 		add(key, c.m_renderPassObj->m_hashForPipeline);
 		add(key, *whole.pDepthStencilState);
 		add(key, c.m_requestRobustBufferAccess);

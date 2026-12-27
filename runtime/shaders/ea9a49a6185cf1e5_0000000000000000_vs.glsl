@@ -1,6 +1,6 @@
 #version 420
 #extension GL_ARB_texture_gather : enable
-#define ATTR_LAYOUT(__vkSet, __location) layout(set = __vkSet, location = __location)
+#define ATTR_LAYOUT(__vkSet, __location) layout(location = __location)
 #define UNIFORM_BUFFER_LAYOUT(__glLocation, __vkSet, __vkLocation) layout(set = __vkSet, binding = __vkLocation, std140)
 #define TEXTURE_LAYOUT(__glLocation, __vkSet, __vkLocation) layout(set = __vkSet, binding = __vkLocation)
 #define SET_POSITION(_v) gl_Position = _v; gl_Position.z = (gl_Position.z + gl_Position.w) / 2.0

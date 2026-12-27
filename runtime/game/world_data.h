@@ -28,15 +28,9 @@ struct WorldData {
     std::vector<WorldItem> items;
 };
 
-struct FontSheet {
-    std::vector<uint8_t> first;
-    uint32_t width = 0, height = 0, cell_w = 0, cell_h = 0;
-};
-
 struct IconPicture { std::vector<uint8_t> raw; uint32_t width = 0, height = 0; int code = 0; };
 
 uint32_t crc32_of(const std::string& s);
-std::vector<FontSheet> font_sheets();
 std::vector<IconPicture> icon_pictures();
 std::vector<uint8_t> yaz0_unpack(const std::vector<uint8_t>& d);
 void world_data_start();

@@ -446,8 +446,6 @@ Dynamic HUD	自動HUD
 Fades the HUD away while you roam and brings it back for # seconds after a hit.	探索中はHUDを隠し、攻撃を受けると#秒間表示します。
 Menu Cursor Speed	カーソル速度
 Cursor speed on the inventory, map and system screens.	ポーチ、マップ、システム画面のカーソルの速さです。
-HD Text	HD文字
-Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	文字を大きくきれいに描き直します。元の字とは少し違います。
 HD Menu Icons	HDメニューアイコン
 Redraws menu frames and icons larger and cleaner for big screens.	メニューの枠とアイコンを大きくきれいに描き直します。
 HUD Elements	HUDの要素
@@ -964,6 +962,8 @@ Steam's shortcut list could not be written.	Steamのショートカット一覧�
 Steam's shortcut list could not be replaced.	Steamのショートカット一覧を置き換えられませんでした。
 Added. Start Steam to see it in your library.	追加しました。Steamを起動するとライブラリに表示されます。
 Picture settings chosen for this PC: {a} Change them with F#.	このPC向けの画質を選びました: {a} F#で変更できます。
+The frame rate is low. F#, Graphics Preset: Low raises it.	FPSが低いです。F#の「画質プリセット」を「低」にすると上がります。
+The frame rate is low. F#, Ray Tracing: Off raises it.	FPSが低いです。F#の「レイトレーシング」を「オフ」にすると上がります。
 {a} at up to # FPS, for {b} and a #x# screen.	{a}で最大#FPS。{b}と#x#の画面向けです。
 {a} with DLAA	{a}とDLAA
 {a} with DLSS	{a}とDLSS

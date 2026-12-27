@@ -25,6 +25,7 @@ bool scene_shader(uint64 base, uint64 aux, bool vertex, std::string& source);
 
 bool scene_next_size(int& w, int& h);
 bool scene_due();
+bool scene_whole();
 size_t scene_apply();
 
 double scene_target_fps();

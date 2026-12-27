@@ -769,6 +769,7 @@ void play_tick(PPCContext& ctx, PadState& pad) {
     {
         const uint32_t ui = rd32(kUi);
         g_game_menu = !world || (ui && rd32(ui + kUiState) & 4);
+        g_inventory = world && g_game_menu && screen_open(46);
         pointer_tick(pad, g_game_menu, world && any_open({17, 74, 76}));
     }
     if (world) {

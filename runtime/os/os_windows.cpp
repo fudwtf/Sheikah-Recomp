@@ -59,6 +59,18 @@ void wait_while(const void* word, uint32_t seen, unsigned ms) { WaitOnAddress((v
 void wake_one(const void* word) { WakeByAddressSingle((void*)word); }
 void wake_all(const void* word) { WakeByAddressAll((void*)word); }
 
+Bell::Bell()
+    : m_event(CreateEventW(nullptr, FALSE, FALSE, nullptr)),
+      m_timer(CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS)) {}
+void Bell::sound() { SetEvent(m_event); }
+void Bell::rest(uint64_t ns) {
+    LARGE_INTEGER due;
+    due.QuadPart = -(LONGLONG)std::max<uint64_t>(ns / 100, 1);
+    const HANDLE both[] = {m_event, m_timer};
+    if (m_timer && SetWaitableTimerEx(m_timer, &due, 0, nullptr, nullptr, nullptr, 0)) WaitForMultipleObjects(2, both, FALSE, 100);
+    else WaitForSingleObject(m_event, (DWORD)std::max<uint64_t>(ns / 1000000, 1));
+}
+
 void lower_priority(int steps) { SetThreadPriority(GetCurrentThread(), steps > 1 ? THREAD_PRIORITY_LOWEST : THREAD_PRIORITY_BELOW_NORMAL); }
 void start_thread(void (*fn)(void*), void* user) { std::thread(fn, user).detach(); }
 unsigned long thread_id() { return GetCurrentThreadId(); }

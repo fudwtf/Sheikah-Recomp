@@ -167,6 +167,13 @@ void wait_while(const void* word, uint32_t seen, unsigned ms) {
 void wake_one(const void* word) { syscall(SYS_futex, word, FUTEX_WAKE_PRIVATE, 1, nullptr, nullptr, 0); }
 void wake_all(const void* word) { syscall(SYS_futex, word, FUTEX_WAKE_PRIVATE, 0x7FFFFFFF, nullptr, nullptr, 0); }
 
+Bell::Bell() {}
+void Bell::sound() { wake_one(&m_waits); }
+void Bell::rest(uint64_t ns) {
+    const timespec t{(time_t)(ns / 1000000000), (long)(ns % 1000000000)};
+    syscall(SYS_futex, &m_waits, FUTEX_WAIT_PRIVATE, 1u, &t, nullptr, 0);
+}
+
 void lower_priority(int steps) { setpriority(PRIO_PROCESS, (id_t)thread_id(), steps > 1 ? 15 : 5); }
 unsigned long thread_id() { return (unsigned long)syscall(SYS_gettid); }
 

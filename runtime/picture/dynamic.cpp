@@ -11,10 +11,14 @@
 #include <unordered_set>
 
 bool sheikah_menu_open();
+bool platform_window_shown();
+void menu_preset(Settings& s, int level);
+extern std::atomic<bool> g_play_live;
 extern int g_sheikahFullW, g_sheikahFullH;
 bool sheikah_keep_picture(LatteTexture* tex);
 void sheikah_rt_forget_scene();
 void sheikah_taa_forget_scene();
+void scene_world_back();
 
 namespace
 {
@@ -97,7 +101,7 @@ namespace
 
 		static int smallest()
 		{
-			const double floor = 100.0 / 3 / std::min(settings().render_scale, 100);
+			const double floor = 100.0 / 3 / (settings().upscaler == 1 ? std::min(settings().render_scale, 100) : 100);
 			int last = kLast;
 			while (last > 0 && kHeights[last] < floor - 1e-3)
 				last--;
@@ -200,8 +204,59 @@ namespace
 		Average m_average;
 	};
 
+	class SlowNotice
+	{
+	  public:
+		void frame(double rate, double made)
+		{
+			const auto now = Clock::now();
+			const double passed = std::min(std::chrono::duration<double>(now - std::exchange(m_last, now)).count(), 0.25);
+			if (m_told || rate <= 0)
+				return;
+			if (rate >= too_slow(rate, made))
+			{
+				m_slow = std::max(0.0, m_slow - passed * 2);
+				return;
+			}
+			if (!g_play_live || g_bench_uncap || !platform_window_shown() || !watching_the_world() || (m_slow += passed) < 30)
+				return;
+			m_slow = 0;
+			const char* const help = what_helps();
+			if (!help)
+				return;
+			m_told = true;
+			logf("slow: %.0f FPS for a while, the player is told what helps", rate);
+			overlay_notify(help, 12000);
+		}
+
+	  private:
+		static double too_slow(double rate, double made)
+		{
+			const double limit = g_hold_30fps ? 30 : scene_target_fps() * rate / (rate + std::max(0.0, made));
+			return std::min(23.0, limit * 0.8);
+		}
+
+		static const char* what_helps()
+		{
+			const Settings now = settings();
+			if (now.rt)
+				return "The frame rate is low. F1, Ray Tracing: Off raises it.";
+			Settings low = now;
+			menu_preset(low, 0);
+			const bool pixels = now.upscaler ? now.upscale_quality != 3 && now.upscale_quality < 5 : now.render_scale > low.render_scale;
+			if (pixels || now.draw_distance > low.draw_distance || now.shadow_res > low.shadow_res || now.anti_aliasing > low.anti_aliasing || now.light_shafts || now.ambient_occlusion)
+				return "The frame rate is low. F1, Graphics Preset: Low raises it.";
+			return nullptr;
+		}
+
+		double m_slow = 0;
+		bool m_told = false;
+		Clock::time_point m_last{};
+	};
+
 	Governor s_governor;
 	GeneratedFrames s_generated;
+	SlowNotice s_slow_notice;
 
 	SceneSize made_as(const LatteTexture* t)
 	{
@@ -212,12 +267,13 @@ namespace
 
 	bool finished_picture(const LatteTexture* t) { return t->width == 1280 && t->height == 720 && (uint32)t->format == 0x19; }
 
-	std::array<uint64, 8> s_events{};
+	constexpr size_t kFrames = 8;
+	std::array<uint64, kFrames> s_events{};
 	size_t s_event = 0;
 
-	bool drawn_lately(const LatteTexture* t) { return !t->sliceMipInfo || t->sliceMipInfo[0].lastDynamicUpdate >= s_events[s_event % s_events.size()]; }
+	bool drawn_lately(const LatteTexture* t, size_t frames = kFrames) { return !t->sliceMipInfo || t->sliceMipInfo[0].lastDynamicUpdate >= s_events[(s_event + kFrames - frames) % kFrames]; }
 
-	void remake_scene(bool resized)
+	void remake_scene(bool resized, bool drawing = false)
 	{
 		const auto t0 = Clock::now();
 		std::vector<std::pair<LatteTexture*, SceneSize>> before;
@@ -237,16 +293,14 @@ namespace
 			sheikah_taa_forget_scene();
 		}
 		int textures = 0, kept = 0;
-		while (!stale.empty())
+		const auto& all = LatteTexture::GetAllTextures();
+		for (size_t i = 0; i < all.size() && !stale.empty(); i++)
 		{
-			const auto& all = LatteTexture::GetAllTextures();
-			const auto next = std::find_if(all.begin(), all.end(), [&](LatteTexture* t) { return stale.contains(t); });
-			if (next == all.end())
-				break;
-			LatteTexture* const t = *next;
-			stale.erase(t);
+			LatteTexture* const t = all[i];
+			if (!t || !stale.erase(t))
+				continue;
 			textures++;
-			if (!drawn_lately(t) && sheikah_keep_picture(t))
+			if ((!drawn_lately(t) || (drawing && drawn_lately(t, 1))) && sheikah_keep_picture(t))
 				kept++;
 			else
 				LatteTexture_Delete(t);
@@ -278,12 +332,30 @@ double sheikah_dynamic_target() { return scene_target_fps(); }
 bool sheikah_dynamic_frames_off() { return sheikah_dynamic_active() && s_generated.off(); }
 bool sheikah_dynamic_frames_useless() { return s_generated.useless(); }
 
+bool sheikah_world_starts(uint32 size, uint32 format)
+{
+	constexpr uint32 kSurface = 0x7;
+	const uint32 width = ((size & 0x3FF) + 1) * 8, height = (((size >> 10) & 0xFFFFF) + 1) * 64 / width;
+	return scene_whole() && format == kSurface && width == 1280 && height >= 720 && height < 768;
+}
+
+void sheikah_world_back()
+{
+	scene_world_back();
+	if (settings().upscale_quality == 4)
+		return;
+	if (sheikah_dynamic_active())
+		s_governor.resized();
+	remake_scene(true, true);
+}
+
 void sheikah_dynamic_present(double fps, double made)
 {
 	static bool was_active = false;
 	static const char* const forced = getenv("SHEIKAH_DYNAMIC_STEP");
 	const bool active = sheikah_dynamic_active(), generated = made > 1;
 	s_generated.frame(fps, made, generated, active);
+	s_slow_notice.frame(fps, made);
 	s_events[s_event++ % s_events.size()] = LatteTexture_getNextUpdateEventCounter();
 	if (std::exchange(was_active, active) && !active)
 		s_governor.restart();

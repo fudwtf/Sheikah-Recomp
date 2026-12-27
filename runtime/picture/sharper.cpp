@@ -2,7 +2,6 @@
 #include "menu/glyphs.h"
 #include "core/bridge.h"
 #include "menu/ui.h"
-#include "game/world_data.h"
 #include "Cafe/HW/MMU/MMU.h"
 #include "Cafe/HW/Latte/Core/Latte.h"
 #include "Cafe/HW/Latte/Core/LatteTexture.h"
@@ -25,8 +24,7 @@ namespace
 
 	struct Origin
 	{
-		bool text = false, menu = false;
-		Cells cells;
+		bool menu = false;
 		int icon = 0;
 	};
 
@@ -41,16 +39,6 @@ namespace
 		o.icon = glyphs::picture_of(at, g_mem2_end - addr, format == Format::BC4_UNORM, w, h);
 		if (format == Format::R8_G8_UNORM)
 			return o;
-		static const std::vector<FontSheet> sheets = font_sheets();
-		const auto sheet = std::find_if(sheets.begin(), sheets.end(), [&](const FontSheet& s) {
-			return s.width == w && s.height == h && s.first.size() == bytes && std::equal(s.first.begin(), s.first.end(), at);
-		});
-		if (sheet != sheets.end())
-		{
-			o.text = true;
-			o.cells = { sheet->cell_w, sheet->cell_h };
-			return o;
-		}
 		const std::string_view after((const char*)at + bytes, search + 0x28);
 		for (size_t found = after.find("FLIM"); found != after.npos && found <= search && !o.menu; found = after.find("FLIM", found + 1))
 			o.menu = found % 4 == 0 && _swapEndianU32(*(const uint32*)(after.data() + found + 0x24)) == bytes + found;
@@ -85,7 +73,6 @@ namespace
 	{
 		Plane in, out;
 		uint32 scale = 1;
-		Cells cells;
 		Way way = Way::Smooth;
 		std::atomic<bool> ready{ false };
 		std::vector<LatteTexture*> wanted_by;
@@ -95,9 +82,9 @@ namespace
 	class Workshop
 	{
 	  public:
-		std::shared_ptr<Order> order(Plane in, uint32 scale, Cells cells, Way way)
+		std::shared_ptr<Order> order(Plane in, uint32 scale, Way way)
 		{
-			const uint64 shape = uint64(in.w) | uint64(in.h) << 16 | uint64(scale) << 32 | uint64(cells.w) << 40 | uint64(cells.h) << 48 | uint64(way) << 60;
+			const uint64 shape = uint64(in.w) | uint64(in.h) << 16 | uint64(scale) << 32 | uint64(way) << 60;
 			const uint64 key = std::hash<std::string_view>{}({ (const char*)in.v.data(), in.v.size() }) ^ shape * 0x9E3779B97F4A7C15ull;
 			auto& known = m_orders[key];
 			if (!known)
@@ -105,7 +92,6 @@ namespace
 				known = std::make_shared<Order>();
 				known->in = std::move(in);
 				known->scale = scale;
-				known->cells = cells;
 				known->way = way;
 				{
 					std::lock_guard lock(m_mutex);
@@ -153,7 +139,7 @@ namespace
 				const std::shared_ptr<Order> next = std::move(m_waiting.front());
 				m_waiting.pop_front();
 				lock.unlock();
-				next->out = apply(next->in, next->scale, next->cells, next->way);
+				next->out = apply(next->in, next->scale, next->way);
 				next->ready = true;
 			}
 		}
@@ -197,7 +183,7 @@ namespace
 				Plane plane(tex->width, tex->height);
 				for (size_t i = 0; i < plane.v.size(); i++)
 					plane.v[i] = data[i * 2 + channel];
-				const Plane big = apply(plane, scale, {}, Way::Smooth);
+				const Plane big = apply(plane, scale, Way::Smooth);
 				for (size_t i = 0; i < big.v.size(); i++)
 					pixels[i * 2 + channel] = big.v[i];
 			}
@@ -208,9 +194,8 @@ namespace
 
 void sheikah_sharper_setup(LatteTexture* tex, uint32 addr)
 {
-	const int for_text = settings().sharper_text, for_menus = settings().sharper_menus;
-	const bool letters = tex->format == Format::BC4_UNORM || tex->format == Format::R8_UNORM, pad = tex->format == Format::R8_G8_UNORM;
-	if (!(letters || pad) || tex->isDepth || tex->Is3DTexture() || tex->mipLevels != 1 || std::min(tex->width, tex->height) < 16 || tex->overwriteInfo.hasResolutionOverwrite)
+	const bool plain = tex->format == Format::BC4_UNORM || tex->format == Format::R8_UNORM, pad = tex->format == Format::R8_G8_UNORM;
+	if (!(plain || pad) || tex->isDepth || tex->Is3DTexture() || tex->mipLevels != 1 || std::min(tex->width, tex->height) < 16 || tex->overwriteInfo.hasResolutionOverwrite)
 		return;
 	const Origin o = origin_of(addr, tex->format, tex->width, tex->height);
 	if (pad)
@@ -219,7 +204,7 @@ void sheikah_sharper_setup(LatteTexture* tex, uint32 addr)
 			s_with_icons.push_back(tex), resize(tex, 2, Format::R8_G8_UNORM, 0);
 		return;
 	}
-	const int scale = std::max(o.text ? for_text : o.menu ? for_menus : 0, o.icon ? 1 : 0);
+	const int scale = std::max(o.menu ? settings().sharper_menus : 0, o.icon ? 1 : 0);
 	if (o.icon)
 		s_with_icons.push_back(tex);
 	if (o.icon || scale > 1)
@@ -227,9 +212,7 @@ void sheikah_sharper_setup(LatteTexture* tex, uint32 addr)
 	if (scale > 1)
 	{
 		static int menus = 0;
-		if (o.text)
-			cemuLog_log(LogType::Force, "sharper text: {}x{} enlarged {}x", (int)tex->width, (int)tex->height, scale);
-		else if (menus++ % 100 == 0)
+		if (menus++ % 100 == 0)
 			cemuLog_log(LogType::Force, "sharper menus: {} pictures enlarged {}x", menus, scale);
 	}
 }
@@ -245,12 +228,12 @@ void sheikah_sharper_upload(LatteTexture* tex, uint32 slice, const uint8* data)
 		plain = unpack_bc4(data, w, h);
 	else
 		plain = Plane(w, h), memcpy(plain.v.data(), data, plain.v.size());
-	const bool stencil = !o.text && std::max(w, h) <= 64 && std::all_of(plain.v.begin(), plain.v.end(), [](uint8 v) { return v == 0 || v == 255; });
-	const Way way = stencil ? Way::Blocks : o.text && tex->format == Format::BC4_UNORM ? Way::Letters : Way::Smooth;
+	const bool stencil = std::max(w, h) <= 64 && std::all_of(plain.v.begin(), plain.v.end(), [](uint8 v) { return v == 0 || v == 255; });
+	const Way way = stencil ? Way::Blocks : Way::Smooth;
 	Plane big;
 	if (o.icon)
 	{
-		const Plane base = apply(plain, scale, o.cells, way);
+		const Plane base = apply(plain, scale, way);
 		big = Plane(base.w, base.h);
 		if (o.icon == glyphs::kSheet)
 			glyphs::draw_sheet(plain.v.data(), base.v.data(), w, h, scale, big.v.data());
@@ -258,11 +241,11 @@ void sheikah_sharper_upload(LatteTexture* tex, uint32 slice, const uint8* data)
 			big = base;
 	}
 	else if (way == Way::Blocks || plain.v.size() < kAtOnce)
-		big = apply(plain, scale, o.cells, way);
+		big = apply(plain, scale, way);
 	else
 	{
-		big = apply(plain, scale, o.cells, Way::Blocks);
-		const auto order = workshop().order(std::move(plain), scale, o.cells, way);
+		big = apply(plain, scale, Way::Blocks);
+		const auto order = workshop().order(std::move(plain), scale, way);
 		if (order->ready)
 			big = order->out;
 		else if (std::find(order->wanted_by.begin(), order->wanted_by.end(), tex) == order->wanted_by.end())
@@ -278,14 +261,13 @@ void sheikah_sharper_upload(LatteTexture* tex, uint32 slice, const uint8* data)
 
 static void follow_settings()
 {
-	static int text = settings().sharper_text, menus = settings().sharper_menus;
-	const bool other_text = std::exchange(text, settings().sharper_text) != text, other_menus = std::exchange(menus, settings().sharper_menus) != menus;
-	if (!other_text && !other_menus)
+	static int menus = settings().sharper_menus;
+	if (std::exchange(menus, settings().sharper_menus) == menus)
 		return;
 	std::unordered_set<LatteTexture*> old;
 	for (LatteTexture* t : LatteTexture::GetAllTextures())
 		if (t && !t->isDepth && !t->isUpdatedOnGPU && t->mipLevels == 1 && (t->format == Format::BC4_UNORM || t->format == Format::R8_UNORM))
-			if (const Origin o = origin_of(t->physAddress, t->format, t->width, t->height); o.text ? other_text : o.menu && other_menus)
+			if (origin_of(t->physAddress, t->format, t->width, t->height).menu)
 				old.insert(t);
 	const size_t count = old.size();
 	while (!old.empty())

@@ -622,41 +622,99 @@ struct Builder
 		}
 		if (kLibrary)
 			compile.insert(compile.end(), { "-I" + u8(payload / "include"), "-isystem", u8(payload / "include" / "alone"), "-Igenerated" });
-		std::atomic<size_t> next{ 0 };
+		struct Turn { size_t unit; int tries; };
+		std::deque<Turn> waiting;
+		for (size_t i = 0; i < units.size(); i++)
+			waiting.push_back({ i, 0 });
+		int working = jobs, compiling = 0;
+		size_t ready = 0;
+		std::deque<std::chrono::steady_clock::time_point> begun;
 		std::atomic<uintmax_t> done{ 0 };
 		std::atomic<bool> failed{ false };
 		std::mutex fm;
 		std::string first_error;
+		auto room = [&] {
+			std::lock_guard l(fm);
+			const auto now = std::chrono::steady_clock::now();
+			while (!begun.empty() && now - begun.front() > std::chrono::seconds(15))
+				begun.pop_front();
+			if (compiling && (double)os::memory_free() / (1u << 30) < 0.5 + 0.4 * (begun.size() + 1))
+				return false;
+			begun.push_back(now);
+			compiling++;
+			return true;
+		};
 		auto worker = [&] {
 			for (;;)
 			{
-				size_t i = next++;
-				if (i >= units.size() || failed || cancel)
-					return;
-				const Unit& u = units[i];
+				Turn turn;
+				{
+					std::lock_guard l(fm);
+					if (waiting.empty() || failed || cancel)
+					{
+						working--;
+						return;
+					}
+					turn = waiting.front();
+					waiting.pop_front();
+				}
+				const Unit& u = units[turn.unit];
 				std::error_code e2;
 				const bool fresh = fs::exists(u.obj, e2) && fs::last_write_time(u.obj, e2) >= fs::last_write_time(u.src, e2);
 				if (!fresh)
 				{
+					while (!room())
+					{
+						if (failed || cancel)
+						{
+							std::lock_guard l(fm);
+							working--;
+							return;
+						}
+						std::this_thread::sleep_for(std::chrono::milliseconds(250));
+					}
 					std::vector<std::string> c = compile;
 					const bool own = u.src.parent_path() == gen;
 					c.insert(c.end(), { "-c", own ? u8_generic(fs::relative(u.src, work, e2)) : u8(u.src), "-o", u8_generic(fs::relative(u.obj, work, e2)) });
 					std::string out;
 					int r = run(c, work, [&](const std::string& l) { out += l + "\n"; });
+					{
+						std::lock_guard l(fm);
+						compiling--;
+					}
 					if (r != 0)
 					{
 						fs::remove(u.obj, e2);
-						if (!failed.exchange(true))
+						std::lock_guard l(fm);
+						if (cancel || failed)
 						{
-							std::lock_guard l(fm);
-							first_error = u8(u.src.filename()) + ":\n" + out.substr(0, 4000);
+							working--;
+							return;
 						}
-						return;
+						if (working == 1 && turn.tries >= 2)
+						{
+							failed = true;
+							first_error = u8(u.src.filename()) + " (exit code " + std::to_string(r) + "):\n" + out.substr(0, 4000);
+							working--;
+							return;
+						}
+						waiting.push_front({ turn.unit, turn.tries + 1 });
+						if (working > 1)
+						{
+							working--;
+							return;
+						}
+						continue;
 					}
 				}
 				done += u.size;
+				size_t made;
+				{
+					std::lock_guard l(fm);
+					made = ++ready;
+				}
 				set(0.15f + 0.8f * (float)done / (float)total, "Compiling the game code (" +
-					std::to_string(std::min(i + 1, units.size())) + " of " + std::to_string(units.size()) + " files)");
+					std::to_string(made) + " of " + std::to_string(units.size()) + " files)");
 			}
 		};
 		set(0.15f, "Compiling the game code");

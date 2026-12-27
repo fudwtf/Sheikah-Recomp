@@ -18,24 +18,22 @@ namespace enlarge
 		uint8_t* row(uint32_t y) { return v.data() + size_t(y) * w; }
 		const uint8_t* row(uint32_t y) const { return v.data() + size_t(y) * w; }
 	};
-	struct Cells { uint32_t w = 0, h = 0; };
-	enum class Way { Blocks, Smooth, Letters };
+	enum class Way { Blocks, Smooth };
 
 	class Axis
 	{
 	  public:
 		struct Taps { uint32_t at[4]; float weight[4]; };
 
-		Axis(uint32_t size, uint32_t cell, uint32_t scale) : m_taps(size_t(size) * scale)
+		Axis(uint32_t size, uint32_t scale) : m_taps(size_t(size) * scale)
 		{
 			for (uint32_t i = 0; i < m_taps.size(); i++)
 			{
-				const uint32_t own = i / scale, first = cell ? own - own % (cell + 1) : 0, last = cell ? std::min(first + cell, size - 1) : size - 1;
 				const float centre = (i + 0.5f) / scale - 0.5f, left = std::floor(centre);
 				for (int k = 0; k < 4; k++)
 				{
 					const float at = left - 1 + k;
-					m_taps[i].at[k] = uint32_t(std::clamp(at, float(first), float(last)));
+					m_taps[i].at[k] = uint32_t(std::clamp(at, 0.0f, float(size - 1)));
 					m_taps[i].weight[k] = bump(std::abs(centre - at));
 				}
 			}
@@ -79,26 +77,23 @@ namespace enlarge
 		return out;
 	}
 
-	inline Plane resample(const Plane& in, uint32_t scale, Cells cells, bool letters)
+	inline Plane resample(const Plane& in, uint32_t scale)
 	{
 		Plane out(in.w * scale, in.h * scale);
-		const Axis across(in.w, cells.w, scale), down(in.h, cells.h, scale);
+		const Axis across(in.w, scale), down(in.h, scale);
 		const size_t work = out.v.size();
-		std::vector<float> wide(size_t(out.w) * in.h), brightest(letters ? wide.size() : 0);
+		std::vector<float> wide(size_t(out.w) * in.h);
 		rows(in.h, work, [&](uint32_t y) {
 			const uint8_t* from = in.row(y);
 			for (uint32_t x = 0; x < out.w; x++)
 			{
 				const auto& [at, weight] = across[x];
-				float sum = 0, most = 0;
+				float sum = 0;
 				for (int k = 0; k < 4; k++)
-					sum += weight[k] * from[at[k]], most = std::max(most, float(from[at[k]]));
+					sum += weight[k] * from[at[k]];
 				wide[size_t(y) * out.w + x] = sum;
-				if (letters)
-					brightest[size_t(y) * out.w + x] = most;
 			}
 		});
-		const float steepness = 0.4f + 0.7f * scale;
 		rows(out.h, work, [&](uint32_t y) {
 			const auto& [at, weight] = down[y];
 			uint8_t* to = out.row(y);
@@ -107,24 +102,17 @@ namespace enlarge
 				float v = 0;
 				for (int k = 0; k < 4; k++)
 					v += weight[k] * wide[size_t(at[k]) * out.w + x];
-				if (letters)
-				{
-					float full = 0;
-					for (int k = 0; k < 4; k++)
-						full = std::max(full, brightest[size_t(at[k]) * out.w + x]);
-					v = full < 8 ? 0 : full * std::clamp(0.5f + (v / full - 0.5f) * steepness, 0.0f, 1.0f);
-				}
 				to[x] = uint8_t(std::clamp(v, 0.0f, 255.0f) + 0.5f);
 			}
 		});
 		return out;
 	}
 
-	inline Plane apply(const Plane& in, uint32_t scale, Cells cells, Way way)
+	inline Plane apply(const Plane& in, uint32_t scale, Way way)
 	{
 		if (scale < 2)
 			return in;
-		return way == Way::Blocks ? blocks(in, scale) : resample(in, scale, cells, way == Way::Letters);
+		return way == Way::Blocks ? blocks(in, scale) : resample(in, scale);
 	}
 
 	inline Plane half(const Plane& in)

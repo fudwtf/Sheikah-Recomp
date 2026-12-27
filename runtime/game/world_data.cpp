@@ -317,7 +317,12 @@ std::vector<uint8_t> yaz0_unpack(const std::vector<uint8_t>& d) {
     }
 }
 
-std::vector<FontSheet> font_sheets() {
+struct FontSheet {
+    std::vector<uint8_t> first;
+    uint32_t width = 0, height = 0;
+};
+
+static std::vector<FontSheet> font_sheets() {
     std::vector<FontSheet> out;
     for (const char* region : {"US", "EU", "JP"}) try {
         const Bytes file = read_file(resolve_guest_path("/vol/content/Font/Font_" + std::string(region) + ".sbfarc"));
@@ -326,7 +331,7 @@ std::vector<FontSheet> font_sheets() {
             if (f.n < 0x60 || memcmp(f.p, "FFNT", 4) || memcmp(f.p + 0x34, "TGLP", 4)) return;
             const uint32_t size = f.u32(0x40), at = f.u32(0x50);
             if (at > f.n || size > f.n - at) return;
-            out.push_back({{f.p + at, f.p + at + size}, f.u16(0x4C), f.u16(0x4E), f.p[0x3C], f.p[0x3D]});
+            out.push_back({{f.p + at, f.p + at + size}, f.u16(0x4C), f.u16(0x4E)});
         });
     } catch (...) {
     }

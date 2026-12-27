@@ -446,8 +446,6 @@ Dynamic HUD	Interface dynamique
 Fades the HUD away while you roam and brings it back for # seconds after a hit.	Efface l'interface pendant l'exploration et la ramène # secondes après un coup.
 Menu Cursor Speed	Vitesse du curseur des menus
 Cursor speed on the inventory, map and system screens.	Vitesse du curseur dans l'inventaire, la carte et le système.
-HD Text	Texte HD
-Redraws letters larger and cleaner for big screens. Slightly different from Nintendo's art.	Redessine les lettres plus grandes et plus nettes. Un peu différentes de l'original.
 HD Menu Icons	Icônes de menu HD
 Redraws menu frames and icons larger and cleaner for big screens.	Redessine cadres et icônes plus grands et plus nets.
 HUD Elements	Éléments de l'interface
@@ -964,6 +962,8 @@ Steam's shortcut list could not be written.	La liste de raccourcis de Steam n'a 
 Steam's shortcut list could not be replaced.	La liste de raccourcis de Steam n'a pas pu être remplacée.
 Added. Start Steam to see it in your library.	Ajouté. Lancez Steam pour le voir dans votre bibliothèque.
 Picture settings chosen for this PC: {a} Change them with F#.	Réglages d'image choisis pour ce PC : {a} Modifiables avec F#.
+The frame rate is low. F#, Graphics Preset: Low raises it.	Les FPS sont bas. F#, Préréglage graphique : Bas les augmente.
+The frame rate is low. F#, Ray Tracing: Off raises it.	Les FPS sont bas. F#, Ray tracing : Désactivé les augmente.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} jusqu'à # FPS, pour {b} et un écran #x#.
 {a} with DLAA	{a} avec DLAA
 {a} with DLSS	{a} avec DLSS

@@ -56,7 +56,8 @@
   },
   "start": {
     "program": ["SheikahRecomp.exe", "SheikahRecomp-linux-x86_64.AppImage", "SheikahRecomp"],
-    "args": ["--play", "--base={input:game}", "--update={input:update}", "--dlc={input:dlc}"]
+    "args": ["--play", "--base={input:game}", "--update={input:update}", "--dlc={input:dlc}"],
+    "opens": "game"
   },
   "config": [
     { "id": "main", "format": "ini", "file": [{ "path": "{data}/settings.ini" }] }
@@ -69,6 +70,20 @@
         { "label": "On", "set": { "fullscreen": "1" } }
       ],
       "defaults": { "fullscreen": "0" }
+    },
+    {
+      "id": "preset", "label": "Graphics Preset", "group": "Graphics",
+      "help": "Sets the options below when the game starts. Automatic suits your PC, Low is for weak PCs.",
+      "choices": [
+        { "label": "Automatic", "set": { "gfx.preset": "Automatic" } },
+        { "label": "Low", "set": { "gfx.preset": "Low" } },
+        { "label": "Medium", "set": { "gfx.preset": "Medium" } },
+        { "label": "High", "set": { "gfx.preset": "High" } },
+        { "label": "Ultra", "set": { "gfx.preset": "Ultra" } },
+        { "label": "Extreme", "set": { "gfx.preset": "Extreme" } },
+        { "label": "Custom", "set": { "gfx.preset": "Custom" } }
+      ],
+      "defaults": { "gfx.preset": "Automatic" }
     },
     {
       "id": "fps", "label": "FPS Limit", "group": "Graphics",
@@ -102,7 +117,7 @@
     },
     {
       "id": "scale", "label": "Resolution Scale", "group": "Graphics",
-      "help": "Size of the world compared with your window. Lower is faster, higher is finer.",
+      "help": "Size of the world compared with your window. Lower is faster, higher is finer. Not used while Upscaling is on.",
       "choices": [
         { "label": "50%", "set": { "gfx.scale": "50" } },
         { "label": "75%", "set": { "gfx.scale": "75" } },

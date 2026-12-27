@@ -7,6 +7,8 @@
 #include <cmath>
 #include <cstring>
 
+float scene_shape();
+
 using namespace guest;
 
 namespace {
@@ -69,7 +71,10 @@ void pointer_tick(PadState& pad, bool menu, bool talk) {
     }
     g_pointer_wanted = want;
     g_wheel_zooms = menu && screen_open(42) && screen_open(44);
-    const PointerInput p = input_pointer();
+    PointerInput p = input_pointer();
+    const float shape = scene_shape();
+    p.x /= std::max(1.0f, shape);
+    p.y *= std::min(1.0f, shape);
     if (!want) {
         g_live = false;
         g_a = g_b = g_page = 0;
