@@ -7,6 +7,7 @@
 #include "input/keymouse.h"
 #include "probe.h"
 
+#include <SDL3/SDL_events.h>
 #include <SDL3/SDL_scancode.h>
 #include <map>
 #include <sstream>
@@ -14,6 +15,8 @@
 
 std::string console_run(const std::string& line);
 void console_developer();
+
+bool platform_screenshot(const char* path);
 
 namespace {
 struct Trial {
@@ -246,6 +249,35 @@ void run_trials(PPCContext& ctx) {
             for (const auto& [a, one] : g_actors) probe_tally("", "actor", one.name, a, one.tally);
             g_actors.clear();
         }
+        else if (what.starts_with("window ")) std::thread([name = what.substr(7)] { platform_screenshot(name.c_str()); }).detach();
+        else if (what == "namebox" || what == "nameend") {
+            const uint32_t screen = rd32(rd32(rd32(0x1047E650) + 0x18) + 79 * 4);
+            if (what == "namebox") guest_call(ctx, rd32(rd32(screen + 0xC) + 0x4D4), {screen, 1, 1});
+            else guest_call(ctx, rd32(rd32(screen + 0xC) + 0x34), {screen, ~0u});
+        }
+        else if (what == "namestate") {
+            const uint32_t box = rd32(0x10469A78);
+            std::string text;
+            for (uint32_t i = 0; i < 20 && rd16(box + 0x10 + i * 2); i++) text += std::to_string(rd16(box + 0x10 + i * 2)) + " ";
+            const uint32_t ok = guest_call(ctx, 0x02EC99E0, {box}), cancel = guest_call(ctx, 0x02EC9A38, {box}), up = guest_call(ctx, 0x02EC9AA4, {box});
+            logf("probe: name state %u up %u ok %u cancel %u text %s", rd32(box + 0x48), up, ok, cancel, text.c_str());
+        }
+        else if (what.starts_with("type ")) {
+            static std::string kept[64];
+            static int next = 0;
+            SDL_Event e{};
+            e.type = SDL_EVENT_TEXT_INPUT;
+            e.text.text = (kept[next++ % 64] = what.substr(5)).c_str();
+            SDL_PushEvent(&e);
+        }
+        else if (what.starts_with("key "))
+            for (const bool down : {true, false}) {
+                SDL_Event e{};
+                e.type = down ? SDL_EVENT_KEY_DOWN : SDL_EVENT_KEY_UP;
+                e.key.scancode = SDL_GetScancodeFromName(what.c_str() + 4);
+                e.key.down = down;
+                SDL_PushEvent(&e);
+            }
         else if (what.starts_with("trace ")) probe_trace(atoi(what.c_str() + 6));
         else if (float yaw, pitch, seconds; sscanf(what.c_str(), "tilt %f %f %f", &yaw, &pitch, &seconds) == 3) {
             if (yaw) keymouse_script(settings().stick_keys[yaw > 0 ? MK_TURN_RIGHT : MK_TURN_LEFT] = yaw > 0 ? SDL_SCANCODE_F13 : SDL_SCANCODE_F14, seconds);

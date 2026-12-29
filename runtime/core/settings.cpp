@@ -27,7 +27,7 @@ constexpr ButtonInfo kButtons[PB_COUNT] = {
 };
 const char* kStickKeyNames[MK_COUNT] = {"move_up", "move_down", "move_left", "move_right", "camera_up", "camera_down",
                                         "camera_left", "camera_right", "walk", "tilt", "gyro_up", "gyro_down", "gyro_left",
-                                        "gyro_right", "turn_left", "turn_right", "level", "subtab_prev", "subtab_next", "console", "durability", "item_prev", "item_next"};
+                                        "gyro_right", "turn_left", "turn_right", "level", "subtab_prev", "subtab_next", "console", "durability", "motion", "item_prev", "item_next"};
 const char* kHudKeys[HUD_COUNT] = {"hearts", "stamina", "abilities", "minimap", "sensors", "enemy_bars", "awareness", "prompts",
                                    "master_mode"};
 
@@ -340,7 +340,7 @@ void Settings::reset_input_defaults() {
     keys[PB_R3] = {mouse(SDL_BUTTON_MIDDLE), kUnbound};
     stick_keys = {SDL_SCANCODE_W, SDL_SCANCODE_S, SDL_SCANCODE_A, SDL_SCANCODE_D, SDL_SCANCODE_I, SDL_SCANCODE_K,
                   SDL_SCANCODE_J, SDL_SCANCODE_L, SDL_SCANCODE_C, SDL_SCANCODE_T, SDL_SCANCODE_I, SDL_SCANCODE_K,
-                  SDL_SCANCODE_J, SDL_SCANCODE_L, SDL_SCANCODE_U, SDL_SCANCODE_O, SDL_SCANCODE_P, kUnbound, kUnbound, SDL_SCANCODE_GRAVE, SDL_SCANCODE_LCTRL, kWheelUp, kWheelDown};
+                  SDL_SCANCODE_J, SDL_SCANCODE_L, SDL_SCANCODE_U, SDL_SCANCODE_O, SDL_SCANCODE_P, kUnbound, kUnbound, SDL_SCANCODE_GRAVE, SDL_SCANCODE_LCTRL, kUnbound, kWheelUp, kWheelDown};
     stick_pads.fill(kUnbound);
     stick_pads[MK_DURABILITY] = SDL_GAMEPAD_BUTTON_LEFT_STICK;
 

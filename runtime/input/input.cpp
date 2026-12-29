@@ -7,6 +7,7 @@
 #include "menu/bench.h"
 #include "menu/ui.h"
 #include "game/world_data.h"
+#include "core/words.h"
 #include <string_view>
 #include <SDL3/SDL.h>
 #include <algorithm>
@@ -467,6 +468,7 @@ void input_update() {
     keymouse_update(menu, live, free_camera);
     KeyFrame keys = keymouse_frame();
     acts |= keys.actions;
+    bool motion_key = false;
     {
         std::lock_guard lk(g_state_mtx);
         const bool typing = g_focused && !s.keyboard_off && !menu;
@@ -480,6 +482,7 @@ void input_update() {
         g_gyro.held = held(MK_TILT) && (s.shrine_drag || !g_in_dungeon);
         keymouse_tilt(g_gyro.held);
         g_durability_key = held(MK_DURABILITY);
+        motion_key = held(MK_MOTION);
         if (g_game_menu)
             if (const float turn = pair(MK_SUBTAB_NEXT, MK_SUBTAB_PREV)) keys.look_x = turn;
         if (g_tilt_device && !input_has_gyro()) {
@@ -488,6 +491,13 @@ void input_update() {
             g_gyro.roll += prx * k * (s.shrine_stick_invert & 2 ? -1 : 1);
         }
     }
+    static bool motion_was = false;
+    if (motion_key && !std::exchange(motion_was, motion_key) && play_status().in_world) {
+        const bool on = !game_option(kMotionAim);
+        game_option_set(kMotionAim, on);
+        overlay_notify(std::string(tr("Motion Aiming")) + ": " + tr(on ? "On" : "Off"), 2000);
+    }
+    motion_was = motion_key;
     if (free_camera) {
         auto one = [&](SDL_Scancode more, SDL_Scancode less) { return g_focused ? (kb[more] ? 1.f : 0.f) - (kb[less] ? 1.f : 0.f) : 0.f; };
         std::lock_guard lk(g_state_mtx);

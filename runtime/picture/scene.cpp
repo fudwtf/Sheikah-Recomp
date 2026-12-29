@@ -178,7 +178,8 @@ namespace
 			return { even(w * k), even(h * k), whole(w), h, (int)std::lround(std::log2(k) * 64) - s.tex_sharpness * 32 };
 		}
 		const double k = s.upscaler ? (s.upscale_quality == 4 ? part[1] : part[std::clamp(s.upscale_quality, 0, 6)]) * (s.upscale_quality == 6 ? std::min(s.render_scale, 100) / 100.0 : 1.0) : 1.0;
-		return { s.upscaler ? even(w * k) : whole(w), s.upscaler ? even(h * k) : s.render_scale == 100 ? h : (h + 1) / 2 * 2, 0, 0, -s.tex_sharpness * 32 };
+		const bool smaller = s.upscaler || s.render_scale < 100;
+		return { s.upscaler ? even(w * k) : whole(w), s.upscaler ? even(h * k) : s.render_scale == 100 ? h : (h + 1) / 2 * 2, smaller ? whole(shown.w) : 0, smaller ? shown.h : 0, -s.tex_sharpness * 32 };
 	}
 
 	void use_size(const Size& z)
@@ -196,7 +197,7 @@ namespace
 		l.h = z.h;
 		l.fullW = z.fullW ? z.fullW : z.w;
 		l.fullH = z.fullH ? z.fullH : z.h;
-		l.half = s.shadow_res > 1 && l.fullW > l.w * 1.6 ? 2 : 1;
+		l.half = s.upscaler >= 2 && s.shadow_res > 1 && l.fullW > l.w * 1.6 ? 2 : 1;
 		l.hud = view_ratio() > 16.0 / 9 ? (s.hud_edges ? 1 : 2) : 0;
 		l.shadow = shadows[std::clamp(s.shadow_res, 0, 4)] / 720;
 		l.fxaa = s.anti_aliasing == 1 && s.upscaler < 2;

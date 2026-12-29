@@ -16,6 +16,7 @@
 #include "ui_kit.h"
 #include "game/world_data.h"
 #include "menu.h"
+#include "keyboard.h"
 #include "picture/dynamic.h"
 
 int sheikah_hdr_state();
@@ -1298,7 +1299,7 @@ namespace
 			"Select Weapon", "", "Zoom" };
 		static const char* const kSticks[MK_COUNT] = { "Move Forward", "Move Backward", "Move Left", "Move Right", "Look Up", "Look Down", "Look Left", "Look Right", "Walk",
 			"Mouse Tilt (Hold)", "Tilt Forward", "Tilt Backward", "Tilt Left", "Tilt Right", "Twist Left", "Twist Right", "Reset Tilt",
-			"Previous Category", "Next Category", "Console", "Show Durability", "Previous Weapon", "Next Weapon" };
+			"Previous Category", "Next Category", "Console", "Show Durability", "Motion Aiming", "Previous Weapon", "Next Weapon" };
 		Settings& s = settings();
 		const float w = ImGui::GetContentRegionAvail().x, gap = ImGui::GetStyle().ItemSpacing.x;
 		const float cell = std::floor((w * 0.74f - gap * 4) / 4), x0 = ImGui::GetCursorPosX();
@@ -1340,7 +1341,7 @@ namespace
 		header("Menus");
 		for (int b : { PB_PLUS, PB_MINUS, PB_UP, PB_LEFT, PB_RIGHT, PB_DOWN, PB_A, PB_B, PB_X, PB_Y, PB_L, PB_R, PB_ZL, PB_ZR, PB_R3 })
 			button(b);
-		for (int k : { MK_SUBTAB_PREV, MK_SUBTAB_NEXT, MK_DURABILITY, MK_CONSOLE })
+		for (int k : { MK_SUBTAB_PREV, MK_SUBTAB_NEXT, MK_DURABILITY, MK_MOTION, MK_CONSOLE })
 			stick(k);
 		header("Movement and Camera");
 		for (int k : { MK_ITEM_PREV, MK_ITEM_NEXT })
@@ -2114,7 +2115,7 @@ void menu_draw(ImFont* brand, float scale)
 	ImGuiIO& io = ImGui::GetIO();
 	const float dt = std::clamp(io.DeltaTime, 0.0f, 0.1f);
 	s_anim = std::clamp(s_anim + (open ? dt / 0.14f : -dt / 0.10f), 0.0f, 1.0f);
-	g_ui_wants_text = open && io.WantTextInput;
+	g_ui_wants_text = open ? io.WantTextInput : keyboard_open();
 	if (s_anim <= 0.0f)
 	{
 		if (!open)

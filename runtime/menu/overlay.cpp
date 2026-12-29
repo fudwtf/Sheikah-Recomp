@@ -23,6 +23,7 @@
 #include "ui_kit.h"
 #include "core/words.h"
 #include "quick_hints.h"
+#include "keyboard.h"
 #include "menu.h"
 #include "cemu/prepare.h"
 #include "picture/dynamic.h"
@@ -224,7 +225,7 @@ namespace
 		g_sheikahVendor = s.upscaler >= 2 ? s.upscaler : 0;
 		const int gen = g_bench_uncap || sheikah_dynamic_frames_off() ? 0 : s.frame_gen;
 		const int smaa = s.anti_aliasing == 2 && !g_sheikahFullW && !gen,
-			taa = s.anti_aliasing == 3 || g_sheikahFullW || (s.anti_aliasing == 2 && gen);
+			taa = s.anti_aliasing == 3 || (g_sheikahFullW && s.upscaler >= 2) || (s.anti_aliasing == 2 && gen);
 		if (g_sheikahGen != gen)
 			logf("renderer: generated frames %s", gen ? "on" : "off");
 		g_sheikahGen = gen;
@@ -665,7 +666,7 @@ namespace
 				take_photo_now();
 			return;
 		}
-		if (loading_alpha() > 0.0f || s_menu_open)
+		if (loading_alpha() > 0.0f || s_menu_open || keyboard_open())
 			return;
 		draw_labels(st);
 		draw_quick_hints(ImGui::GetForegroundDrawList(), s_font_ui, g_ui_input_source == 1);
@@ -757,6 +758,8 @@ namespace
 		menu_draw(s_font_heading, scale);
 		menu_flush_settings(!s_menu_open);
 		draw_play();
+		if (!s_menu_open)
+			keyboard_draw(s_font_bar);
 		if (s_photo_frames == 0)
 		{
 			if (!start_screen_open())
@@ -827,7 +830,7 @@ namespace
 }
 
 void platform_take_photo() { s_photo_frames = 6; }
-bool overlay_menu_open() { return s_menu_open || start_screen_open(); }
+bool overlay_menu_open() { return s_menu_open || start_screen_open() || keyboard_open(); }
 bool overlay_settings_open() { return s_menu_open; }
 void overlay_open_page(int page)
 {

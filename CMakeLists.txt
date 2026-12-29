@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(SheikahRecomp VERSION 0.1.5 LANGUAGES C CXX)
+project(SheikahRecomp VERSION 0.1.6 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -94,6 +94,7 @@ add_executable(SheikahRecomp
   runtime/system/fs.cpp
   runtime/system/gx2.cpp
   runtime/system/hle.cpp
+  runtime/system/swkbd.cpp
   runtime/system/system_libs.cpp
   runtime/input/actions.cpp
   runtime/input/input.cpp

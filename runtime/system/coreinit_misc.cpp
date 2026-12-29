@@ -211,6 +211,7 @@ HLE_FUNC(coreinit, OSDynLoad_FindExport) {
     uint32_t addr = 0;
     for (uint32_t i = 0; i < g_ppc_import_count; i++)
         if (sym == g_ppc_imports[i].name && !g_ppc_imports[i].is_data) { addr = g_ppc_imports[i].addr; break; }
+    if (!addr && mod.rfind("swkbd", 0) == 0) addr = hle_thunk_for("swkbd", sym.c_str());
     logf("os: OSDynLoad_FindExport(%s, %s) -> %08X", mod.c_str(), sym.c_str(), addr);
     if (ARG(3)) wr32(ARG(3), addr);
     RET(addr ? 0 : 0xBAD10001u);

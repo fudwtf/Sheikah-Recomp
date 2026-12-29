@@ -27,6 +27,8 @@
 using namespace sheikah_vk;
 
 int g_sheikahTAA = 0;
+bool sheikah_upscale_wants();
+bool sheikah_upscale(VkCommandBuffer cmd, LatteTextureView* color, LatteTextureView* scene);
 uint32 g_sheikahPresents = 0;
 extern VkCommandBuffer g_sheikahViewportOf;
 extern VkViewport g_sheikahViewport;
@@ -832,10 +834,35 @@ bool sheikah_taa_wants(uint64 psHash)
 {
 	if (!(g_sheikahTAA || g_sheikahGen) && (g_sheikahAO || g_sheikahContact) && psHash == kFxaaHash)
 		reset_frame();
-	return (g_sheikahTAA || g_sheikahGen) && !s.failed && psHash == kFxaaHash;
+	return ((g_sheikahTAA || g_sheikahGen) && !s.failed || sheikah_upscale_wants()) && psHash == kFxaaHash;
 }
 
+static void want_full_size(LatteTextureView* color)
+{
+	sint32 w, h;
+	color->baseTexture->GetEffectiveSize(w, h, color->firstMip);
+	if (!g_sheikahFullW || (w == g_sheikahFullW && h == g_sheikahFullH) || (uint32)color->baseTexture->format != kFinalFormat)
+		return;
+	if (s_fullAddr != color->baseTexture->physAddress)
+		logf("upscale: final picture at %08X is %dx%d, making it %dx%d", color->baseTexture->physAddress, w, h, g_sheikahFullW, g_sheikahFullH);
+	s_fullAddr = color->baseTexture->physAddress;
+	sheikah_texture_renew(color->baseTexture);
+}
+
+static bool follow_motion(VkCommandBuffer cmd, LatteTextureView* color, LatteTextureView* scene);
+
 bool sheikah_taa_resolve(VkCommandBuffer cmd, LatteTextureView* color, LatteTextureView* scene)
+{
+	bool drawn = false;
+	if (color && scene && sheikah_upscale_wants())
+	{
+		want_full_size(color);
+		drawn = sheikah_upscale(cmd, color, scene);
+	}
+	return ((g_sheikahTAA || g_sheikahGen) && !s.failed && follow_motion(cmd, color, scene)) || drawn;
+}
+
+static bool follow_motion(VkCommandBuffer cmd, LatteTextureView* color, LatteTextureView* scene)
 {
 	const float usedJx = jitter_active() ? s.jx : 0.0f, usedJy = jitter_active() ? s.jy : 0.0f;
 	const bool gap = !s.resolvedOnce || g_sheikahPresents - s.lastResolve > 3;
@@ -862,13 +889,7 @@ bool sheikah_taa_resolve(VkCommandBuffer cmd, LatteTextureView* color, LatteText
 		return std::pair<uint32, uint32>(w, h);
 	};
 	const auto [outW, outH] = size_of(color);
-	if (g_sheikahFullW && (outW != (uint32)g_sheikahFullW || outH != (uint32)g_sheikahFullH) && (uint32)color->baseTexture->format == kFinalFormat)
-	{
-		if (s_fullAddr != color->baseTexture->physAddress)
-			logf("upscale: final picture at %08X is %ux%u, making it %dx%d", color->baseTexture->physAddress, outW, outH, g_sheikahFullW, g_sheikahFullH);
-		s_fullAddr = color->baseTexture->physAddress;
-		sheikah_texture_renew(color->baseTexture);
-	}
+	want_full_size(color);
 	const auto [w, h] = size_of(scene);
 	const auto [dw, dh] = size_of(best->depthView);
 	if (w != dw || h != dh)

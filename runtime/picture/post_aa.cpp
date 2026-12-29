@@ -361,10 +361,9 @@ void main()
 	}
 }
 
-bool sheikah_post_aa(VkCommandBuffer cmd, LatteTextureViewVk* in, VkImageView& outView, VkSampler& linear, VkSampler& nearest, uint32& generation)
+bool sheikah_smaa(VkCommandBuffer cmd, LatteTextureViewVk* in, VkImageView& outView, VkSampler& linear, VkSampler& nearest, uint32& generation)
 {
-	g_sheikahPresents++;
-	if (g_sheikahPostAA != 1 || s.failed)
+	if (s.failed)
 		return false;
 	if (!s.ready)
 	{
@@ -412,4 +411,10 @@ bool sheikah_post_aa(VkCommandBuffer cmd, LatteTextureViewVk* in, VkImageView& o
 	nearest = s.nearest;
 	generation = s.generation;
 	return true;
+}
+
+bool sheikah_post_aa(VkCommandBuffer cmd, LatteTextureViewVk* in, VkImageView& outView, VkSampler& linear, VkSampler& nearest, uint32& generation)
+{
+	g_sheikahPresents++;
+	return g_sheikahPostAA == 1 && sheikah_smaa(cmd, in, outView, linear, nearest, generation);
 }

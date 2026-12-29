@@ -2452,7 +2452,7 @@ index 9ea4b5f..44da0f0 100644
  	// for detecting multiple references during the same drawcall
  	uint32 lockTextureUpdateId{}; // set to current texture update id whenever texture is bound and used
 diff --git a/src/Cafe/HW/Latte/Core/LatteTextureCache.cpp b/src/Cafe/HW/Latte/Core/LatteTextureCache.cpp
-index d6a4a59..58f3cb7 100644
+index d6a4a59..77553bf 100644
 --- a/src/Cafe/HW/Latte/Core/LatteTextureCache.cpp
 +++ b/src/Cafe/HW/Latte/Core/LatteTextureCache.cpp
 @@ -3,6 +3,7 @@
@@ -2550,6 +2550,50 @@ index d6a4a59..58f3cb7 100644
  	LatteTC_UnregisterTexture(texture);
  	LatteMRT::NotifyTextureDeletion(texture);
  	LatteTextureReadback_NotifyTextureDeletion(texture);
+@@ -361,7 +386,9 @@ bool LatteTC_CleanupCheckTexture(LatteTexture* texture, uint32 currentTick)
+ 	if( !texture->isUpdatedOnGPU )
+ 	{
+ 		// RAM-only textures are safe to be deleted since we can always restore them from RAM
+-		if( ticksSinceLastAccess >= (120*1000) && framesSinceLastAccess >= 2000 )
++		extern bool sheikah_memory_tight();
++		const bool tight = framesSinceLastAccess >= 300 && sheikah_memory_tight();
++		if( ticksSinceLastAccess >= (tight ? 20*1000 : 120*1000) && framesSinceLastAccess >= (tight ? 300 : 2000) )
+ 		{
+ 			LatteTexture_Delete(texture);
+ 			return true;
+@@ -432,7 +459,7 @@ std::vector<LatteTexture*> LatteTC_GetDeleteableTextures()
+ 
+ 	for (auto& itr : g_allTextures)
+ 	{
+-		if(itr->lastAccessFrameCount == 0)
++		if(!itr || itr->lastAccessFrameCount == 0)
+ 			continue; // not initialized
+ 		uint32 framesSinceLastAccess = currentFrameCount - itr->lastAccessFrameCount;
+ 		if(framesSinceLastAccess < 3)
+@@ -451,6 +478,23 @@ std::vector<LatteTexture*> LatteTC_GetDeleteableTextures()
+ 	return texList;
+ }
+ 
++std::vector<LatteTexture*> sheikah_unused_textures(bool drawn)
++{
++	std::vector<LatteTexture*> list;
++	if (!drawn)
++	{
++		list = LatteTC_GetDeleteableTextures();
++	}
++	else
++	{
++		for (LatteTexture* t : g_allTextures)
++			if (t && t->isUpdatedOnGPU && t->lastAccessFrameCount != 0 && LatteGPUState.frameCounter - t->lastAccessFrameCount > 300)
++				list.push_back(t);
++	}
++	std::sort(list.begin(), list.end(), [](const LatteTexture* a, const LatteTexture* b) { return a->lastAccessFrameCount < b->lastAccessFrameCount; });
++	return list;
++}
++
+ void LatteTC_UnloadAllTextures()
+ {
+ 	std::vector<LatteTexture*> allTexturesCopy = LatteTexture::GetAllTextures();
 diff --git a/src/Cafe/HW/Latte/Core/LatteTextureLoader.cpp b/src/Cafe/HW/Latte/Core/LatteTextureLoader.cpp
 index 03722eb..0cb8b1f 100644
 --- a/src/Cafe/HW/Latte/Core/LatteTextureLoader.cpp
@@ -3194,7 +3238,7 @@ index a43b7ee..72d0382 100644
 +	delete s_fit_shader_ud;
  }
 diff --git a/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h b/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h
-index 433a330..21283bd 100644
+index 433a330..f54bdbf 100644
 --- a/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h
 +++ b/src/Cafe/HW/Latte/Renderer/RendererOuputShader.h
 @@ -16,6 +16,9 @@ public:
@@ -3207,7 +3251,7 @@ index 433a330..21283bd 100644
  	};
  	enum Shader
  	{
-@@ -50,6 +53,13 @@ public:
+@@ -50,12 +53,22 @@ public:
  	static RendererOutputShader* s_hermit_shader;
  	static RendererOutputShader* s_hermit_shader_ud;
  
@@ -3221,13 +3265,20 @@ index 433a330..21283bd 100644
  	static std::string GetOpenGlVertexSource(bool render_upside_down);
  	static std::string GetVulkanVertexSource(bool render_upside_down);
  	static std::string GetMetalVertexSource(bool render_upside_down);
-@@ -65,6 +75,9 @@ private:
+ 
+ 	static std::string PrependFragmentPreamble(const std::string& shaderSrc);
+ 
++	static const std::string s_fsr_shader_source;
++	static const std::string s_fit_shader_source;
++
+ protected:
+ 	std::unique_ptr<RendererShader> m_vertex_shader;
+ 	std::unique_ptr<RendererShader> m_fragment_shader;
+@@ -65,6 +78,7 @@ private:
  	static const std::string s_copy_shader_source;
  	static const std::string s_bicubic_shader_source;
  	static const std::string s_hermite_shader_source;
 +	static const std::string s_cas_shader_source;
-+	static const std::string s_fsr_shader_source;
-+	static const std::string s_fit_shader_source;
  
  	static const std::string s_bicubic_shader_source_vk;
  	static const std::string s_hermite_shader_source_vk;
@@ -4194,10 +4245,55 @@ index 9f1199e..53eabae 100644
  	uint32 m_acquireIndex = 0;
  	std::vector<VkSemaphore> m_acquireSemaphores; // indexed by m_acquireIndex
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.cpp
-index 54ca20c..30e7df9 100644
+index 54ca20c..57493d3 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.cpp
-@@ -183,8 +183,8 @@ VKRSynchronizedHeapAllocator::VKRSynchronizedHeapAllocator(class VKRMemoryManage
+@@ -31,14 +31,27 @@ void VKRSynchronizedRingAllocator::allocateAdditionalUploadBuffer(uint32 sizeReq
+ 	AllocatorBuffer_t newBuffer{};
+ 	newBuffer.writeIndex = 0;
+ 	newBuffer.basePtr = nullptr;
+-	if (m_bufferType == VKR_BUFFER_TYPE::STAGING)
+-		m_vkrMemMgr->CreateBuffer(bufferAllocSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT, newBuffer.vk_buffer, newBuffer.vk_mem);
+-	else if (m_bufferType == VKR_BUFFER_TYPE::INDEX)
+-		m_vkrMemMgr->CreateBuffer(bufferAllocSize, VK_BUFFER_USAGE_INDEX_BUFFER_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, newBuffer.vk_buffer, newBuffer.vk_mem);
+-	else if (m_bufferType == VKR_BUFFER_TYPE::STRIDE)
+-		m_vkrMemMgr->CreateBuffer(bufferAllocSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT, newBuffer.vk_buffer, newBuffer.vk_mem);
+-	else
+-		cemu_assert_debug(false);
++	VkBufferUsageFlags usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
++	VkMemoryPropertyFlags properties = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT;
++	if (m_bufferType != VKR_BUFFER_TYPE::STAGING)
++	{
++		usage = m_bufferType == VKR_BUFFER_TYPE::INDEX ? VK_BUFFER_USAGE_INDEX_BUFFER_BIT : VK_BUFFER_USAGE_VERTEX_BUFFER_BIT;
++		properties |= VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
++	}
++	const uint32 smallest = (sizeRequiredForAlloc + 0xFFFFF) & ~0xFFFFFu;
++	bool freed = false;
++	while (!m_vkrMemMgr->CreateBuffer(bufferAllocSize, usage, properties, newBuffer.vk_buffer, newBuffer.vk_mem))
++	{
++		if (bufferAllocSize > smallest)
++		{
++			bufferAllocSize = std::max(bufferAllocSize / 2, smallest);
++			continue;
++		}
++		if (freed)
++			m_vkr->UnrecoverableError("Ran out of memory for uploads");
++		freed = true;
++		VulkanRenderer::GetInstance()->FreeDeletedObjects();
++	}
+ 
+ 	void* bufferPtr = nullptr;
+ 	vkMapMemory(m_vkr->GetLogicalDevice(), newBuffer.vk_mem, 0, VK_WHOLE_SIZE, 0, &bufferPtr);
+@@ -101,6 +114,8 @@ VKRSynchronizedRingAllocator::AllocatorReservation_t VKRSynchronizedRingAllocato
+ 		res.bufferIndex = itr.index;
+ 		return res;
+ 	}
++	if (m_buffers.size() >= 4 && VulkanRenderer::GetInstance()->WaitForOlderCommandBuffer())
++		return AllocateBufferMemory(size, alignment);
+ 	// allocate new buffer
+ 	allocateAdditionalUploadBuffer(size);
+ 	return AllocateBufferMemory(size, alignment);
+@@ -183,8 +198,8 @@ VKRSynchronizedHeapAllocator::VKRSynchronizedHeapAllocator(class VKRMemoryManage
  VKRSynchronizedHeapAllocator::AllocatorReservation* VKRSynchronizedHeapAllocator::AllocateBufferMemory(uint32 size, uint32 alignment)
  {
  	CHAddr addr = m_chunkedHeap.alloc(size, alignment);
@@ -4207,7 +4303,7 @@ index 54ca20c..30e7df9 100644
  	res->bufferIndex = addr.chunkIndex;
  	res->bufferOffset = addr.offset;
  	res->size = size;
-@@ -197,10 +197,7 @@ void VKRSynchronizedHeapAllocator::FreeReservation(AllocatorReservation* uploadR
+@@ -197,10 +212,7 @@ void VKRSynchronizedHeapAllocator::FreeReservation(AllocatorReservation* uploadR
  {
  	// put the allocation on a delayed release queue for the current command buffer
  	uint64 currentCommandBufferId = VulkanRenderer::GetInstance()->GetCurrentCommandBufferId();
@@ -4219,7 +4315,97 @@ index 54ca20c..30e7df9 100644
  	m_poolAllocatorReservation.freeObj(uploadReservation);
  }
  
-@@ -314,7 +311,6 @@ uint32 VkTextureChunkedHeap::allocateNewChunk(uint32 chunkIndex, uint32 minimumA
+@@ -250,6 +262,56 @@ VkTextureChunkedHeap::~VkTextureChunkedHeap()
+ 	}
+ }
+ 
++static uint64 s_sheikahChunkBytes = 0;
++
++static uint64 sheikah_texture_cap()
++{
++	static const uint64 most = getenv("SHEIKAH_TEXTURE_MB") ? strtoull(getenv("SHEIKAH_TEXTURE_MB"), nullptr, 10) << 20 : ~0ull;
++	return most;
++}
++
++bool sheikah_memory_tight()
++{
++	extern bool sheikah_video_memory(float& used, float& budget, float& total);
++	static uint32 checked = 0;
++	static bool tight = false;
++	const uint32 now = GetTickCount();
++	if (now - checked < 1000)
++		return tight;
++	checked = now;
++	float used = 0, budget = 0, total = 0;
++	const bool was = tight;
++	tight = s_sheikahChunkBytes > sheikah_texture_cap() / 100 * 85 || (sheikah_video_memory(used, budget, total) && used > budget * 0.85f);
++	if (tight && !was)
++		cemuLog_log(LogType::Force, "graphics memory is getting full: {:.2f} of {:.2f} GB, textures {} MB", used, budget, s_sheikahChunkBytes >> 20);
++	return tight;
++}
++
++void VkTextureChunkedHeap::giveBack()
++{
++	releaseEmptyChunks([this](uint32 index, uint32 size) {
++		vkFreeMemory(VulkanRenderer::GetInstance()->GetLogicalDevice(), m_list_chunkInfo[index].mem, nullptr);
++		m_list_chunkInfo[index].mem = VK_NULL_HANDLE;
++		s_sheikahChunkBytes -= size;
++	});
++}
++
++static VkDeviceMemory sheikah_own_memory(const std::vector<uint32>& types, VkDeviceSize size)
++{
++	if (s_sheikahChunkBytes + size > sheikah_texture_cap())
++		return VK_NULL_HANDLE;
++	for (const uint32 type : types)
++	{
++		VkMemoryAllocateInfo info{ VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, nullptr, size, type };
++		VkDeviceMemory memory;
++		if (vkAllocateMemory(VulkanRenderer::GetInstance()->GetLogicalDevice(), &info, nullptr, &memory) != VK_SUCCESS)
++			continue;
++		s_sheikahChunkBytes += size;
++		return memory;
++	}
++	return VK_NULL_HANDLE;
++}
++
+ uint32 VkTextureChunkedHeap::allocateNewChunk(uint32 chunkIndex, uint32 minimumAllocationSize)
+ {
+ 	cemu_assert_debug(m_list_chunkInfo.size() == chunkIndex);
+@@ -275,8 +337,13 @@ uint32 VkTextureChunkedHeap::allocateNewChunk(uint32 chunkIndex, uint32 minimumA
+ 	};
+ 	hostLocalMemoryTypeIndices.erase(std::remove_if(hostLocalMemoryTypeIndices.begin(), hostLocalMemoryTypeIndices.end(), pred), hostLocalMemoryTypeIndices.end());
+ 	// allocate chunk memory
+-	for (sint32 t = 0; t < 3; t++)
++	for (sint32 t = 0; t < 8; t++)
+ 	{
++		if (s_sheikahChunkBytes + allocationSize > sheikah_texture_cap())
++		{
++			deviceLocalMemoryTypeIndices.clear();
++			hostLocalMemoryTypeIndices.clear();
++		}
+ 		// attempt to allocate from device local memory first
+ 		for (auto memType : deviceLocalMemoryTypeIndices)
+ 		{
+@@ -290,6 +357,8 @@ uint32 VkTextureChunkedHeap::allocateNewChunk(uint32 chunkIndex, uint32 minimumA
+ 			if (r != VK_SUCCESS)
+ 				continue;
+ 			m_list_chunkInfo[chunkIndex].mem = imageMemory;
++			m_list_chunkInfo[chunkIndex].memType = memType;
++			s_sheikahChunkBytes += allocationSize;
+ 			return allocationSize;
+ 		}
+ 		// attempt to allocate from host-local memory
+@@ -305,6 +374,8 @@ uint32 VkTextureChunkedHeap::allocateNewChunk(uint32 chunkIndex, uint32 minimumA
+ 			if (r != VK_SUCCESS)
+ 				continue;
+ 			m_list_chunkInfo[chunkIndex].mem = imageMemory;
++			m_list_chunkInfo[chunkIndex].memType = memType;
++			s_sheikahChunkBytes += allocationSize;
+ 			return allocationSize;
+ 		}
+ 		// retry with smaller size if possible
+@@ -314,7 +385,6 @@ uint32 VkTextureChunkedHeap::allocateNewChunk(uint32 chunkIndex, uint32 minimumA
  		cemuLog_log(LogType::Force, "Failed to allocate texture memory chunk with size {}MB. Trying again with smaller allocation size", allocationSize / 1024 / 1024);
  	}
  	cemuLog_log(LogType::Force, "Unable to allocate image memory chunk ({} heaps)", deviceLocalMemoryTypeIndices.size());
@@ -4227,24 +4413,141 @@ index 54ca20c..30e7df9 100644
  	return 0;
  }
  
-@@ -584,6 +580,12 @@ VkImageMemAllocation* VKRMemoryManager::imageMemoryAllocate(VkImage image)
+@@ -582,31 +652,74 @@ VkImageMemAllocation* VKRMemoryManager::imageMemoryAllocate(VkImage image)
+ 	// alloc mem from heap
+ 	uint32 allocationSize = (uint32)memRequirements.size;
  
- 	CHAddr mem = texHeap->allocMem(allocationSize, (uint32)memRequirements.alignment);
- 	if (!mem.isValid())
-+	{
-+		extern void sheikah_drop_images();
-+		sheikah_drop_images();
+-	CHAddr mem = texHeap->allocMem(allocationSize, (uint32)memRequirements.alignment);
+-	if (!mem.isValid())
+-	{
+-		// allocation failed, try to make space by deleting textures
+-		// todo - improve this algorithm
+-		std::vector<LatteTexture*> deleteableTextures = LatteTC_GetDeleteableTextures();
+-		// delete up to 20 textures from the deletable textures list, then retry allocation
+-		while (!deleteableTextures.empty())
++	extern void sheikah_drop_images();
++	extern std::vector<LatteTexture*> sheikah_unused_textures(bool drawn);
++	CHAddr mem = CHAddr::getInvalid();
++	VkDeviceMemory own = VK_NULL_HANDLE;
++	auto alone = [&]() {
++		if (allocationSize >= 32 * 1024 * 1024)
++			own = sheikah_own_memory(FindMemoryTypes(typeFilter, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT), memRequirements.size);
++		return own != VK_NULL_HANDLE;
++	};
++	if (!alone())
 +		mem = texHeap->allocMem(allocationSize, (uint32)memRequirements.alignment);
++	auto from_any_heap = [&]() {
++		for (auto& [filter, heap] : map_textureHeap)
++			heap->giveBack();
++		if (alone())
++			return true;
++		mem = texHeap->allocMem(allocationSize, (uint32)memRequirements.alignment);
++		for (auto& [filter, heap] : map_textureHeap)
+ 		{
+-			size_t numDelete = deleteableTextures.size();
+-			if (numDelete > 20)
+-				numDelete = 20;
+-			for (size_t i = 0; i < numDelete; i++)
+-				LatteTexture_Delete(deleteableTextures[i]);
+-			deleteableTextures.erase(deleteableTextures.begin(), deleteableTextures.begin() + numDelete);
+-			mem = texHeap->allocMem(allocationSize, (uint32)memRequirements.alignment);
+ 			if (mem.isValid())
+ 				break;
++			if (heap.get() == texHeap)
++				continue;
++			mem = heap->allocMem(allocationSize, (uint32)memRequirements.alignment);
++			if (!mem.isValid())
++				continue;
++			if (memRequirements.memoryTypeBits >> heap->getChunkType(mem.chunkIndex) & 1)
++			{
++				texHeap = heap.get();
++				typeFilter = filter;
++				break;
++			}
++			heap->freeMem(mem);
++			mem = CHAddr::getInvalid();
+ 		}
+-		if (!mem.isValid())
++		return mem.isValid();
++	};
++	if (!mem.isValid() && !own)
++	{
++		sheikah_drop_images();
++		from_any_heap();
 +	}
-+	if (!mem.isValid())
++	for (const bool drawn : { false, true })
++	{
++		if (mem.isValid() || own)
++			break;
++		const std::vector<LatteTexture*> unused = sheikah_unused_textures(drawn);
++		size_t gone = 0;
++		while (!mem.isValid() && !own && gone < unused.size())
+ 		{
+-			m_vkr->UnrecoverableError("Ran out of VRAM for textures");
++			for (const size_t end = std::min(gone + 20, unused.size()); gone < end; gone++)
++				LatteTexture_Delete(unused[gone]);
++			m_vkr->FreeDeletedObjects();
++			sheikah_drop_images();
++			from_any_heap();
+ 		}
++		cemuLog_log(LogType::Force, "graphics memory is full: {} old textures dropped, {}", gone, mem.isValid() || own ? "enough" : "not enough");
+ 	}
++	if (!mem.isValid() && !own)
++		m_vkr->UnrecoverableError("Ran out of VRAM for textures");
+ 
++	if (own)
++	{
++		vkBindImageMemory(m_vkr->GetLogicalDevice(), image, own, 0);
++		auto* alone = new VkImageMemAllocation(typeFilter, mem, allocationSize);
++		alone->own = own;
++		return alone;
++	}
+ 	vkBindImageMemory(m_vkr->GetLogicalDevice(), image, texHeap->getChunkMem(mem.chunkIndex), mem.offset);
+ 
+ 	return new VkImageMemAllocation(typeFilter, mem, allocationSize);
+@@ -614,6 +727,13 @@ VkImageMemAllocation* VKRMemoryManager::imageMemoryAllocate(VkImage image)
+ 
+ void VKRMemoryManager::imageMemoryFree(VkImageMemAllocation* imageMemAllocation)
+ {
++	if (imageMemAllocation->own)
++	{
++		vkFreeMemory(m_vkr->GetLogicalDevice(), imageMemAllocation->own, nullptr);
++		s_sheikahChunkBytes -= imageMemAllocation->allocationSize;
++		delete imageMemAllocation;
++		return;
++	}
+ 	auto heapItr = map_textureHeap.find(imageMemAllocation->typeFilter);
+ 	if (heapItr == map_textureHeap.end())
  	{
- 		// allocation failed, try to make space by deleting textures
- 		// todo - improve this algorithm
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.h b/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.h
-index b81b65e..437e973 100644
+index b81b65e..ab53462 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.h
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VKRMemoryManager.h
-@@ -206,12 +206,6 @@ private:
+@@ -40,6 +40,7 @@ struct VkImageMemAllocation
+ 	uint32 typeFilter;
+ 	CHAddr mem;
+ 	uint32 allocationSize;
++	VkDeviceMemory own = VK_NULL_HANDLE;
+ 
+ 	uint32 getAllocationSize() { return allocationSize; }
+ };
+@@ -52,9 +53,14 @@ public:
+ 
+ 	struct ChunkInfo
+ 	{
+-		VkDeviceMemory mem;
++		VkDeviceMemory mem = VK_NULL_HANDLE;
++		uint32 memType = 0;
+ 	};
+ 
++	uint32 getChunkType(uint32 index) const { return m_list_chunkInfo[index].memType; }
++
++	void giveBack();
++
+ 	CHAddr allocMem(uint32 size, uint32 alignment)
+ 	{
+ 		if (alignment < 4)
+@@ -206,12 +212,6 @@ private:
  // heap style allocator with released memory being freed after the current command buffer finishes
  class VKRSynchronizedHeapAllocator
  {
@@ -4257,7 +4560,7 @@ index b81b65e..437e973 100644
    public:
  	VKRSynchronizedHeapAllocator(class VKRMemoryManager* vkMemoryManager, VKR_BUFFER_TYPE bufferType, size_t minimumBufferAllocSize);
  	VKRSynchronizedHeapAllocator(const VKRSynchronizedHeapAllocator&) = delete; // disallow copy
-@@ -224,6 +218,7 @@ class VKRSynchronizedHeapAllocator
+@@ -224,6 +224,7 @@ class VKRSynchronizedHeapAllocator
  		uint32 bufferOffset;
  		uint32 size;
  		uint32 bufferIndex;
@@ -4265,7 +4568,7 @@ index b81b65e..437e973 100644
  	};
  
  	AllocatorReservation* AllocateBufferMemory(uint32 size, uint32 alignment);
-@@ -237,13 +232,12 @@ class VKRSynchronizedHeapAllocator
+@@ -237,13 +238,12 @@ class VKRSynchronizedHeapAllocator
  	const class VKRMemoryManager* m_vkrMemMgr;
  	VkBufferChunkedHeap m_chunkedHeap;
  	// allocations
@@ -4280,7 +4583,7 @@ index b81b65e..437e973 100644
  
  class VKRMemoryManager
  {
-@@ -282,7 +276,7 @@ public:
+@@ -282,7 +282,7 @@ public:
  
  	void cleanupBuffers(uint64 latestFinishedCommandBufferId)
  	{
@@ -5328,7 +5631,7 @@ index 7cba293..e6d90c1 100644
  };
 \ No newline at end of file
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
-index 599190a..bc4e051 100644
+index 599190a..a5c9736 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
 @@ -3,12 +3,16 @@
@@ -5883,10 +6186,26 @@ index 599190a..bc4e051 100644
  	draw_endRenderPass();
  
  	occlusionQuery_notifyEndCommandBuffer();
-@@ -2314,6 +2500,27 @@ void VulkanRenderer::WaitCommandBufferFinished(uint64 commandBufferId)
+@@ -2314,6 +2500,43 @@ void VulkanRenderer::WaitCommandBufferFinished(uint64 commandBufferId)
  		WaitForNextFinishedCommandBuffer();
  }
  
++bool VulkanRenderer::WaitForOlderCommandBuffer()
++{
++	if (m_commandBufferSyncIndex == m_commandBufferIndex)
++		return false;
++	WaitForNextFinishedCommandBuffer();
++	return true;
++}
++
++void VulkanRenderer::FreeDeletedObjects()
++{
++	while (m_commandBufferSyncIndex != m_commandBufferIndex)
++		WaitForNextFinishedCommandBuffer();
++	for (int pass = 0; pass < 3; pass++)
++		ProcessDestructionQueue();
++}
++
 +VkPipeline VulkanRenderer::CreatePipelineWithCache(const VkGraphicsPipelineCreateInfo& info)
 +{
 +	VkPipeline pipeline = VK_NULL_HANDLE;
@@ -5911,7 +6230,7 @@ index 599190a..bc4e051 100644
  void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  {
  	SetThreadName("vkDriverPlCache");
-@@ -2340,7 +2547,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2340,7 +2563,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  		m_pipeline_cache_semaphore.wait();
  		if (m_destructionRequested)
  			return;
@@ -5920,7 +6239,7 @@ index 599190a..bc4e051 100644
  		{
  			if (m_destructionRequested)
  				return;
-@@ -2349,14 +2556,27 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2349,14 +2572,27 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  
  		// always prioritize the compiler threads over this thread
  		// avoid calling stalling lock() since it will block other threads from entering even when the lock is currently held in shared mode
@@ -5951,7 +6270,7 @@ index 599190a..bc4e051 100644
  			res = vkGetPipelineCacheData(m_logicalDevice, m_pipeline_cache, &size, cacheData.data());
  			m_pipeline_cache_semaphore.reset();
  			m_pipeline_cache_save_mutex.unlock();
-@@ -2364,11 +2584,19 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2364,11 +2600,19 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  			if (res == VK_SUCCESS)
  			{
  
@@ -5972,7 +6291,7 @@ index 599190a..bc4e051 100644
  
  					cache_size = size;
  					cemuLog_logDebug(LogType::Force, "pipeline cache saved");
-@@ -2388,6 +2616,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2388,6 +2632,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  			m_pipeline_cache_semaphore.reset();
  			m_pipeline_cache_save_mutex.unlock();
  		}
@@ -5980,7 +6299,7 @@ index 599190a..bc4e051 100644
  	}
  }
  
-@@ -2870,7 +3099,9 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
+@@ -2870,7 +3115,9 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
  	multisampling.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
  
  	VkPipelineColorBlendAttachmentState colorBlendAttachment{};
@@ -5991,7 +6310,7 @@ index 599190a..bc4e051 100644
  	colorBlendAttachment.blendEnable = VK_FALSE;
  
  	VkPipelineColorBlendStateCreateInfo colorBlending{};
-@@ -2930,7 +3161,7 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
+@@ -2930,7 +3177,7 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
  
  bool VulkanRenderer::AcquireNextSwapchainImage(bool mainWindow)
  {
@@ -6000,7 +6319,7 @@ index 599190a..bc4e051 100644
  		return false;
  
  	if(!mainWindow && m_destroyPadSwapchainNextAcquire.test())
-@@ -2967,6 +3198,7 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
+@@ -2967,6 +3214,7 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
  	if (mainWindow)
  	{
  		ImGui_ImplVulkan_Shutdown();
@@ -6008,7 +6327,7 @@ index 599190a..bc4e051 100644
  		WindowSystem::GetWindowPhysSize(size.x, size.y);
  	}
  	else
-@@ -2975,25 +3207,54 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
+@@ -2975,25 +3223,54 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
  	}
  
  	chainInfo.swapchainImageIndex = -1;
@@ -6065,7 +6384,7 @@ index 599190a..bc4e051 100644
  
  	int width, height;
  	if (mainWindow)
-@@ -3006,15 +3267,27 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
+@@ -3006,15 +3283,27 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
  
  	if(stateChanged)
  	{
@@ -6095,7 +6414,7 @@ index 599190a..bc4e051 100644
  	}
  
  	chainInfo.m_shouldRecreate = false;
-@@ -3022,6 +3295,10 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
+@@ -3022,6 +3311,10 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
  	return true;
  }
  
@@ -6106,7 +6425,7 @@ index 599190a..bc4e051 100644
  void VulkanRenderer::SwapBuffer(bool mainWindow)
  {
  	if(!AcquireNextSwapchainImage(mainWindow))
-@@ -3033,10 +3310,19 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3033,10 +3326,19 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  	{
  		// set the swapchain image to a defined state
  		VkClearColorValue clearColor{ 0, 0, 0, 0 };
@@ -6127,7 +6446,7 @@ index 599190a..bc4e051 100644
  
  	VkSemaphore presentSemaphore = chainInfo.m_presentSemaphores[chainInfo.swapchainImageIndex];
  	SubmitCommandBuffer(presentSemaphore); // submit all command and signal semaphore
-@@ -3044,8 +3330,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3044,8 +3346,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  	cemu_assert_debug(m_numSubmittedCmdBuffers > 0);
  
  	// wait for the previous frame to finish rendering
@@ -6141,7 +6460,7 @@ index 599190a..bc4e051 100644
  
  	chainInfo.WaitAvailableFence();
  
-@@ -3062,7 +3351,24 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3062,7 +3367,24 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  
  	// if present_wait is available and enabled, add frame markers to present requests
  	// and limit the number of queued present operations
@@ -6167,7 +6486,7 @@ index 599190a..bc4e051 100644
  	{
  		presentId.sType = VK_STRUCTURE_TYPE_PRESENT_ID_KHR;
  		presentId.swapchainCount = 1;
-@@ -3079,11 +3385,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3079,11 +3401,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  	}
  
  	VkResult result = vkQueuePresentKHR(m_presentQueue, &presentInfo);
@@ -6183,7 +6502,7 @@ index 599190a..bc4e051 100644
  		chainInfo.m_shouldRecreate = true;
  
  	if(result >= 0)
-@@ -3137,10 +3443,10 @@ void VulkanRenderer::ClearColorbuffer(bool padView)
+@@ -3137,10 +3459,10 @@ void VulkanRenderer::ClearColorbuffer(bool padView)
  		return;
  
  	VkClearColorValue clearColor{ 0, 0, 0, 0 };
@@ -6196,7 +6515,7 @@ index 599190a..bc4e051 100644
  {
  	draw_endRenderPass();
  
-@@ -3149,7 +3455,7 @@ void VulkanRenderer::ClearColorImageRaw(VkImage image, uint32 sliceIndex, uint32
+@@ -3149,7 +3471,7 @@ void VulkanRenderer::ClearColorImageRaw(VkImage image, uint32 sliceIndex, uint32
  	subresourceRange.baseMipLevel = mipIndex;
  	subresourceRange.levelCount = 1;
  	subresourceRange.baseArrayLayer = sliceIndex;
@@ -6205,7 +6524,7 @@ index 599190a..bc4e051 100644
  
  	barrier_image<SYNC_OP::ANY_TRANSFER | SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE, SYNC_OP::ANY_TRANSFER>(image, subresourceRange, inputLayout, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
  
-@@ -3201,7 +3507,7 @@ void VulkanRenderer::ClearColorImage(LatteTextureVk* vkTexture, uint32 sliceInde
+@@ -3201,7 +3523,7 @@ void VulkanRenderer::ClearColorImage(LatteTextureVk* vkTexture, uint32 sliceInde
  	imageObj->flagForCurrentCommandBuffer();
  
  	VkImageLayout inputLayout = vkTexture->GetImageLayout(subresourceRange);
@@ -6214,7 +6533,7 @@ index 599190a..bc4e051 100644
  	vkTexture->SetImageLayout(subresourceRange, outputLayout);
  }
  
-@@ -3213,6 +3519,7 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
+@@ -3213,6 +3535,7 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
  	auto& chainInfo = GetChainInfo(!padView);
  	LatteTextureViewVk* texViewVk = (LatteTextureViewVk*)texView;
  	draw_endRenderPass();
@@ -6222,7 +6541,7 @@ index 599190a..bc4e051 100644
  
  	// barrier for input texture
  	VkMemoryBarrier memoryBarrier{};
-@@ -3223,6 +3530,62 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
+@@ -3223,6 +3546,62 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
  	memoryBarrier.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_SHADER_READ_BIT;
  	vkCmdPipelineBarrier(m_state.currentCommandBuffer, srcStage, dstStage, 0, 1, &memoryBarrier, 0, nullptr, 0, nullptr);
  
@@ -6285,7 +6604,7 @@ index 599190a..bc4e051 100644
  	auto pipeline = backbufferBlit_createGraphicsPipeline(m_swapchainDescriptorSetLayout, padView, shader);
  
  	VkRenderPassBeginInfo renderPassInfo = {};
-@@ -3246,11 +3609,52 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
+@@ -3246,11 +3625,52 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
  	scissor.extent = chainInfo.getExtent();
  	vkCmdSetScissor(m_state.currentCommandBuffer, 0, 1, &scissor);
  
@@ -6340,7 +6659,7 @@ index 599190a..bc4e051 100644
  	{
  		VkClearAttachment clearAttachment{};
  		clearAttachment.clearValue = {0,0,0,0};
-@@ -3362,6 +3766,21 @@ VkDescriptorSet VulkanRenderer::backbufferBlit_createDescriptorSet(VkDescriptorS
+@@ -3362,6 +3782,21 @@ VkDescriptorSet VulkanRenderer::backbufferBlit_createDescriptorSet(VkDescriptorS
  	return result;
  }
  
@@ -6362,7 +6681,7 @@ index 599190a..bc4e051 100644
  void VulkanRenderer::renderTarget_setViewport(float x, float y, float width, float height, float nearZ, float farZ, bool halfZ)
  {
  	// the Vulkan renderer handles halfZ in the vertex shader
-@@ -3413,12 +3832,18 @@ void VulkanRenderer::rendertarget_bindFramebufferObject(LatteCachedFBO* cfbo)
+@@ -3413,12 +3848,18 @@ void VulkanRenderer::rendertarget_bindFramebufferObject(LatteCachedFBO* cfbo)
  
  void* VulkanRenderer::texture_acquireTextureUploadBuffer(uint32 size)
  {
@@ -6383,7 +6702,7 @@ index 599190a..bc4e051 100644
  }
  
  TextureDecoder* VulkanRenderer::texture_chooseDecodedFormat(Latte::E_GX2SURFFMT format, bool isDepth, Latte::E_DIM dim, uint32 width, uint32 height)
-@@ -3724,6 +4149,19 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
+@@ -3724,6 +4165,19 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
  		}
  	}
  
@@ -6403,7 +6722,7 @@ index 599190a..bc4e051 100644
  	// make sure all write operations to the src image have finished
  	barrier_image<SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER, SYNC_OP::ANY_TRANSFER>(srcVk, region.srcSubresource, VK_IMAGE_LAYOUT_GENERAL);
  	// make sure all read and write operations to the dst image have finished
-@@ -3736,6 +4174,28 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
+@@ -3736,6 +4190,28 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
  	barrier_image<SYNC_OP::ANY_TRANSFER, SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER>(dstVk, region.dstSubresource, dstVk->GetDefaultLayout());
  }
  
@@ -6432,7 +6751,7 @@ index 599190a..bc4e051 100644
  LatteTextureReadbackInfo* VulkanRenderer::texture_createReadback(LatteTextureView* textureView)
  {
  	auto* result = new LatteTextureReadbackInfoVk(m_logicalDevice, textureView);
-@@ -3854,6 +4314,8 @@ void VulkanRenderer::buffer_bindUniformBuffer(LatteConst::ShaderType shaderType,
+@@ -3854,6 +4330,8 @@ void VulkanRenderer::buffer_bindUniformBuffer(LatteConst::ShaderType shaderType,
  	}
  }
  
@@ -6441,7 +6760,7 @@ index 599190a..bc4e051 100644
  void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
  {
  	m_importedMemBaseAddress = 0x10000000;
-@@ -3871,13 +4333,23 @@ void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
+@@ -3871,13 +4349,23 @@ void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
  		}
  	}
  	*/
@@ -6467,7 +6786,7 @@ index 599190a..bc4e051 100644
  
  	VKRSynchronizedRingAllocator& vkMemAllocator = memoryManager->getStagingAllocator();
  
-@@ -3886,26 +4358,61 @@ void VulkanRenderer::bufferCache_upload(uint8* buffer, sint32 size, uint32 buffe
+@@ -3886,26 +4374,61 @@ void VulkanRenderer::bufferCache_upload(uint8* buffer, sint32 size, uint32 buffe
  
  	vkMemAllocator.FlushReservation(uploadResv);
  
@@ -6495,8 +6814,7 @@ index 599190a..bc4e051 100644
 +	vkCmdPipelineBarrier(m_state.currentCommandBuffer, stages | extraSrcStages, stages, 0, 1, &barrier, 0, nullptr, 0, nullptr);
 +	LatteStreamout_NotifyBarrier();
 +}
- 
--	barrier_sequentializeTransfer();
++
 +void VulkanRenderer::bufferCache_flushUploads()
 +{
 +	if (m_pendingUploads.empty())
@@ -6516,7 +6834,8 @@ index 599190a..bc4e051 100644
 +	m_pendingUploads.clear();
 +	bufferCache_barrier();
 +}
-+
+ 
+-	barrier_sequentializeTransfer();
 +void VulkanRenderer::bufferCache_syncForDraw()
 +{
 +	bufferCache_flushUploads();
@@ -6540,7 +6859,7 @@ index 599190a..bc4e051 100644
  
  	bool isOverlapping = (srcOffset + size) > dstOffset && (srcOffset) < (dstOffset + size);
  	cemu_assert_debug(!isOverlapping);
-@@ -3916,7 +4423,7 @@ void VulkanRenderer::bufferCache_copy(uint32 srcOffset, uint32 dstOffset, uint32
+@@ -3916,7 +4439,7 @@ void VulkanRenderer::bufferCache_copy(uint32 srcOffset, uint32 dstOffset, uint32
  	bufferCopy.size = size;
  	vkCmdCopyBuffer(m_state.currentCommandBuffer, m_bufferCache, m_bufferCache, 1, &bufferCopy);
  
@@ -6549,7 +6868,7 @@ index 599190a..bc4e051 100644
  }
  
  void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uint32 dstOffset, uint32 size)
-@@ -3933,20 +4440,16 @@ void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uin
+@@ -3933,20 +4456,16 @@ void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uin
  	else
  		dstBuffer = m_bufferCache;
  
@@ -6574,7 +6893,7 @@ index 599190a..bc4e051 100644
  }
  
  void VulkanRenderer::AppendOverlayDebugInfo()
-@@ -4015,8 +4518,15 @@ VKRObjectTexture::VKRObjectTexture()
+@@ -4015,8 +4534,15 @@ VKRObjectTexture::VKRObjectTexture()
  	performanceMonitor.vk.numImages.increment();
  }
  
@@ -6590,7 +6909,7 @@ index 599190a..bc4e051 100644
  	auto vkr = VulkanRenderer::GetInstance();
  	if (m_allocation)
  	{
-@@ -4037,6 +4547,7 @@ VKRObjectTextureView::VKRObjectTextureView(VKRObjectTexture* tex, VkImageView vi
+@@ -4037,6 +4563,7 @@ VKRObjectTextureView::VKRObjectTextureView(VKRObjectTexture* tex, VkImageView vi
  
  VKRObjectTextureView::~VKRObjectTextureView()
  {
@@ -6599,7 +6918,7 @@ index 599190a..bc4e051 100644
  	if (m_textureDefaultSampler[0] != VK_NULL_HANDLE)
  		vkDestroySampler(logicalDevice, m_textureDefaultSampler[0], nullptr);
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h
-index d975e11..5e96a93 100644
+index d975e11..9a29a3e 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h
 @@ -127,9 +127,12 @@ public:
@@ -6643,7 +6962,16 @@ index d975e11..5e96a93 100644
  	VkDevice GetLogicalDevice() const { return m_logicalDevice; }
  	VkPhysicalDevice GetPhysicalDevice() const { return m_physicalDevice; }
  
-@@ -268,12 +276,13 @@ public:
+@@ -257,6 +265,8 @@ public:
+ 	uint64 GetCurrentCommandBufferId() const;
+ 	bool HasCommandBufferFinished(uint64 commandBufferId) const;
+ 	void WaitCommandBufferFinished(uint64 commandBufferId);
++	void FreeDeletedObjects();
++	bool WaitForOlderCommandBuffer();
+ 
+ 	// resource destruction queue
+ 	void ReleaseDestructibleObject(VKRDestructibleObject* destructibleObject);
+@@ -268,12 +278,13 @@ public:
  	void PipelineCacheSaveThread(size_t cache_size);
  
  	void ClearColorbuffer(bool padView) override;
@@ -6658,7 +6986,7 @@ index d975e11..5e96a93 100644
  
  	robin_hood::unordered_flat_map<uint64, robin_hood::unordered_flat_map<uint64, PipelineInfo*> > m_pipeline_info_cache; // using robin_hood::unordered_flat_map is twice as fast (1-2% overall CPU time reduction)
  	void draw_debugPipelineHashState();
-@@ -308,6 +317,7 @@ public:
+@@ -308,6 +319,7 @@ public:
  	void texture_setLatteTexture(LatteTextureView* textureView, uint32 textureUnit) override;
  
  	void texture_copyImageSubData(LatteTexture* src, sint32 srcMip, sint32 effectiveSrcX, sint32 effectiveSrcY, sint32 srcSlice, LatteTexture* dst, sint32 dstMip, sint32 effectiveDstX, sint32 effectiveDstY, sint32 dstSlice, sint32 effectiveCopyWidth, sint32 effectiveCopyHeight, sint32 srcDepth) override;
@@ -6666,7 +6994,7 @@ index d975e11..5e96a93 100644
  	LatteTextureReadbackInfo* texture_createReadback(LatteTextureView* textureView) override;
  
  	// surface copy
-@@ -370,6 +380,8 @@ private:
+@@ -370,6 +382,8 @@ private:
  
  		// pipeline
  		VkPipeline currentPipeline{ VK_NULL_HANDLE };
@@ -6675,7 +7003,7 @@ index d975e11..5e96a93 100644
  
  		// renderpass
  		CachedFBOVk* activeRenderpassFBO{}; // the FBO of the currently active Vulkan renderpass
-@@ -408,6 +420,8 @@ private:
+@@ -408,6 +422,8 @@ private:
  			prevPolygonFrontScaleU32 = 0xFFFFFFFF;
  			prevPolygonFrontClampU32 = 0xFFFFFFFF;
  			currentPipeline = VK_NULL_HANDLE;
@@ -6684,7 +7012,7 @@ index d975e11..5e96a93 100644
  			for (auto& itr : currentVertexBinding)
  			{
  				itr.offset = 0xFFFFFFFF;
-@@ -467,6 +481,8 @@ private:
+@@ -467,6 +483,8 @@ private:
  			bool shader_float_controls = false; // VK_KHR_shader_float_controls
  			bool present_wait = false; // VK_KHR_present_wait
  			bool depth_clip_enable = false; // VK_EXT_depth_clip_enable
@@ -6693,7 +7021,7 @@ index d975e11..5e96a93 100644
  			bool pipeline_robustness = false; // VK_EXT_pipeline_robustness
  			bool attachment_feedback_loop_layout = false; // VK_EXT_attachment_feedback_loop_layout
  			bool attachment_feedback_loop_dynamic_state = false; // VK_EXT_attachment_feedback_loop_dynamic_state (this is forced to false if VK_EXT_attachment_feedback_loop_layout is not supported)
-@@ -552,6 +568,7 @@ private:
+@@ -552,6 +570,7 @@ private:
  	void draw_updateVertexBuffersDirectAccess();
  	void draw_updateUniformBuffersDirectAccess(LatteDecompilerShader* shader, const uint32 uniformBufferRegOffset, LatteConst::ShaderType shaderType);
  
@@ -6701,7 +7029,7 @@ index d975e11..5e96a93 100644
  	void draw_prepareDynamicOffsetsForDescriptorSet(uint32 shaderStageIndex, uint32* dynamicOffsets, sint32& numDynOffsets, const PipelineInfo* pipeline_info);
  	VkDescriptorSetInfo* draw_getOrCreateDescriptorSet(PipelineInfo* pipeline_info, LatteDecompilerShader* shader);
  	void draw_prepareDescriptorSets(PipelineInfo* pipeline_info, VkDescriptorSetInfo*& vertexDS, VkDescriptorSetInfo*& pixelDS, VkDescriptorSetInfo*& geometryDS);
-@@ -559,6 +576,7 @@ private:
+@@ -559,6 +578,7 @@ private:
  
  	// draw synchronization helper
  	void sync_inputTexturesChanged(bool withinFeedbackLoopRenderPass = false);
@@ -6709,7 +7037,7 @@ index d975e11..5e96a93 100644
  	void sync_RenderPassLoadTextures(CachedFBOVk* fboVk);
  	void sync_RenderPassStoreTextures(CachedFBOVk* fboVk);
  
-@@ -603,6 +621,9 @@ private:
+@@ -603,6 +623,9 @@ private:
  
  	Semaphore m_pipeline_cache_semaphore;
  	std::shared_mutex m_pipeline_cache_save_mutex;
@@ -6719,7 +7047,7 @@ index d975e11..5e96a93 100644
  	std::thread m_pipeline_cache_save_thread;
  	VkPipelineCache m_pipeline_cache{ nullptr };
  	std::unordered_map<uint64, VkPipeline> m_backbufferBlitPipelineCache;
-@@ -618,13 +639,18 @@ private:
+@@ -618,13 +641,18 @@ private:
  	uint32 m_uniformVarBufferWriteIndex = 0;
  	uint32 m_uniformVarBufferReadIndex = 0;
  
@@ -6742,7 +7070,7 @@ index d975e11..5e96a93 100644
  
  	// texture readback
  	VkBuffer m_textureReadbackBuffer = VK_NULL_HANDLE;
-@@ -942,7 +968,7 @@ private:
+@@ -942,7 +970,7 @@ private:
  		VkImageSubresourceRange subresourceRange;
  		subresourceRange.aspectMask = subresourceLayers.aspectMask;
  		subresourceRange.baseArrayLayer = subresourceLayers.baseArrayLayer;
@@ -6751,7 +7079,7 @@ index d975e11..5e96a93 100644
  		subresourceRange.baseMipLevel = subresourceLayers.mipLevel;
  		subresourceRange.levelCount = 1;
  
-@@ -957,6 +983,11 @@ public:
+@@ -957,6 +985,11 @@ public:
  	bool HasSPRIVRoundingModeRTE32() const { return m_featureControl.shaderFloatControls.shaderRoundingModeRTEFloat32; }
  	bool IsDebugMarkersEnabled() const { return m_featureControl.usingDebugMarkerTool; }
  	bool IsTracingToolEnabled() const { return m_featureControl.usingTracingTool; }
@@ -7693,3 +8021,34 @@ index f9a2316..f841de3 100644
  
      IM_ASSERT(info->Instance != VK_NULL_HANDLE);
      IM_ASSERT(info->PhysicalDevice != VK_NULL_HANDLE);
+diff --git a/src/util/ChunkedHeap/ChunkedHeap.h b/src/util/ChunkedHeap/ChunkedHeap.h
+index 88a0bdf..bbfd3a6 100644
+--- a/src/util/ChunkedHeap/ChunkedHeap.h
++++ b/src/util/ChunkedHeap/ChunkedHeap.h
+@@ -53,6 +53,26 @@ public:
+ 
+ 	virtual uint32 allocateNewChunk(uint32 chunkIndex, uint32 minimumAllocationSize) = 0;
+ 
++	template<typename F>
++	void releaseEmptyChunks(F&& release)
++	{
++		for (AllocRange* bucket : std::to_array(m_bucketFreeRange))
++		{
++			while (bucket)
++			{
++				AllocRange* range = bucket;
++				bucket = bucket->nextFree;
++				if (range->prevOrdered || range->nextOrdered)
++					continue;
++				forgetFreeRange(range, ulog2(range->size));
++				m_numHeapBytes -= range->size;
++				release(range->chunkIndex, range->size);
++				m_allocEntriesPool.freeObj(range);
++			}
++		}
++		m_allocationLimitReached = false;
++	}
++
+ private:
+ 	unsigned ulog2(uint32 v)
+ 	{

@@ -98,6 +98,7 @@ struct HleRegistrar { HleRegistrar(const char* lib, const char* name, HleFunc fn
 
 void hle_init();
 uint32_t hle_make_thunk(const char* name, HleFunc fn);
+uint32_t hle_thunk_for(const char* lib, const char* name);
 bool hle_dispatch_addr(PPCContext& ctx, uint32_t addr);
 
 #define ARG(i) (ctx.r[3 + (i)])

@@ -205,7 +205,7 @@ def play(o, root, name, modes, wait, text=None):
     values = dict(l.split('=', 1) for l in settings.splitlines() if '=' in l and l.split('=')[0] in ('base', 'update', 'dlc'))
     values.update(p.split('=', 1) for p in PLAIN + o.set.split())
     (mine / 'settings.ini').write_text(''.join('%s=%s\n' % p for p in values.items()), encoding='utf-8')
-    (mine / 'trials.in').write_text(text or script(o, modes))
+    (mine / 'trials.in').write_text(text or script(o, modes), encoding='utf-8')
     (mine / 'trials.txt').unlink(missing_ok=True)
     shutil.rmtree(mine / 'mods', ignore_errors=True)
     (mine / 'mods').mkdir()
