@@ -79,7 +79,7 @@ namespace
 	struct Look
 	{
 		int w = 1280, h = 720, fullW = 1280, fullH = 720, hud = 0;
-		double shadow = 1;
+		double shadow = 1, half = 1;
 		bool fxaa = false, blur = true;
 		int anisotropy = 0;
 		double bloom = 1, haze = 1;
@@ -196,6 +196,7 @@ namespace
 		l.h = z.h;
 		l.fullW = z.fullW ? z.fullW : z.w;
 		l.fullH = z.fullH ? z.fullH : z.h;
+		l.half = s.shadow_res > 1 && l.fullW > l.w * 1.6 ? 2 : 1;
 		l.hud = view_ratio() > 16.0 / 9 ? (s.hud_edges ? 1 : 2) : 0;
 		l.shadow = shadows[std::clamp(s.shadow_res, 0, 4)] / 720;
 		l.fxaa = s.anti_aliasing == 1 && s.upscaler < 2;
@@ -224,6 +225,7 @@ namespace
 		const double shape = std::min(1.0, view_ratio() * 9 / 16);
 		if (s.fov != 100 || shape < 1)
 			t.fov = (float)(std::clamp(s.fov, 70, 150) / 100.0 * std::atan(std::tan(kHalf) / shape) / kHalf);
+		t.quick_travel = s.quick_travel;
 		t.menu_speed = std::clamp(s.menu_speed, 50, 300) / 100.0f;
 		t.wear = std::clamp(s.durability, 0, 100000) / 100.0f;
 		t.arrow_speed = std::clamp(s.arrow_speed, 0, 4000) / 100.0f;
@@ -407,8 +409,9 @@ SceneSize scene_texture(int w, int h, int depth, uint32 format, int tile)
 			continue;
 		out.resized = true;
 		hud |= r.hud;
-		out.w = (int)(r.shadow ? w * s_look.shadow + 1e-6 : ((hud ? s_look.fullW : s_look.w) + 1e-6) / 1280 * w + r.addW);
-		out.h = (int)(r.shadow ? h * s_look.shadow + 1e-6 : ((hud ? s_look.fullH : s_look.h) + 1e-6) / 720 * h + r.addH);
+		const double finer = w == 640 && (h == 360 || h == 368) ? s_look.half : 1;
+		out.w = (int)(r.shadow ? w * s_look.shadow + 1e-6 : ((hud ? s_look.fullW : s_look.w) + 1e-6) / 1280 * finer * w + r.addW);
+		out.h = (int)(r.shadow ? h * s_look.shadow + 1e-6 : ((hud ? s_look.fullH : s_look.h) + 1e-6) / 720 * finer * h + r.addH);
 		if (r.format)
 			out.format = r.format;
 	}
@@ -428,7 +431,7 @@ void sheikah_target_scale(int w, int h, int toW, int toH, float& x, float& y)
 	x = (float)toW / w;
 	y = (float)toH / h;
 	std::lock_guard lk(s_mtx);
-	const double exactX = s_look.w / 1280.0, exactY = s_look.h / 720.0;
+	const double finer = w == 640 ? s_look.half : 1, exactX = s_look.w / 1280.0 * finer, exactY = s_look.h / 720.0 * finer;
 	auto rounded = [](int from, int to, double scale) { return to > from * scale - 0.01 && to < from * scale + 1; };
 	if (s_known && rounded(w, toW, exactX) && rounded(h, toH, exactY))
 	{

@@ -655,28 +655,6 @@ namespace
 		}
 	}
 
-	void draw_ray_notice()
-	{
-		static int frames = 0;
-		static Clock::time_point until{};
-		if (frames < 0 || !sheikah_rt_started() || start_screen_open() || !boot_loading_done())
-			return;
-		if (frames < 90)
-		{
-			if (++frames == 90)
-				until = Clock::now() + std::chrono::seconds(7);
-			return;
-		}
-		if (Clock::now() > until)
-		{
-			frames = -1;
-			return;
-		}
-		const ImVec2 size = ImGui::GetIO().DisplaySize;
-		const float u = ui_unit(size);
-		text_card(ImVec2(size.x / 2, 28 * u), ImVec2(0.5f, 0), "Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.", std::max(15.0f, 20.0f * u), 0.95f);
-	}
-
 	void draw_play()
 	{
 		const PlayStatus st = play_status();
@@ -784,7 +762,6 @@ namespace
 			if (!start_screen_open())
 				draw_fps();
 			draw_background_pipelines();
-			draw_ray_notice();
 			draw_notifications();
 			benchmark_overlay(s_font_ui, std::max(15.0f, 22.0f * ui_unit(size)));
 		}

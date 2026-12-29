@@ -11,6 +11,10 @@ namespace fs = std::filesystem;
 namespace os {
 std::filesystem::path beside(std::string_view name) {
     const fs::path folder = program().parent_path();
+#ifdef __APPLE__
+    std::error_code ec;
+    if (const fs::path inside = folder / ".." / "Resources" / name; !fs::exists(folder / name, ec) && fs::exists(inside, ec)) return inside;
+#endif
     return folder / fs::path(name);
 }
 

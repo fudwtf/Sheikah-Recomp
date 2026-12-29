@@ -378,7 +378,12 @@ static std::atomic<bool> g_display_hdr{false};
 bool platform_display_hdr() { return g_display_hdr.load(std::memory_order_relaxed); }
 
 static void watch_hdr() {
-    const bool on = g_window && SDL_GetBooleanProperty(SDL_GetWindowProperties(g_window), SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN, false);
+#ifdef __APPLE__
+    constexpr bool kTrusted = false;
+#else
+    constexpr bool kTrusted = true;
+#endif
+    const bool on = kTrusted && g_window && SDL_GetBooleanProperty(SDL_GetWindowProperties(g_window), SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN, false);
     if (g_display_hdr.exchange(on) != on) logf("display: %s HDR is %s", os::kName, on ? "on" : "off");
 }
 

@@ -28,7 +28,7 @@ std::atomic<int> g_ui_input_source{0}, g_pad_family{0};
 std::atomic<bool> g_pad_dualshock{false};
 bool (*g_vpad_motion)(VpadMotion& m) = nullptr;
 void (*g_motion_sensor)(uint64_t ts_ns, int sensor, const float* data) = nullptr;
-std::atomic<bool> g_cutscene{false}, g_map_framed{false}, g_in_dungeon{false}, g_motion_aiming{false}, g_game_menu{false}, g_inventory{false}, g_wheel_zooms{false}, g_tilt_device{false}, g_pointer_wanted{false};
+std::atomic<bool> g_cutscene{false}, g_map_framed{false}, g_in_dungeon{false}, g_motion_aiming{false}, g_game_menu{false}, g_inventory{false}, g_wheel_in_menu{false}, g_tilt_device{false}, g_pointer_wanted{false};
 
 void benchmark_start(int suite);
 namespace {

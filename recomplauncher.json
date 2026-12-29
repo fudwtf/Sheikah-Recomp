@@ -226,6 +226,16 @@
       "defaults": { "music_volume": "100" }
     },
     {
+      "id": "voices", "label": "Voice Volume", "group": "Audio",
+      "slider": { "key": "voice_volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" },
+      "defaults": { "voice_volume": "100" }
+    },
+    {
+      "id": "effects", "label": "Effects Volume", "group": "Audio",
+      "slider": { "key": "effects_volume", "min": 0, "max": 100, "step": 5, "format": "%.0f" },
+      "defaults": { "effects_volume": "100" }
+    },
+    {
       "id": "rumble", "label": "Rumble", "group": "Controls",
       "choices": [
         { "label": "Off", "set": { "rumble": "0" } },

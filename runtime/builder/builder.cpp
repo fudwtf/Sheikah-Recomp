@@ -65,7 +65,11 @@ constexpr bool kLibrary = false;
 constexpr const char* kObject = ".o";
 constexpr const char* kPython = "python3";
 constexpr const char* kCompiler = "clang++";
+#ifdef __APPLE__
+constexpr const char* kProduct = "game.dylib";
+#else
 constexpr const char* kProduct = "game.so";
+#endif
 constexpr const char* kBuilt = "The game";
 constexpr const char* kMade = "code for this computer";
 constexpr char kSlash = '/';
@@ -741,6 +745,8 @@ struct Builder
 		std::vector<std::string> link{ u8(gxx), response("link.rsp") };
 		if (kLibrary)
 			link.push_back("@objects.rsp");
+		if (const fs::path system = payload / "toolchain" / "lib" / "libSystem.tbd"; fs::exists(system, ec))
+			link.push_back(u8(system));
 		link.insert(link.end(), { "-o", u8(tmp) });
 		rc = run(link, work, [&](const std::string& l) { add_log(l); });
 		if (rc != 0)
@@ -1477,6 +1483,12 @@ int main(int argc, char** argv)
 {
 	Builder b;
 	b.root = os::program().parent_path();
+#ifdef __APPLE__
+	if (const char* base = SDL_GetBasePath())
+		b.root = from_u8(base);
+	if (!b.root.has_filename())
+		b.root = b.root.parent_path();
+#endif
 	b.payload = b.root / "builder";
 	const fs::path made = os::user_root() / "game";
 	b.work = kLibrary || !os::launcher_data().empty() ? made / "work" : b.payload / "work";

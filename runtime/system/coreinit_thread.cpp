@@ -360,27 +360,30 @@ static void profiler_thread(double t0, double t1) {
         if (SuspendThread(h) == (DWORD)-1) return;
         CONTEXT c{};
         c.ContextFlags = CONTEXT_FULL;
-        if (GetThreadContext(h, &c)) {
-            d.samples++;
-            ProfileData::Thread& td = d.threads[tname];
-            td.samples++;
-            bool outside = !in_exe(c.Rip);
-            const std::string* outside_mod = outside ? &module_of(c.Rip) : nullptr;
-            if (!outside) td.self[c.Rip - base]++;
-            uint64_t seen[12]; int ns = 0;
-            for (int d2 = 0; d2 < 12 && c.Rip; d2++) {
-                uint64_t img = 0;
-                bool dup = false;
-                for (int k = 0; k < ns; k++) dup |= seen[k] == c.Rip;
-                if (outside && in_exe(c.Rip)) { td.ext[{*outside_mod, c.Rip - base}]++; outside = false; }
-                if (!dup && in_exe(c.Rip)) { seen[ns++] = c.Rip; td.incl[c.Rip - base]++; }
-                PRUNTIME_FUNCTION fe = RtlLookupFunctionEntry(c.Rip, &img, nullptr);
-                if (!fe) break;
-                void* hd = nullptr; DWORD64 ef = 0;
-                RtlVirtualUnwind(UNW_FLAG_NHANDLER, img, c.Rip, fe, &c, &hd, &ef, nullptr);
-            }
+        const bool got = GetThreadContext(h, &c);
+        uint64_t frames[12]; int nf = 0;
+        while (got && nf < 12 && c.Rip) {
+            uint64_t img = 0;
+            frames[nf++] = c.Rip;
+            PRUNTIME_FUNCTION fe = RtlLookupFunctionEntry(c.Rip, &img, nullptr);
+            if (!fe) break;
+            void* hd = nullptr; DWORD64 ef = 0;
+            RtlVirtualUnwind(UNW_FLAG_NHANDLER, img, c.Rip, fe, &c, &hd, &ef, nullptr);
         }
         ResumeThread(h);
+        if (!nf) return;
+        d.samples++;
+        ProfileData::Thread& td = d.threads[tname];
+        td.samples++;
+        bool outside = !in_exe(frames[0]);
+        const std::string* outside_mod = outside ? &module_of(frames[0]) : nullptr;
+        if (!outside) td.self[frames[0] - base]++;
+        for (int i = 0; i < nf; i++) {
+            const uint64_t at = frames[i];
+            if (!in_exe(at)) continue;
+            if (outside) { td.ext[{*outside_mod, at - base}]++; outside = false; }
+            if (std::find(frames, frames + i, at) == frames + i) td.incl[at - base]++;
+        }
     };
 
     struct Known { HANDLE h = nullptr; std::string name; bool guest = false; uint64_t cpu0 = 0; };

@@ -63,9 +63,6 @@ set(CEMU_SHARED_SOURCES
   "${CMAKE_SOURCE_DIR}/runtime/picture/mirror.cpp"
   "${CMAKE_SOURCE_DIR}/runtime/picture/post_aa.cpp"
   "${CMAKE_SOURCE_DIR}/runtime/picture/present.cpp"
-  "${CMAKE_SOURCE_DIR}/runtime/picture/rt.cpp"
-  "${CMAKE_SOURCE_DIR}/runtime/picture/rt_shapes.cpp"
-  "${CMAKE_SOURCE_DIR}/runtime/picture/rt_text.cpp"
   "${CMAKE_SOURCE_DIR}/runtime/picture/scene.cpp"
   "${CMAKE_SOURCE_DIR}/runtime/picture/sharper.cpp"
   "${CMAKE_SOURCE_DIR}/runtime/picture/taa.cpp"
@@ -100,8 +97,12 @@ else()
   list(APPEND CEMU_SHARED_SOURCES
     "${CEMU_SRC}/Common/unix/platform.cpp"
     "${CEMU_SRC}/Common/unix/FileStream_unix.cpp"
-    "${CEMU_SRC}/util/SystemInfo/SystemInfoUnix.cpp"
-    "${CEMU_SRC}/util/SystemInfo/SystemInfoLinux.cpp")
+    "${CEMU_SRC}/util/SystemInfo/SystemInfoUnix.cpp")
+  if(APPLE)
+    list(APPEND CEMU_SHARED_SOURCES "${CEMU_SRC}/util/SystemInfo/SystemInfoMac.cpp")
+  else()
+    list(APPEND CEMU_SHARED_SOURCES "${CEMU_SRC}/util/SystemInfo/SystemInfoLinux.cpp")
+  endif()
 endif()
 
 add_subdirectory("${CEMU_DIR}/dependencies/ih264d" "${CMAKE_BINARY_DIR}/ih264d" EXCLUDE_FROM_ALL)
@@ -174,6 +175,7 @@ set_source_files_properties("${CEMU_SRC}/Cafe/HW/Latte/Renderer/RendererShader.c
 target_compile_definitions(sheikah_latte PRIVATE
   ENABLE_VULKAN VK_NO_PROTOTYPES
   $<$<BOOL:${WIN32}>:VK_USE_PLATFORM_WIN32_KHR> $<$<BOOL:${WIN32}>:WIN32_LEAN_AND_MEAN> $<$<BOOL:${WIN32}>:NOMINMAX>
+  $<$<BOOL:${APPLE}>:VK_ENABLE_BETA_EXTENSIONS>
   EMULATOR_VERSION_MAJOR=2 EMULATOR_VERSION_MINOR=6 EMULATOR_VERSION_PATCH=0 EMULATOR_HASH=a53cf0e
   SHEIKAH_RECOMP=1
   "IMGUI_USER_CONFIG=\"menu/imgui_config.h\"")

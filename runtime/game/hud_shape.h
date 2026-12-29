@@ -1,14 +1,14 @@
 #pragma once
 #include <vector>
 
-enum class Pane { Narrow, NarrowIn, MoveIn, Side, Edge, PushEdge, SideOf, Left, LeftSide, Right, PushRight, PushFar, Widen, WidenSize, Taller, Map };
+enum class Pane { Narrow, NarrowIn, MoveIn, Side, Edge, PushEdge, SideOf, Left, LeftSide, Right, RightSide, PushRight, PushFar, Widen, WidenSize, Taller, Map };
 constexpr float kClock = -1;
 
 struct PaneRule { const char* name; Pane move; float side = 0; };
 struct PaneGroup { std::vector<const char*> screens; const char* part; std::vector<PaneRule> rules; };
 
 inline const std::vector<PaneGroup> kPaneGroups = {
-    {{"BootUp_00", "AmiiboWindow_00", "DemoMessage", "DemoMessage_00", "DemoName", "DemoName_00", "End_00", "HardMode_00", "KeyBoradTextArea_00", "OPtext_00", "EnergyMeterDLC_00"}, nullptr, {
+    {{"BootUp_00", "AmiiboWindow_00", "DemoMessage", "DemoMessage_00", "DemoName", "DemoName_00", "End_00", "HardMode_00", "KeyBoradTextArea_00", "OPtext_00"}, nullptr, {
         {"N_InOut_00", Pane::Narrow}}},
     {{"ChangeController_00", "ChangeControllerDRC_00", "AppSystemWindowNoBtn_00", "ChallengeWin_00"}, nullptr, {{"RootPane", Pane::PushRight},
         {"N_InOut_00", Pane::Narrow}}},
@@ -53,12 +53,13 @@ inline const std::vector<PaneGroup> kPaneGroups = {
     {{"MainScreenMS_00", "ShopBtnList15_00", "ShopInfo_00"}, "", {{"N_InOut_00", Pane::Narrow}}},
     {{"WolfLinkHeartGauge_00"}, "Pa_HeartGauge_00", {{"T_Name_00", Pane::Side}, {"N_InOut_00", Pane::SideOf, -468}}},
     {{"WolfLinkHeartGauge_00"}, "", {{"P_Sh_00", Pane::Side}, {"P_Illust_00", Pane::Side}}},
-    {{"Rupee_00", "AkashiNum_00", "DLCSinJuAkashiNum_00", "KologNum_00", "MamoNum_00", "KeyNum_00", "Time_00"}, "", {{"N_Capture_00", Pane::Side}, {"W_Base_00", Pane::Side},
+    {{"Rupee_00", "AkashiNum_00", "DLCSinJuAkashiNum_00", "KologNum_00", "MamoNum_00", "KeyNum_00", "Time_00"}, "", {{"N_Capture_00", Pane::Side}, {"W_Base_00", Pane::Side}, {"W_Base_01", Pane::Side},
         {"T_Num_00", Pane::Side}, {"T_Time_00", Pane::Side}, {"T_Rupee_00", Pane::Side}, {"T_KeyNum_00", Pane::Side}, {"P_Icon_00", Pane::Side},
         {"N_Icon_00", Pane::Side}, {"P_KologNuts_00", Pane::Side}}},
-    {{"Rupee_00", "AkashiNum_00", "DLCSinJuAkashiNum_00", "KologNum_00", "MamoNum_00", "KeyNum_00", "Time_00"}, nullptr, {{"Pa_PlusMinus_00", Pane::Side}, {"W_Base_00", Pane::Side}, {"T_Num_00", Pane::Side},
+    {{"Rupee_00", "AkashiNum_00", "DLCSinJuAkashiNum_00", "KologNum_00", "MamoNum_00", "KeyNum_00", "Time_00"}, nullptr, {{"Pa_PlusMinus_00", Pane::Side}, {"W_Base_00", Pane::Side}, {"W_Base_01", Pane::Side}, {"T_Num_00", Pane::Side},
         {"T_Time_00", Pane::Side}, {"T_Rupee_00", Pane::Side}, {"T_KeyNum_00", Pane::Side}, {"P_Icon_00", Pane::Side}, {"N_Icon_00", Pane::Side},
         {"P_KologNuts_00", Pane::Side}}},
+    {{"EnergyMeterDLC_00"}, nullptr, {{"N_InOut_00", Pane::SideOf, 392}}},
     {{"MainScreen3D_00"}, "Pa_NoticeItem_00", {{"N_Capture_00", Pane::Narrow}, {"N_ModeItem_00", Pane::Narrow}}},
     {{"MainScreen3D_00"}, "Pa_Ganbari_00", {{"N_All_00", Pane::Narrow}}},
     {{"MainScreen3D_00"}, "Pa_EnemyMark_00", {{"N_Change_00", Pane::Narrow}, {"N_Change_01", Pane::Narrow}}},
@@ -109,8 +110,8 @@ inline const std::vector<PaneGroup> kPaneGroups = {
     {{"ReadyGo_00", "MessageTipsPauseMenu_00", "LoadingWeapon_00"}, nullptr, {{"N_All_00", Pane::Narrow}}},
     {{"SaveTransferWindow_00"}, nullptr, {{"N_ContentInOut_00", Pane::Narrow}}},
     {{"MainScreenHeartIchigekiDLC_00"}, nullptr, {{"N_InOut_00", Pane::LeftSide}}},
-    {{"MiniGame_00"}, nullptr, {{"Pa_Golf_00", Pane::Narrow}, {"Pa_Timer_00", Pane::Narrow}, {"Pa_Mato_00", Pane::Narrow}, {"Pa_Distance_00", Pane::Narrow},
-        {"Pa_CheckPoint_00", Pane::Narrow}, {"Pa_Finish_00", Pane::Narrow}, {"Pa_NewRecord_00", Pane::Narrow}}},
+    {{"MiniGame_00"}, nullptr, {{"Pa_Golf_00", Pane::RightSide}, {"Pa_Timer_00", Pane::Narrow}, {"Pa_Mato_00", Pane::RightSide}, {"Pa_Distance_00", Pane::Narrow},
+        {"Pa_CheckPoint_00", Pane::RightSide}, {"Pa_Finish_00", Pane::Narrow}, {"Pa_NewRecord_00", Pane::Narrow}}},
     {{"MessageSp_00", "MessageSp_00_NoTop"}, nullptr, {{"N_Seeker_00", Pane::Narrow}, {"N_Pos_00", Pane::Narrow}, {"N_BtnNum_00", Pane::Narrow},
         {"N_Cursor_00", Pane::PushFar}, {"B_Hit_00", Pane::PushFar}}},
     {{"MessageGet_00"}, "Pa_Star_00", {{"W_Base_00", Pane::Narrow}, {"N_Icon_00", Pane::NarrowIn}, {"N_State_00", Pane::Narrow},
@@ -136,7 +137,7 @@ inline const std::vector<PaneGroup> kPaneGroups = {
         {"N_Porch_02", Pane::Narrow}, {"N_Seek_02", Pane::Narrow}, {"N_Porch_03", Pane::Narrow}, {"N_Seek_03", Pane::Narrow}}},
     {{"GameTitle_00"}, nullptr, {{"N_Region_01", Pane::Side}, {"N_Region_01_JPja", Pane::Side}}},
     {{"HardModeTextDLC_00"}, nullptr, {{"N_InOut_00", Pane::Left}}},
-    {{"MessageTipsRunTime_00"}, nullptr, {{"W_Base_00", Pane::Side}, {"T_Text_00", Pane::Side}, {"T_Text_00_JPja", Pane::Side},
+    {{"MessageTipsRunTime_00"}, nullptr, {{"N_Capture_00", Pane::Side}, {"W_Base_00", Pane::Side}, {"T_Text_00", Pane::Side}, {"T_Text_00_JPja", Pane::Side},
         {"N_GuideOn_00", Pane::Side}}},
     {{"MessageTips_00"}, "Pa_Tips_00", {{"N_InOut_01", Pane::Narrow}}},
     {{"MessageTips_00"}, "Pa_TipsAmiibo_00", {{"N_InOut_01", Pane::Narrow}}},

@@ -95,7 +95,7 @@ select	決定
 {1} replaces {0} of its files, which cannot be combined.	{1}が{0}ファイルを置き換えます。統合できません。
 Display	画面
 Graphics Preset	画質プリセット
-Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	レイトレーシング以外の画質設定をまとめて変えます。低は非力なPC向け、中はWii U相当、最高と極限は高性能カード向けです。
+Sets the graphics options on this page in one go. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	このページの画質設定をまとめて変えます。低は非力なPC向け、中はWii U相当、最高と極限は高性能カード向けです。
 Low	低
 Medium	中
 High	高
@@ -210,28 +210,7 @@ Local Lights	周囲の明かり
 Off keeps flames visible but they no longer light their surroundings.	オフでは炎は見えますが、周りを照らしません。
 Tone Mapping	トーンマッピング
 The tone mapping that gives the game its look. Off is harsher.	ゲームらしい見た目を作る処理です。オフは硬い印象になります。
-Ray Tracing	レイトレーシング
-Real light paths for the effects below. Demanding, and needs a card built for it.	下の効果に本物の光の経路を使います。重く、対応カードが必要です。
-RT Shadows	RT 影
-Crisp near the object, softer with distance, like outdoors.	近くはくっきり、遠くはやわらかい、屋外のような影です。
-RT Water Reflections	RT 水面反射
-Lakes and rivers mirror Link and what surrounds them.	湖や川がリンクと周囲を映します。
-RT Surface Reflections	RT 表面反射
-Armour, blades and other shiny things pick up their surroundings.	防具や刃など光る物が周囲を映します。
-RT Global Illumination	RT グローバルイルミネーション
-Sunlit ground and walls pass light and colour on to the shade beside them.	日の当たる地面や壁の光と色が、隣の日陰に届きます。
-RT Off-Screen Reflections	RT 画面外反射
 Reflections can show things you just turned away from. Takes around # MB of video memory.	視界から外れた物も反射に映ります。ビデオメモリを約#MB使います。
-RT Samples	RT サンプル数
-Higher is cleaner and costs more.	多いほどきれいで、重くなります。
-RT Resolution	RT 解像度
-Full uses four times as many rays as Half.	フルはハーフの4倍の光線を使います。
-Half	ハーフ
-Full	フル
-RT Distance	RT 距離
-Past this distance the ordinary shadows and reflections take over.	これより先は通常の影と反射になります。
-Short	短い
-Long	長い
 Colour	色
 Colour Preset	色プリセット
 Fills in the five sliders under it.	下の5つのスライダーを設定します。
@@ -307,6 +286,10 @@ Sensor Volume	センサーの音量
 How loud the Sheikah Sensor is.	シーカーセンサーの音の大きさです。
 Music Volume	音楽の音量
 Only the music, not effects or voices.	音楽だけです。効果音と声は変わりません。
+Voice Volume	声の音量
+The spoken lines in story scenes.	ストーリーの場面で話されるセリフです。
+Effects Volume	効果音の音量
+Everything else: steps, weapons, weather, animals.	そのほかすべて：足音、武器、天気、動物など。
 Audio Output	音声出力
 Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	聞く機器を選びます。#.#はWindows側の設定も必要です。#Dヘッドホンはどのヘッドホンでも使えます。
 Stereo	ステレオ
@@ -435,6 +418,8 @@ Puts this section back to how the game ships.	この項目をゲームの初期�
 General	全般
 Skip Title Screen	タイトル画面を飛ばす
 Skips the title screen when the game opens. Press anything to stay on the title.	起動時のタイトル画面を飛ばします。何か押すと残ります。
+Quick Fast Travel	ワープ演出を短縮
+Link vanishes and appears in a moment when you travel, without the long scene.	ワープ時の長い演出を省き、リンクが一瞬で消えて現れます。
 Text Speed	文字の速さ
 How quickly lines are written out when someone talks.	会話の文字が出る速さです。
 Instant	瞬時
@@ -874,9 +859,6 @@ save folder	セーブフォルダー
 # x #  (display)	# x #  (画面)
 # x #  (#:#, display)	# x #  (#:#, 画面)
 This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	このモニターでは今HDRを使えません。先にWindowsのディスプレイ設定でHDRをオンにしてください。
-This graphics card cannot do ray tracing.	このグラフィックカードはレイトレーシングに対応していません。
-Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	レイトレーシングは重く、中級のカードではFPSが約半分になります。遅いときはここでオフにしてください。
-Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	レイトレーシングがオンなのでFPSが下がります。遅いときはスタート画面でオフにしてください。
 DLAA is off. {a}	DLAAはオフです。{a}
 This upscaler is off. {a}	このアップスケールはオフです。{a}
 It is off. {a}	オフです。{a}
@@ -963,7 +945,6 @@ Steam's shortcut list could not be replaced.	Steamのショートカット一覧
 Added. Start Steam to see it in your library.	追加しました。Steamを起動するとライブラリに表示されます。
 Picture settings chosen for this PC: {a} Change them with F#.	このPC向けの画質を選びました: {a} F#で変更できます。
 The frame rate is low. F#, Graphics Preset: Low raises it.	FPSが低いです。F#の「画質プリセット」を「低」にすると上がります。
-The frame rate is low. F#, Ray Tracing: Off raises it.	FPSが低いです。F#の「レイトレーシング」を「オフ」にすると上がります。
 {a} at up to # FPS, for {b} and a #x# screen.	{a}で最大#FPS。{b}と#x#の画面向けです。
 {a} with DLAA	{a}とDLAA
 {a} with DLSS	{a}とDLSS

@@ -384,7 +384,7 @@ std::string signature(const std::vector<MergeItem>& items, const MergeNotes& ext
     std::ostringstream s;
     std::error_code ec;
     const auto file = [&](const fs::path& p) {
-        s << u8s(p) << "|" << fs::file_size(p, ec) << "|" << fs::last_write_time(p, ec).time_since_epoch().count() << "\n";
+        s << u8s(p) << "|" << fs::file_size(p, ec) << "|" << (long long)fs::last_write_time(p, ec).time_since_epoch().count() << "\n";
     };
     s << "version " << kVersion << "\n";
     file(table);

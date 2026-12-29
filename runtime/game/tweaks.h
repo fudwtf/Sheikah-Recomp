@@ -6,6 +6,7 @@ struct Tweaks {
     int scene_w = 1280, scene_h = 720;
     int hud = 0;
     int fps = 60;
+    bool quick_travel = false;
     float actors = 1, objects = 1, trees = 0.5f, grass = 1000;
     float fov = 1, menu_speed = 1, wear = 1, arrow_speed = 1;
     bool far_sight = false, more_memory = false;

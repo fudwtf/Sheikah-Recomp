@@ -62,6 +62,8 @@ LINK = {
     'turn': (6, ['0:look -63.5 0', '1.4:look stop', '2:stick r 1 0 100000', '3:stick r 0 0 1', '4:stick r 0.5 0 100000', '5:stick r 0 0 1']),
     'scope': (8, ['0:look -63.5 0', '1.4:look stop'] + tap(1.6, 'rstick') + ['3.5:shot scope.png', '4:stick r 1 0 100000', '5:stick r 0 0 1', '6:stick r 0.5 0 100000', '6.8:shot scope2.png', '7:stick r 0 0 1', '7.3:hold b', '7.6:release b']),
     'bowaim': (6, ['0:look -63.5 0', '1.2:look stop', '1.4:hold zr', '2:shot bowaim.png', '2.4:stick r 1 0 100000', '3.4:stick r 0 0 1', '4:stick r 0.5 0 100000', '5:stick r 0 0 1', '5.3:hold b', '5.5:release all']),
+    'motionaim': (9, ['0:look -63.5 0', '1.2:look stop', '1.4:hold zr', '3:tilt 1 0 0.5', '4:tilt 0 1 0.3', '4.8:shot motionaim.png', '5:tilt 0 -1 0.3', '6:tilt -1 0 0.5', '7.5:hold b', '7.8:release all']),
+    'motionscope': (8, ['0:look -63.5 0', '1.4:look stop'] + tap(1.6, 'rstick') + ['3:tilt 1 0 0.5', '4:tilt 0 1 0.3', '5:tilt 0 -1 0.3', '6:tilt -1 0 0.5', '7.3:hold b', '7.6:release b']),
     'swim': (9, ['0.2:put 12 0.1 9', '0.5:look 90 -5', '1.8:look stop', '2:stick l 0 1 100000', '4:release all', '5.5:stick l 0 -1 100000'] + tap(6.5, 'x') + ['8:release all']),
     'belt': (8, ['0.2:put -24.5 5.5 -23', '0.3:watch belt -24.5 2 -23 5', '3:shot belt.png']),
     'lift': (16, ['0.2:put 12 1 16.3', '2:shot lift.png']),

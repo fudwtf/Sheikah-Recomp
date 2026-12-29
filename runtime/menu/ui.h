@@ -58,6 +58,8 @@ struct Settings {
     int master_volume = 100;
     int music_volume = 100;
     int sensor_volume = 100;
+    int voice_volume = 100;
+    int effects_volume = 100;
     std::string graphics_card;
     int audio_output = 0;
     bool reverb = true;
@@ -69,6 +71,7 @@ struct Settings {
     int companion_port = 7777;
     bool auto_continue = false;
     int text_speed = 0;
+    bool quick_travel = false;
     int text_size = 100;
     int sharper_menus = 0;
     bool equip_sets = false;
@@ -144,8 +147,6 @@ struct Settings {
     int upscale_quality = 1;
     int dlss_model = 0;
     int frame_gen = 0, frame_gen_times = 2;
-    bool rt = false, rt_shadows = true, rt_reflections = true, rt_opaque = true, rt_indirect = true, rt_offscreen = true;
-    int rt_samples = 2, rt_distance = 2, rt_resolution = 0;
     int fg_base_fps = 0;
     int reflex = 0;
     bool mirror = false;
@@ -246,7 +247,7 @@ FreeInput input_free_mouse();
 void input_tilt_mouse(float& x, float& y);
 bool input_has_gyro();
 std::string sheikah_motion_status();
-extern std::atomic<bool> g_cutscene, g_map_framed, g_in_dungeon, g_motion_aiming, g_game_menu, g_inventory, g_wheel_zooms, g_tilt_device;
+extern std::atomic<bool> g_cutscene, g_map_framed, g_in_dungeon, g_motion_aiming, g_game_menu, g_inventory, g_wheel_in_menu, g_tilt_device;
 bool problem_report(std::string& said);
 
 std::filesystem::path saves_folder();
@@ -337,8 +338,6 @@ struct GamePaths { std::filesystem::path base, update, dlc, builder; };
 GamePaths game_paths();
 void start_screen_show();
 int start_screen_choice();
-bool sheikah_rt_supported();
-bool sheikah_rt_started();
 std::string shaders_precompiled();
 bool shaders_ask_again();
 void shaders_clear_if_asked();

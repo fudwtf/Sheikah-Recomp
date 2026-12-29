@@ -20,9 +20,10 @@ namespace
 	constexpr uint64_t kSensorMask = (1u << 14) - 1;
 
 	std::atomic<uint32_t> s_music[kMusicMask + 1];
+	std::atomic<uint32_t> s_speech[kMusicMask + 1];
 	std::atomic<uint32_t> s_sensor[kSensorMask + 1];
 	std::atomic<double> s_movie{ -1e9 };
-	enum Kind { kOther, kMusic, kSensor };
+	enum Kind { kOther, kMusic, kSensor, kSpeech };
 
 	struct Voice
 	{
@@ -53,6 +54,8 @@ namespace
 			{
 				if (s_music[h & kMusicMask].load(std::memory_order_relaxed) == (uint32_t)(h >> 32))
 					return kMusic;
+				if (s_speech[h & kMusicMask].load(std::memory_order_relaxed) == (uint32_t)(h >> 32))
+					return kSpeech;
 				if (s_sensor[h & kSensorMask].load(std::memory_order_relaxed) == (uint32_t)(h >> 32))
 					return kSensor;
 				seen++;
@@ -62,10 +65,22 @@ namespace
 
 	struct
 	{
-		double music = 0, other = 0, sensor = 0, out[6]{};
-		uint32_t sensor_n = 0, music_n = 0, other_n = 0, out_n = 0;
+		double music = 0, other = 0, sensor = 0, speech = 0, out[6]{};
+		uint32_t sensor_n = 0, speech_n = 0, music_n = 0, other_n = 0, out_n = 0;
 		std::chrono::steady_clock::time_point at{};
 	} s_heard;
+
+	float volume_of(Kind k)
+	{
+		const Settings& set = settings();
+		return (k == kMusic ? set.music_volume : k == kSensor ? set.sensor_volume : k == kSpeech ? set.voice_volume : set.effects_volume) / 100.0f;
+	}
+
+	bool all_full()
+	{
+		const Settings& set = settings();
+		return set.music_volume == 100 && set.sensor_volume == 100 && set.voice_volume == 100 && set.effects_volume == 100;
+	}
 
 	const bool s_listen = getenv("SHEIKAH_SOUND_LOG") != nullptr;
 
@@ -143,17 +158,17 @@ void sheikah_audio_fold(const int16_t* six, int16_t* two, int frames)
 			two[e] = (int16_t)std::clamp(std::lround(six[e] + kShared * (six[2] + six[4 + e])), -32768l, 32767l);
 }
 
-void sheikah_audio_music_data(const uint8_t* data, size_t size)
+void sheikah_audio_stream_data(const uint8_t* data, size_t size, bool speech)
 {
+	auto& marks = speech ? s_speech : s_music;
 	for (size_t i = 0; i + kChunk <= size; i += kChunk)
 		if (const uint64_t h = fingerprint(data + i))
-			s_music[h & kMusicMask].store((uint32_t)(h >> 32), std::memory_order_relaxed);
+			marks[h & kMusicMask].store((uint32_t)(h >> 32), std::memory_order_relaxed);
 }
 
 void sheikah_audio_voice(uint32_t index, uint32_t addr, float* samples, int count)
 {
-	const Settings& set = settings();
-	if (index >= std::size(s_voices) || addr < 0x10000000 || (set.music_volume == 100 && set.sensor_volume == 100 && !s_listen))
+	if (index >= std::size(s_voices) || addr < 0x10000000 || (all_full() && !s_listen))
 		return;
 	Voice& v = s_voices[index];
 	if (v.block != addr >> 12 || ++v.age > 8)
@@ -167,11 +182,15 @@ void sheikah_audio_voice(uint32_t index, uint32_t addr, float* samples, int coun
 			v.high = near_by ? std::max(v.high, v.block) : v.block;
 			v.missed = 0;
 			if (v.kind != k)
-				v.gain = k == kSensor ? set.sensor_volume / 100.0f : 1.0f;
+				v.gain = volume_of(k);
 			v.kind = k;
 		}
 		else if (!near_by || ++v.missed > 120)
+		{
+			if (v.kind != kOther)
+				v.gain = volume_of(kOther);
 			v.kind = kOther;
+		}
 	}
 	const Kind kind = v.kind;
 	if (s_listen)
@@ -179,12 +198,12 @@ void sheikah_audio_voice(uint32_t index, uint32_t addr, float* samples, int coun
 		double sum = 0;
 		for (int i = 0; i < count; i++)
 			sum += (double)samples[i] * samples[i] / 65536.0;
-		(kind == kMusic ? s_heard.music : kind == kSensor ? s_heard.sensor : s_heard.other) += sum;
-		(kind == kMusic ? s_heard.music_n : kind == kSensor ? s_heard.sensor_n : s_heard.other_n) += count;
+		(kind == kMusic ? s_heard.music : kind == kSensor ? s_heard.sensor : kind == kSpeech ? s_heard.speech : s_heard.other) += sum;
+		(kind == kMusic ? s_heard.music_n : kind == kSensor ? s_heard.sensor_n : kind == kSpeech ? s_heard.speech_n : s_heard.other_n) += count;
 	}
-	if (kind == kOther)
+	const float want = volume_of(kind);
+	if (want == 1.0f && v.gain == 1.0f)
 		return;
-	const float want = (kind == kMusic ? set.music_volume : set.sensor_volume) / 100.0f;
 	const float step = std::clamp(want - v.gain, -0.05f, 0.05f) / count;
 	for (int i = 0; i < count; i++)
 		samples[i] *= v.gain += step;
@@ -201,7 +220,7 @@ void sheikah_audio_heard(const int16_t* data, int channels, int frames)
 	const auto now = std::chrono::steady_clock::now();
 	if (now - s_heard.at < std::chrono::seconds(1))
 		return;
-	logf("audio: music %.0f dB (%u) sensor %.0f dB (%u) other %.0f dB (%u) out %.0f %.0f %.0f %.0f %.0f %.0f dB", level(s_heard.music, s_heard.music_n), s_heard.music_n, level(s_heard.sensor, s_heard.sensor_n), s_heard.sensor_n,
+	logf("audio: music %.0f dB (%u) sensor %.0f dB (%u) speech %.0f dB (%u) other %.0f dB (%u) out %.0f %.0f %.0f %.0f %.0f %.0f dB", level(s_heard.music, s_heard.music_n), s_heard.music_n, level(s_heard.sensor, s_heard.sensor_n), s_heard.sensor_n, level(s_heard.speech, s_heard.speech_n), s_heard.speech_n,
 		level(s_heard.other, s_heard.other_n), s_heard.other_n, level(s_heard.out[0], s_heard.out_n), level(s_heard.out[1], s_heard.out_n),
 		level(s_heard.out[2], s_heard.out_n), level(s_heard.out[3], s_heard.out_n), level(s_heard.out[4], s_heard.out_n), level(s_heard.out[5], s_heard.out_n));
 	s_heard = {};

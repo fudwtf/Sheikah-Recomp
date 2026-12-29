@@ -95,7 +95,7 @@ select	kiezen
 {1} replaces {0} of its files, which cannot be combined.	{1} vervangt {0} van zijn bestanden, samenvoegen kan niet.
 Display	Beeldscherm
 Graphics Preset	Grafische voorinstelling
-Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Zet alle grafische opties op deze pagina in één keer, behalve raytracing. Laag is voor zwakke pc's, Gemiddeld is gelijk aan de Wii U, Ultra en Extreem vragen een sterke kaart.
+Sets the graphics options on this page in one go. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Zet alle grafische opties op deze pagina in één keer. Laag is voor zwakke pc's, Gemiddeld is gelijk aan de Wii U, Ultra en Extreem vragen een sterke kaart.
 Low	Laag
 Medium	Gemiddeld
 High	Hoog
@@ -210,28 +210,7 @@ Local Lights	Lokale lichten
 Off keeps flames visible but they no longer light their surroundings.	Uit laat vlammen zichtbaar, maar ze verlichten niets meer.
 Tone Mapping	Tonemapping
 The tone mapping that gives the game its look. Off is harsher.	De tonemapping die het spel zijn uiterlijk geeft. Uit is harder.
-Ray Tracing	Raytracing
-Real light paths for the effects below. Demanding, and needs a card built for it.	Echte lichtpaden voor de effecten hieronder. Zwaar, vraagt een geschikte kaart.
-RT Shadows	RT-schaduwen
-Crisp near the object, softer with distance, like outdoors.	Scherp bij het voorwerp, zachter verderop, zoals buiten.
-RT Water Reflections	RT-spiegeling in water
-Lakes and rivers mirror Link and what surrounds them.	Meren en rivieren spiegelen Link en zijn omgeving.
-RT Surface Reflections	RT-spiegeling op vlakken
-Armour, blades and other shiny things pick up their surroundings.	Harnassen, klingen en glimmende dingen spiegelen hun omgeving.
-RT Global Illumination	RT-globale belichting
-Sunlit ground and walls pass light and colour on to the shade beside them.	Zonnige grond en muren geven licht en kleur door aan de schaduw ernaast.
-RT Off-Screen Reflections	RT-spiegeling buiten beeld
 Reflections can show things you just turned away from. Takes around # MB of video memory.	Spiegelingen tonen ook wat je net niet meer ziet. Kost ongeveer # MB videogeheugen.
-RT Samples	RT-stralen
-Higher is cleaner and costs more.	Meer is schoner en kost meer.
-RT Resolution	RT-resolutie
-Full uses four times as many rays as Half.	Vol gebruikt vier keer zoveel stralen als Half.
-Half	Half
-Full	Vol
-RT Distance	RT-afstand
-Past this distance the ordinary shadows and reflections take over.	Daarna nemen gewone schaduwen en spiegelingen het over.
-Short	Kort
-Long	Lang
 Colour	Kleur
 Colour Preset	Kleurvoorinstelling
 Fills in the five sliders under it.	Vult de vijf schuiven eronder in.
@@ -307,6 +286,10 @@ Sensor Volume	Sensorvolume
 How loud the Sheikah Sensor is.	Hoe luid de Sheikah-sensor is.
 Music Volume	Muziekvolume
 Only the music, not effects or voices.	Alleen de muziek, geen effecten of stemmen.
+Voice Volume	Stemvolume
+The spoken lines in story scenes.	De gesproken zinnen in verhaalscènes.
+Effects Volume	Effectenvolume
+Everything else: steps, weapons, weather, animals.	Al het andere: stappen, wapens, weer, dieren.
 Audio Output	Geluidsuitvoer
 Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	Waarmee je luistert. #.# moet ook in Windows zijn ingesteld; #D-koptelefoon past bij elke koptelefoon.
 Stereo	Stereo
@@ -435,6 +418,8 @@ Puts this section back to how the game ships.	Zet dit deel terug zoals het spel 
 General	Algemeen
 Skip Title Screen	Titelscherm overslaan
 Skips the title screen when the game opens. Press anything to stay on the title.	Slaat het titelscherm over bij het openen. Druk op iets om er te blijven.
+Quick Fast Travel	Korte snelreis
+Link vanishes and appears in a moment when you travel, without the long scene.	Link verdwijnt en verschijnt in een oogwenk als je reist, zonder de lange scène.
 Text Speed	Tekstsnelheid
 How quickly lines are written out when someone talks.	Hoe snel gesprekken worden uitgeschreven.
 Instant	Direct
@@ -874,9 +859,6 @@ save folder	savemap
 # x #  (display)	# x #  (beeldscherm)
 # x #  (#:#, display)	# x #  (#:#, beeldscherm)
 This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	Deze monitor biedt nu geen HDR. Zet HDR eerst aan in de beeldscherminstellingen van Windows.
-This graphics card cannot do ray tracing.	Deze videokaart kan geen raytracing.
-Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	Raytracing is zwaar: ongeveer de helft van de FPS op middenklassekaarten. Te traag? Zet het hier uit.
-Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	Raytracing staat aan en verlaagt de FPS. Te traag? Zet het uit op het startscherm.
 DLAA is off. {a}	DLAA staat uit. {a}
 This upscaler is off. {a}	Dit opschalen staat uit. {a}
 It is off. {a}	Het staat uit. {a}
@@ -963,7 +945,6 @@ Steam's shortcut list could not be replaced.	De snelkoppelingenlijst van Steam k
 Added. Start Steam to see it in your library.	Toegevoegd. Start Steam om het in je bibliotheek te zien.
 Picture settings chosen for this PC: {a} Change them with F#.	Beeldinstellingen gekozen voor deze pc: {a} Te wijzigen met F#.
 The frame rate is low. F#, Graphics Preset: Low raises it.	De FPS is laag. F#, Grafische voorinstelling: Laag verhoogt die.
-The frame rate is low. F#, Ray Tracing: Off raises it.	De FPS is laag. F#, Raytracing: Uit verhoogt die.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} tot # FPS, voor {b} en een scherm van #x#.
 {a} with DLAA	{a} met DLAA
 {a} with DLSS	{a} met DLSS

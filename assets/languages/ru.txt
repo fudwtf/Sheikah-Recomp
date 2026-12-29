@@ -95,7 +95,7 @@ select	выбрать
 {1} replaces {0} of its files, which cannot be combined.	{1} заменяет его файлов: {0}, объединить нельзя.
 Display	Экран
 Graphics Preset	Набор графики
-Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Меняет сразу все настройки графики на этой странице, кроме трассировки лучей. Низкий — для слабых ПК, Средний — как на Wii U, Ультра и Экстрим требуют мощной карты.
+Sets the graphics options on this page in one go. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Меняет сразу все настройки графики на этой странице. Низкий — для слабых ПК, Средний — как на Wii U, Ультра и Экстрим требуют мощной карты.
 Low	Низкий
 Medium	Средний
 High	Высокий
@@ -210,28 +210,7 @@ Local Lights	Местный свет
 Off keeps flames visible but they no longer light their surroundings.	Выкл. оставляет огонь видимым, но он больше ничего не освещает.
 Tone Mapping	Тональная компрессия
 The tone mapping that gives the game its look. Off is harsher.	Придаёт игре её вид. Без неё картинка резче.
-Ray Tracing	Трассировка лучей
-Real light paths for the effects below. Demanding, and needs a card built for it.	Настоящий ход света для эффектов ниже. Тяжело, нужна подходящая карта.
-RT Shadows	Тени RT
-Crisp near the object, softer with distance, like outdoors.	Чёткие у предмета, мягче вдали, как на улице.
-RT Water Reflections	Отражения в воде RT
-Lakes and rivers mirror Link and what surrounds them.	Озёра и реки отражают Линка и всё вокруг.
-RT Surface Reflections	Отражения на поверхностях RT
-Armour, blades and other shiny things pick up their surroundings.	Доспехи, клинки и блестящие вещи отражают окружение.
-RT Global Illumination	Глобальное освещение RT
-Sunlit ground and walls pass light and colour on to the shade beside them.	Освещённые земля и стены передают свет и цвет соседней тени.
-RT Off-Screen Reflections	Отражения вне экрана RT
 Reflections can show things you just turned away from. Takes around # MB of video memory.	Отражения показывают и то, от чего вы отвернулись. Занимает около # МБ видеопамяти.
-RT Samples	Лучи RT
-Higher is cleaner and costs more.	Больше — чище и дороже.
-RT Resolution	Разрешение RT
-Full uses four times as many rays as Half.	Полное берёт вчетверо больше лучей, чем Половина.
-Half	Половина
-Full	Полное
-RT Distance	Дальность RT
-Past this distance the ordinary shadows and reflections take over.	Дальше работают обычные тени и отражения.
-Short	Близко
-Long	Далеко
 Colour	Цвет
 Colour Preset	Набор цвета
 Fills in the five sliders under it.	Заполняет пять ползунков под ним.
@@ -307,6 +286,10 @@ Sensor Volume	Громкость датчика
 How loud the Sheikah Sensor is.	Громкость датчика шиика.
 Music Volume	Громкость музыки
 Only the music, not effects or voices.	Только музыка, без эффектов и голосов.
+Voice Volume	Громкость голосов
+The spoken lines in story scenes.	Озвученные реплики в сюжетных сценах.
+Effects Volume	Громкость эффектов
+Everything else: steps, weapons, weather, animals.	Всё остальное: шаги, оружие, погода, животные.
 Audio Output	Вывод звука
 Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	На чём вы слушаете. #.# нужно настроить и в Windows; Наушники #D подходят для любых.
 Stereo	Стерео
@@ -435,6 +418,8 @@ Puts this section back to how the game ships.	Возвращает этот ра
 General	Общее
 Skip Title Screen	Пропуск заставки
 Skips the title screen when the game opens. Press anything to stay on the title.	Пропускает титульный экран. Нажмите что-нибудь, чтобы остаться на нём.
+Quick Fast Travel	Короткое перемещение
+Link vanishes and appears in a moment when you travel, without the long scene.	При перемещении Линк исчезает и появляется мгновенно, без долгой сцены.
 Text Speed	Скорость текста
 How quickly lines are written out when someone talks.	Как быстро пишутся разговоры.
 Instant	Сразу
@@ -874,9 +859,6 @@ save folder	папка сохранений
 # x #  (display)	# x #  (экран)
 # x #  (#:#, display)	# x #  (#:#, экран)
 This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	Сейчас HDR на этом мониторе недоступен. Сначала включите HDR в настройках экрана Windows.
-This graphics card cannot do ray tracing.	Эта видеокарта не умеет трассировку лучей.
-Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	Трассировка лучей тяжёлая: на средних картах FPS падает примерно вдвое. Медленно? Выключите её здесь.
-Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	Трассировка лучей включена и снижает FPS. Медленно? Выключите её на начальном экране.
 DLAA is off. {a}	DLAA выключено. {a}
 This upscaler is off. {a}	Это масштабирование выключено. {a}
 It is off. {a}	Выключено. {a}
@@ -963,7 +945,6 @@ Steam's shortcut list could not be replaced.	Не удалось заменит�
 Added. Start Steam to see it in your library.	Добавлено. Запустите Steam, и игра появится в библиотеке.
 Picture settings chosen for this PC: {a} Change them with F#.	Настройки графики выбраны для этого ПК: {a} Меняются в меню F#.
 The frame rate is low. F#, Graphics Preset: Low raises it.	Низкий FPS. F#, Набор графики: Низкий повысит его.
-The frame rate is low. F#, Ray Tracing: Off raises it.	Низкий FPS. F#, Трассировка лучей: Выкл. повысит его.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} до # FPS для {b} и экрана #x#.
 {a} with DLAA	{a} с DLAA
 {a} with DLSS	{a} с DLSS

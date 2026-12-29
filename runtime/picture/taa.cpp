@@ -788,13 +788,10 @@ void sheikah_after_present()
 		LatteTexture_Delete(t);
 }
 
-void sheikah_rt_view_gone(const LatteTextureView* view);
-
 void sheikah_view_gone(LatteTextureView* view)
 {
 	s.lastHit = nullptr;
 	std::erase_if(s.hits, [&](const CamHit& h) { return h.depthView == view; });
-	sheikah_rt_view_gone(view);
 }
 
 void sheikah_texture_gone(LatteTexture* tex)

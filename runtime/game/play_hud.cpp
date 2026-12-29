@@ -44,7 +44,7 @@ using namespace guest;
 
 namespace {
 enum Side { Own = 9 };
-constexpr int kTitle = 1;
+constexpr int kTitle = 1, kCamera = 4;
 struct Part {
     int screen;
     const char* name;
@@ -140,6 +140,13 @@ void cover(uint32_t pane, int side) {
     put(h, edge + (h.x - edge) * wide, h.y, h.sx * wide, h.sy);
 }
 
+void pin(uint32_t pane, int side) {
+    if (!pane) return;
+    Held& h = hold(pane);
+    const float edge = side * 360.0f, shape = frame().shape;
+    put(h, h.x, edge + (h.y - edge) * shape, h.sx, h.sy * shape);
+}
+
 void fill_height(uint32_t pane) {
     if (!pane) return;
     Held& h = hold(pane);
@@ -207,6 +214,18 @@ void tall_layout(uint32_t layout, uint32_t root) {
             if (const uint32_t pane = find_pane(root, line, 3)) place(pane, 0, 0, 1, squash);
         darken_edges(find_pane(root, "W_BlackBG_00", 3));
         return;
+    case kCamera:
+        each_child(root, [&](uint32_t c) {
+            if (!pane_is(c, "N_InOut_00")) return place(c, 0, 0, 1, squash);
+            each_child(c, [&](uint32_t part) {
+                if (is_any(part, {"N_ModeCamera_00", "Pa_SystemWindow_00"})) place(part, 0, 0, 1, squash);
+                if (!pane_is(part, "Pa_ScanningLine_00")) return;
+                for (const char* line : {"N_CaptureText_01", "N_Capture_01"}) pin(find_pane(part, line, 1), 1);
+                pin(find_pane(part, "N_Align_00", 3), -1);
+            });
+            if (const uint32_t view = find_pane(c, "N_FirstOut_00", 3)) fill_height(find_pane(view, "P_Capture_00", 1));
+        });
+        return;
     case 2:
         each_child(root, [&](uint32_t c) {
             if (!is_any(c, {"N_EnemyMark_00", "N_EnemyGauge_00"})) squash_unless_part(c, Own, 0);
@@ -242,9 +261,17 @@ void tall_layout(uint32_t layout, uint32_t root) {
             });
         });
         return;
-    case 24: case 25: case 26: case 27: case 28: case 42: case 84:
+    case 5: case 6: case 7: case 28: case 42:
         if (!edges || g_menu) break;
         place(root, 0, -1, 1, squash);
+        return;
+    case 10: case 24: case 25: case 26: case 27: case 36: case 84:
+        if (!edges || g_menu) break;
+        place(root, 0, 1, 1, squash);
+        return;
+    case 8:
+        if (!edges) break;
+        each_child(root, [&](uint32_t c) { place(c, 0, is_any(c, {"Pa_Finish_00", "Pa_NewRecord_00"}) ? 0 : 1, 1, squash); });
         return;
     case 45:
         each_child(root, [&](uint32_t c) {
@@ -322,7 +349,7 @@ bool hud_tick(bool world, int life) {
     const bool menu = ui && rd32(ui + kUiState) & 4 && rd32(ui + kUiMenu);
     g_menu = menu;
     g_scope = world && !menu && now.tall && !fits_scope(now) && scope_open();
-    g_map_framed = g_scope || (menu && now.tall && screen_open(44));
+    g_map_framed = g_scope.load();
     for (size_t i = 0; i < std::size(g_parts); i++) {
         const Part& p = g_parts[i];
         const bool gone = p.hide >= 0 && s.hud_hide[p.hide], markers = p.ax == Own, quiet = s.hud_dynamic && !markers && p.hide != HUD_PROMPTS && clock - hurt > 5;

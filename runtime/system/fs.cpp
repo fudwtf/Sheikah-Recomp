@@ -1,9 +1,11 @@
 #include "core/runtime.h"
+#include "game/achievements.h"
 #include "menu/bench.h"
 #include "menu/ui.h"
 #include "core/words.h"
 #include "os/os.h"
 #include "dirty.h"
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <map>
@@ -11,7 +13,7 @@
 #include <thread>
 #include <unordered_map>
 
-void sheikah_audio_music_data(const uint8_t* data, size_t size);
+void sheikah_audio_stream_data(const uint8_t* data, size_t size, bool speech);
 void sheikah_audio_sensor_bank(const uint8_t* data, size_t size);
 
 namespace {
@@ -37,7 +39,7 @@ struct Handle {
     size_t dir_pos = 0;
     fs::path path, target;
     bool writes = false;
-    bool music = false;
+    bool music = false, speech = false;
     bool is_file() const { return file || map; }
 };
 
@@ -70,6 +72,10 @@ bool is_music(const fs::path& p) {
     return os::starts_with(u8s(p.filename()), "BGM") && os::same_text(u8s(p.extension()), ".bfstm");
 }
 
+bool is_speech(const fs::path& p) {
+    return os::same_text(u8s(p.extension()), ".bfstm") && std::any_of(p.begin(), p.end(), [](const fs::path& part) { return os::same_text(u8s(part), "Voice"); });
+}
+
 int32_t open_file(const fs::path& p, const std::string& mode, uint32_t out_handle) {
     std::error_code ec;
     static const bool no_mmap = getenv("SHEIKAH_NO_MMAP") != nullptr;
@@ -86,8 +92,9 @@ int32_t open_file(const fs::path& p, const std::string& mode, uint32_t out_handl
             h.map_size = size;
             h.path = p;
             h.music = is_music(p);
+            h.speech = is_speech(p);
 #ifdef SHEIKAH_LATTE
-            if (h.music) sheikah_audio_music_data(view, (size_t)std::min<uint64_t>(size, 0x80000));
+            if (h.music || h.speech) sheikah_audio_stream_data(view, (size_t)std::min<uint64_t>(size, 0x80000), h.speech);
             if (os::same_text(u8s(p.filename()), "Bootup.pack")) sheikah_audio_sensor_bank(view, (size_t)size);
 #endif
             wr32(out_handle, add_handle(std::move(h)));
@@ -109,6 +116,7 @@ int32_t open_file(const fs::path& p, const std::string& mode, uint32_t out_handl
     h.path = at;
     if (at != p) h.target = p;
     h.music = is_music(p);
+    h.speech = is_speech(p);
     wr32(out_handle, add_handle(std::move(h)));
     return FS_OK;
 }
@@ -316,7 +324,7 @@ HLE_FUNC(coreinit, FSReadFile) {
         n = fread(g_mem + ARG(2), 1, (size_t)size * count, h->file);
     dirty::note_write(ARG(2), (uint32_t)n);
 #ifdef SHEIKAH_LATTE
-    if (h->music) sheikah_audio_music_data(g_mem + ARG(2), n);
+    if (h->music || h->speech) sheikah_audio_stream_data(g_mem + ARG(2), n, h->speech);
 #endif
     if (g_cfg.trace_hle)
         logf("fs: read %s: %u x %u -> %zu bytes at %08X [%08X]", u8s(h->path.filename()).c_str(), size, count, n,
@@ -418,6 +426,7 @@ HLE_FUNC(nn_save, SAVEOpenFile) {
 #ifdef SHEIKAH_LATTE
     bench_note_save(rel, r == 0);
 #endif
+    if (!r && (mode.empty() || mode[0] == 'r') && rel.ends_with("game_data.sav")) achievements_save_loaded();
     logf("save: open slot %u %s (%s) -> %d", ARG(2) & 0xFF, rel.c_str(), mode.c_str(), r);
     RET(r);
 }

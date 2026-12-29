@@ -76,14 +76,14 @@ float lin(vec2 uv)
 	return k < -1e-6 ? min(pc.lens.w / k, 60000.0) : 60000.0;
 }
 vec3 place(vec2 uv, float z) { return vec3((uv.x * 2.0 - 1.0) * z / pc.lens.x, (1.0 - uv.y * 2.0) * z / pc.lens.y, -z); }
-vec2 snap(vec2 uv) { return (floor(uv * pc.size.xy * 2.0) + 0.5) * pc.size.zw * 0.5; }
+vec2 snap(vec2 uv) { return (floor(uv * pc.size.xy * pc.more.w) + 0.5) * pc.size.zw / pc.more.w; }
 vec3 at(vec2 uv) { uv = snap(uv); return place(uv, lin(uv)); }
 vec2 project(vec3 p) { return vec2(p.x * pc.lens.x / -p.z * 0.5 + 0.5, 0.5 - p.y * pc.lens.y / -p.z * 0.5); }
 float noise(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
 
 vec3 normal(vec2 uv, vec3 p)
 {
-	vec2 t = pc.size.zw * 0.5;
+	vec2 t = pc.size.zw / pc.more.w;
 	vec3 r = at(uv + vec2(t.x, 0.0)) - p, l = p - at(uv - vec2(t.x, 0.0));
 	vec3 d = at(uv + vec2(0.0, t.y)) - p, u = p - at(uv - vec2(0.0, t.y));
 	vec3 dx = abs(r.z) < abs(l.z) ? r : l, dy = abs(d.z) < abs(u.z) ? d : u;
@@ -160,7 +160,7 @@ float contact(vec3 p, vec3 n, float shift)
 
 void main()
 {
-	vec2 uv = (floor(gl_FragCoord.xy) * 2.0 + 0.5) * pc.size.zw * 0.5;
+	vec2 uv = (floor(gl_FragCoord.xy) * pc.more.w + 0.5) * pc.size.zw / pc.more.w;
 	float z = lin(uv);
 	float ao = 1.0, sun = 1.0;
 	if (z < 400.0 && all(lessThan(uv, vec2(1.0))))
@@ -282,9 +282,9 @@ bool sheikah_light_apply(VkCommandBuffer cmd, LatteTextureView* color)
 	auto* dtex = static_cast<LatteTextureVk*>(cam.depth->baseTexture);
 	auto* dview = static_cast<LatteTextureViewVk*>(cam.depth)->GetViewRGBA();
 	auto* cview = static_cast<LatteTextureViewVk*>(color)->GetViewRGBA();
-	const float hw = dw * 0.5f, hh = dh * 0.5f;
+	const float ratio = w * 3 < dw * 2 ? 2.0f : 1.0f, hw = dw / ratio, hh = dh / ratio;
 	float pc[16] = { cam.block[28], cam.block[33], cam.block[38], cam.block[39], hw, hh, 1.0f / hw, 1.0f / hh, 0, 0, 0, 0, (float)g_sheikahAO,
-		(g_sheikahTAA ? (float)(g_sheikahPresents & 7) : 0.0f), 1.6f, 0 };
+		(g_sheikahTAA ? (float)(g_sheikahPresents & 7) : 0.0f), 1.6f, ratio };
 	if (g_sheikahContact && cam.haveSun)
 	{
 		for (int r = 0; r < 3; r++)

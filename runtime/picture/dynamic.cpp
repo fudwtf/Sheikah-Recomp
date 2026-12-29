@@ -16,7 +16,6 @@ void menu_preset(Settings& s, int level);
 extern std::atomic<bool> g_play_live;
 extern int g_sheikahFullW, g_sheikahFullH;
 bool sheikah_keep_picture(LatteTexture* tex);
-void sheikah_rt_forget_scene();
 void sheikah_taa_forget_scene();
 void scene_world_back();
 
@@ -239,8 +238,6 @@ namespace
 		static const char* what_helps()
 		{
 			const Settings now = settings();
-			if (now.rt)
-				return "The frame rate is low. F1, Ray Tracing: Off raises it.";
 			Settings low = now;
 			menu_preset(low, 0);
 			const bool pixels = now.upscaler ? now.upscale_quality != 3 && now.upscale_quality < 5 : now.render_scale > low.render_scale;
@@ -288,10 +285,7 @@ namespace
 			if (made_as(t) != was || (full && finished_picture(t)))
 				stale.insert(t);
 		if (resized || !stale.empty())
-		{
-			sheikah_rt_forget_scene();
 			sheikah_taa_forget_scene();
-		}
 		int textures = 0, kept = 0;
 		const auto& all = LatteTexture::GetAllTextures();
 		for (size_t i = 0; i < all.size() && !stale.empty(); i++)

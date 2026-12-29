@@ -102,6 +102,9 @@ int Processes::run(const std::vector<std::string>& args, const fs::path& folder,
 	posix_spawnattr_t how;
 	posix_spawnattr_init(&how);
 	short flags = POSIX_SPAWN_SETPGROUP;
+#ifdef __APPLE__
+	flags |= POSIX_SPAWN_CLOEXEC_DEFAULT;
+#endif
 	posix_spawnattr_setflags(&how, flags);
 	posix_spawnattr_setpgroup(&how, 0);
 	const std::vector<std::string> settings = environment(env);
@@ -162,7 +165,7 @@ bool replace_file(const fs::path& from, const fs::path& to)
 void open_folder(const fs::path& folder)
 {
 	const fs::path outer = os::outer_program();
-	const bool own = folder == os::program().parent_path();
+	const bool own = folder == os::program().parent_path() || folder.extension() == ".app" || folder.filename() == "Resources";
 	SDL_OpenURL(os::file_url(own && !outer.empty() ? outer.parent_path() : folder).c_str());
 }
 

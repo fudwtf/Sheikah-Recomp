@@ -57,7 +57,11 @@ void PPCRecompiler_attemptEnter(PPCInterpreter_t*, uint32) {}
 
 namespace coreinit { void codeGenHandleICBI(uint32) {} }
 #include "Cafe/HW/Espresso/Interpreter/PPCInterpreterInternal.h"
+#ifdef __APPLE__
+#define LINK_NAME(name) __asm__("_" name)
+#else
 #define LINK_NAME(name) __asm__(name)
+#endif
 void* g_gdbstub_null LINK_NAME("g_gdbstub") = nullptr;
 extern "C" void gdb_handle_trap(void*, PPCInterpreter_t* hCPU) LINK_NAME("_ZN9GDBServer21HandleTrapInstructionEP16PPCInterpreter_t");
 extern "C" void gdb_handle_trap(void*, PPCInterpreter_t* hCPU) { hCPU->instructionPointer += 4; }

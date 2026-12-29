@@ -374,6 +374,7 @@ namespace
 		toggle("auto_continue", Gameplay, d, "Skip Title Screen", "Skips the title screen when the game opens. Press anything to stay on the title.",
 			&Settings::auto_continue);
 		choice("text_speed", Gameplay, d, "Text Speed", "How quickly lines are written out when someone talks.", &Settings::text_speed, { "Normal", "Fast", "Instant" });
+		toggle("quick_travel", Gameplay, d, "Quick Fast Travel", "Link vanishes and appears in a moment when you travel, without the long scene.", &Settings::quick_travel);
 
 		const char* h = "HUD";
 		std::vector<int> sizes = { 0 };
@@ -447,7 +448,7 @@ namespace
 	void build_video()
 	{
 		const char* b = "Display";
-		Option& preset = add("preset", Graphics, b, "Graphics Preset", "Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.", Choice, kGpu);
+		Option& preset = add("preset", Graphics, b, "Graphics Preset", "Sets the graphics options on this page in one go. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.", Choice, kGpu);
 		preset.offered = preset_offered;
 		for (auto& p : kPresets)
 			preset.names.push_back(p.name);
@@ -582,29 +583,6 @@ namespace
 		}
 	}
 
-	void build_rays()
-	{
-		const char* r = "Ray Tracing";
-		auto rule = [](Option& o) { o.enabled = [] { return sheikah_rt_supported() && settings().rt; }; };
-		Option& on = toggle("rt", Graphics, r, "Ray Tracing", "Real light paths for the effects below. Demanding, and needs a card built for it.", &Settings::rt, kGpu);
-		on.enabled = sheikah_rt_supported;
-		on.status = [] {
-			return std::string(!sheikah_rt_supported() ? "This graphics card cannot do ray tracing." : settings().rt ? "Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here." : "");
-		};
-		rule(toggle("rt_shadows", Graphics, r, "RT Shadows", "Crisp near the object, softer with distance, like outdoors.", &Settings::rt_shadows, kGpu));
-		rule(toggle("rt_reflections", Graphics, r, "RT Water Reflections", "Lakes and rivers mirror Link and what surrounds them.", &Settings::rt_reflections, kGpu));
-		rule(toggle("rt_opaque", Graphics, r, "RT Surface Reflections", "Armour, blades and other shiny things pick up their surroundings.",
-			&Settings::rt_opaque, kGpu));
-		rule(toggle("rt_indirect", Graphics, r, "RT Global Illumination", "Sunlit ground and walls pass light and colour on to the shade beside them.",
-			&Settings::rt_indirect, kGpu));
-		rule(toggle("rt_offscreen", Graphics, r, "RT Off-Screen Reflections", "Reflections can show things you just turned away from. Takes around 170 MB of video memory.", &Settings::rt_offscreen, kGpu));
-		rule(choice("rt_samples", Graphics, r, "RT Samples", "Higher is cleaner and costs more.", &Settings::rt_samples, { "1", "2", "4", "8" }, kGpu));
-		rule(choice("rt_resolution", Graphics, r, "RT Resolution", "Full uses four times as many rays as Half.", &Settings::rt_resolution,
-			{ "Half", "Full" }, kGpu));
-		rule(choice("rt_distance", Graphics, r, "RT Distance", "Past this distance the ordinary shadows and reflections take over.",
-			&Settings::rt_distance, { "Short", "Medium", "Long" }, kGpu));
-	}
-
 	void build_advanced()
 	{
 		const char* u = "Image Quality";
@@ -697,7 +675,6 @@ namespace
 		toggle("light_shafts", Graphics, l, "Light Shafts", "Visible rays between trees and through windows.", &Settings::light_shafts);
 		toggle("local_lights", Graphics, l, "Local Lights", "Off keeps flames visible but they no longer light their surroundings.", &Settings::local_lights, kGpu);
 		toggle("tone_mapper", Graphics, l, "Tone Mapping", "The tone mapping that gives the game its look. Off is harsher.", &Settings::tone_mapper);
-		build_rays();
 	}
 
 	void build_color()
@@ -764,6 +741,8 @@ namespace
 		range("volume", Audio, a, "Master Volume", "Everything together. 100% is the Wii U's level.", &Settings::master_volume, 0, 200, 5, "%.0f%%");
 		range("sensor_volume", Audio, a, "Sensor Volume", "How loud the Sheikah Sensor is.", &Settings::sensor_volume, 0, 100, 5, "%.0f%%");
 		range("music_volume", Audio, a, "Music Volume", "Only the music, not effects or voices.", &Settings::music_volume, 0, 100, 5, "%.0f%%");
+		range("voice_volume", Audio, a, "Voice Volume", "The spoken lines in story scenes.", &Settings::voice_volume, 0, 100, 5, "%.0f%%");
+		range("effects_volume", Audio, a, "Effects Volume", "Everything else: steps, weapons, weather, animals.", &Settings::effects_volume, 0, 100, 5, "%.0f%%");
 		choice("audio_output", Audio, a, "Audio Output", "Pick what you listen on. 5.1 must also be set up in Windows; 3D headphones suits any pair.", &Settings::audio_output,
 			{ "Stereo", "5.1 surround", "3D headphones" });
 		toggle("reverb", Audio, a, "Reverb", "Echoes inside shrines, caves and halls.", &Settings::reverb);
@@ -1795,8 +1774,6 @@ namespace
 		const float area = size.x * size.y / (1280.0f * 720.0f) * side * side;
 		float gb = 0.83f + 0.07f * area + shadow[std::clamp(s.shadow_res, 0, 4)];
 		gb += s.frame_gen ? 0.15f : 0.0f;
-		if (s.rt && sheikah_rt_supported())
-			gb += 0.65f + (s.rt_offscreen ? 0.17f : 0.0f) + (s.rt_resolution ? 0.09f : 0.045f) * area;
 		return gb;
 	}
 

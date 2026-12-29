@@ -95,7 +95,7 @@ select	wählen
 {1} replaces {0} of its files, which cannot be combined.	{1} ersetzt {0} seiner Dateien, nicht kombinierbar.
 Display	Anzeige
 Graphics Preset	Grafikvorgabe
-Sets the graphics options on this page in one go, except ray tracing. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Setzt alle Grafikoptionen dieser Seite auf einmal, außer Raytracing. Niedrig ist für schwache PCs, Mittel entspricht der Wii U, Ultra und Extrem brauchen eine starke Karte.
+Sets the graphics options on this page in one go. Low is for weak PCs, Medium matches the Wii U, Ultra and Extreme want a strong card.	Setzt alle Grafikoptionen dieser Seite auf einmal. Niedrig ist für schwache PCs, Mittel entspricht der Wii U, Ultra und Extrem brauchen eine starke Karte.
 Low	Niedrig
 Medium	Mittel
 High	Hoch
@@ -210,28 +210,7 @@ Local Lights	Lokale Lichter
 Off keeps flames visible but they no longer light their surroundings.	Aus lässt Flammen sichtbar, doch sie beleuchten nichts mehr.
 Tone Mapping	Tonemapping
 The tone mapping that gives the game its look. Off is harsher.	Das Tonemapping, das dem Spiel seinen Look gibt. Aus wirkt härter.
-Ray Tracing	Raytracing
-Real light paths for the effects below. Demanding, and needs a card built for it.	Echte Lichtwege für die Effekte unten. Anspruchsvoll, braucht eine passende Karte.
-RT Shadows	RT-Schatten
-Crisp near the object, softer with distance, like outdoors.	Scharf am Objekt, weicher in der Ferne, wie draußen.
-RT Water Reflections	RT-Wasserspiegelungen
-Lakes and rivers mirror Link and what surrounds them.	Seen und Flüsse spiegeln Link und seine Umgebung.
-RT Surface Reflections	RT-Oberflächenspiegelungen
-Armour, blades and other shiny things pick up their surroundings.	Rüstungen, Klingen und Glänzendes spiegeln ihre Umgebung.
-RT Global Illumination	RT-Globale Beleuchtung
-Sunlit ground and walls pass light and colour on to the shade beside them.	Sonnige Böden und Wände geben Licht und Farbe an den Schatten daneben weiter.
-RT Off-Screen Reflections	RT-Spiegelungen außerhalb des Bildes
 Reflections can show things you just turned away from. Takes around # MB of video memory.	Spiegelungen zeigen auch, wovon du dich abgewandt hast. Braucht etwa # MB Grafikspeicher.
-RT Samples	RT-Strahlen
-Higher is cleaner and costs more.	Mehr ist sauberer und kostet mehr.
-RT Resolution	RT-Auflösung
-Full uses four times as many rays as Half.	Voll nutzt viermal so viele Strahlen wie Halb.
-Half	Halb
-Full	Voll
-RT Distance	RT-Reichweite
-Past this distance the ordinary shadows and reflections take over.	Dahinter übernehmen normale Schatten und Spiegelungen.
-Short	Kurz
-Long	Weit
 Colour	Farbe
 Colour Preset	Farbvorgabe
 Fills in the five sliders under it.	Füllt die fünf Regler darunter.
@@ -307,6 +286,10 @@ Sensor Volume	Sensorlautstärke
 How loud the Sheikah Sensor is.	Wie laut der Shiekah-Sensor ist.
 Music Volume	Musiklautstärke
 Only the music, not effects or voices.	Nur Musik, keine Effekte oder Stimmen.
+Voice Volume	Stimmenlautstärke
+The spoken lines in story scenes.	Die gesprochenen Zeilen in Handlungsszenen.
+Effects Volume	Effektlautstärke
+Everything else: steps, weapons, weather, animals.	Alles andere: Schritte, Waffen, Wetter, Tiere.
 Audio Output	Audioausgabe
 Pick what you listen on. #.# must also be set up in Windows; #D headphones suits any pair.	Womit du hörst. #.# muss auch in Windows eingestellt sein; #D-Kopfhörer passt zu allen.
 Stereo	Stereo
@@ -435,6 +418,8 @@ Puts this section back to how the game ships.	Setzt diesen Abschnitt auf den Sta
 General	Allgemein
 Skip Title Screen	Titelbild überspringen
 Skips the title screen when the game opens. Press anything to stay on the title.	Überspringt das Titelbild beim Öffnen. Drücke etwas, um dort zu bleiben.
+Quick Fast Travel	Kurze Schnellreise
+Link vanishes and appears in a moment when you travel, without the long scene.	Link verschwindet und erscheint beim Reisen in einem Augenblick, ohne die lange Szene.
 Text Speed	Texttempo
 How quickly lines are written out when someone talks.	Wie schnell Dialoge geschrieben werden.
 Instant	Sofort
@@ -874,9 +859,6 @@ save folder	Speicherordner
 # x #  (display)	# x #  (Bildschirm)
 # x #  (#:#, display)	# x #  (#:#, Bildschirm)
 This monitor offers no HDR right now. Switch HDR on in Windows display settings first.	Dieser Monitor bietet gerade kein HDR. Schalte HDR zuerst in den Windows-Anzeigeeinstellungen ein.
-This graphics card cannot do ray tracing.	Diese Grafikkarte kann kein Raytracing.
-Ray tracing is heavy: around half the frame rate on mid-range cards. Too slow? Turn it off here.	Raytracing ist schwer: etwa die halbe Bildrate auf Mittelklassekarten. Zu langsam? Schalte es hier aus.
-Ray tracing is on: it lowers the frame rate. Too slow? Turn it off on the start screen.	Raytracing ist an und senkt die Bildrate. Zu langsam? Schalte es im Startbildschirm aus.
 DLAA is off. {a}	DLAA ist aus. {a}
 This upscaler is off. {a}	Diese Hochskalierung ist aus. {a}
 It is off. {a}	Sie ist aus. {a}
@@ -963,7 +945,6 @@ Steam's shortcut list could not be replaced.	Die Steam-Liste konnte nicht ersetz
 Added. Start Steam to see it in your library.	Hinzugefügt. Starte Steam, dann steht es in deiner Bibliothek.
 Picture settings chosen for this PC: {a} Change them with F#.	Bildeinstellungen für diesen PC gewählt: {a} Mit F# änderbar.
 The frame rate is low. F#, Graphics Preset: Low raises it.	Die Bildrate ist niedrig. F#, Grafikvorgabe: Niedrig erhöht sie.
-The frame rate is low. F#, Ray Tracing: Off raises it.	Die Bildrate ist niedrig. F#, Raytracing: Aus erhöht sie.
 {a} at up to # FPS, for {b} and a #x# screen.	{a} bei bis zu # FPS, für {b} und einen Bildschirm mit #x#.
 {a} with DLAA	{a} mit DLAA
 {a} with DLSS	{a} mit DLSS

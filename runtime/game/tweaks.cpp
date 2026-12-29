@@ -15,6 +15,8 @@
 #include <unordered_map>
 #include <utility>
 
+extern std::atomic<int32_t> g_sheikahHurry;
+
 namespace {
 Tweaks g_now;
 bool g_started = false;
@@ -98,6 +100,16 @@ float frame_ticks() {
     return calm + paid;
 }
 
+bool hurry_now() {
+    constexpr int kLoadingScreen = 78, kShown = 2, kPatience = 900;
+    static int spent = 0;
+    const uint32_t s = guest::screen(kLoadingScreen);
+    const bool covered = guest::is_heap(s) && rd8(s + 0x96) == kShown;
+    spent = covered ? spent + 1 : 0;
+    if (g_now.quick_travel && std::string_view(guest::event_name()).starts_with("Demo005_")) return true;
+    return covered && spent < kPatience;
+}
+
 bool on_frame(PPCContext& ctx) {
     g_clock30 += g_pace.over1;
     const uint32_t self = ctx.r[30];
@@ -110,6 +122,14 @@ bool on_frame(PPCContext& ctx) {
     }
     hle_call("gx2", "GX2SetSwapInterval", {0});
     const float ticks = (float)(int32_t)ctx.r[12];
+    constexpr int kHurriedFrames = 240;
+    const bool hurry = hurry_now();
+    g_sheikahHurry = hurry ? kHurriedFrames : 0;
+    if (hurry) {
+        add_frame(kTicksPerSecond / std::max(g_now.fps, 30));
+        set_pace(30);
+        return false;
+    }
     if (g_scene_limit != 0) {
         const float whole = kTicksPerSecond / g_scene_limit;
         hle_call("coreinit", "OSSleepTicks", {0, (uint32_t)std::max(0.0f, whole - ticks)});
@@ -486,13 +506,35 @@ bool on_current(PPCContext& ctx) {
 
 thread_local float t_hinge_spin = 0;
 
+struct HingeBase { bool stepped = false; float speeds[2][3] = {}; };
+std::mutex g_hinge_lock;
+std::unordered_map<uint32_t, HingeBase> g_hinge_bases;
+
+void note_hinge_bases() {
+    std::lock_guard lk(g_hinge_lock);
+    std::erase_if(g_hinge_bases, [](const auto& base) { return base.second.stepped; });
+    for (auto& [body, base] : g_hinge_bases) {
+        const uint32_t entity = rd32(body + 0x70);
+        if (!entity) continue;
+        base.stepped = true;
+        for (int i = 0; i < 6; i++) base.speeds[i / 3][i % 3] = rdf32(entity + 0x1B0 + i / 3 * 0x10 + i % 3 * 4);
+    }
+}
+
 template <uint32_t Read, bool Spin> bool on_hinge_speed(PPCContext& ctx) {
     const uint32_t speed = ctx.r[1] + 0x5C;
     ctx.r[4] = speed;
     const float part = std::min(g_pace.over1, 1.0f);
     if (part == 1) return false;
-    float wanted[3], apart = 0, size = 0;
+    float wanted[3], gained[3] = {}, apart = 0, size = 0;
     for (int i = 0; i < 3; i++) wanted[i] = rdf32(speed + i * 4);
+    {
+        std::lock_guard lk(g_hinge_lock);
+        const uint32_t body = rd32(ctx.r[29] + 0x14);
+        if (const auto base = g_hinge_bases.find(body); base != g_hinge_bases.end() && base->second.stepped)
+            for (int i = 0; i < 3; i++) gained[i] = wanted[i] - base->second.speeds[Spin][i];
+        if (!Spin) g_hinge_bases[body] = {};
+    }
     {
         guest::Saved keep(ctx);
         guest_call(ctx, Read, {speed, rd32(ctx.r[29] + 0x18)});
@@ -505,7 +547,7 @@ template <uint32_t Read, bool Spin> bool on_hinge_speed(PPCContext& ctx) {
     const bool pushed = std::sqrt(apart) > 1 + t_hinge_spin * 0.6f;
     for (int i = 0; i < 3; i++) {
         const float now = rdf32(speed + i * 4);
-        wrf32(speed + i * 4, pushed ? wanted[i] : now + (wanted[i] - now) * part);
+        wrf32(speed + i * 4, pushed ? wanted[i] : now + gained[i] + (wanted[i] - gained[i] - now) * part);
     }
     return false;
 }
@@ -643,6 +685,7 @@ bool on_world_stepped(PPCContext& ctx) {
     take_falls();
     g_last_step = rdf32(ctx.r[31] + 0x44);
     g_world_steps++;
+    note_hinge_bases();
     return false;
 }
 
@@ -972,6 +1015,7 @@ void place(uint32_t size, uint32_t pane, const PaneRule& rule) {
     case Pane::Left: scale(width, narrow); add(x, -g_shape.side); break;
     case Pane::LeftSide: scale(width, narrow); if (edges) add(x, -g_shape.side); break;
     case Pane::Right: scale(width, narrow); add(x, g_shape.side); break;
+    case Pane::RightSide: scale(width, narrow); if (edges) add(x, g_shape.side); break;
     case Pane::PushRight: add(x, g_shape.side); break;
     case Pane::PushFar: add(x, g_shape.far); break;
     case Pane::Widen: scale(width, g_shape.wide); break;

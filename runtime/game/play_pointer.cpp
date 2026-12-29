@@ -62,6 +62,16 @@ void on_focus_tick(PPCContext& ctx) {
 struct Hook { uint32_t original = 0; bool on = false; } g_hook;
 }
 
+void turn_pages(PadState& pad, uint32_t page, float wheel) {
+    if (wheel && g_page == 0 && g_gap == 0) g_page = wheel > 0 ? -3 : 3;
+    if (g_page) {
+        if (page == 1 || screen_open(32) || screen_open(33)) pad.rx = g_page > 0 ? 1.f : -1.f;
+        else pad.hold |= pad_button_bit(g_page > 0 ? PB_DOWN : PB_UP);
+        g_page += g_page > 0 ? -1 : 1;
+        if (!g_page) g_gap = 4;
+    } else if (g_gap) g_gap--;
+}
+
 void pointer_tick(PadState& pad, bool menu, bool talk) {
     const bool want = settings().menu_mouse && ((menu && !quick_choosing()) || talk);
     if (want != g_hook.on) {
@@ -70,15 +80,19 @@ void pointer_tick(PadState& pad, bool menu, bool talk) {
         if (!ppc_slot_hook(kFocusTick, g_hook.original, want ? on_focus_tick : nullptr)) logf("play: %08X cannot be hooked", kFocusTick);
     }
     g_pointer_wanted = want;
-    g_wheel_zooms = menu && screen_open(42) && screen_open(44);
+    g_wheel_in_menu = menu && !quick_choosing();
+    const uint32_t ui = rd32(kUi), page = ui && rd32(ui + kUiState) & 4 ? rd32(ui + kUiMenu) : 0;
+    const bool map = page && screen_open(42) && screen_open(44);
     PointerInput p = input_pointer();
     const float shape = scene_shape();
     p.x /= std::max(1.0f, shape);
     p.y *= std::min(1.0f, shape);
     if (!want) {
         g_live = false;
-        g_a = g_b = g_page = 0;
-        if (p.wheel && g_wheel_zooms) pad.ry = p.wheel > 0 ? 1.f : -1.f;
+        g_a = g_b = 0;
+        if (!g_wheel_in_menu) g_page = 0;
+        else if (!map) turn_pages(pad, page, p.wheel);
+        else if (p.wheel) pad.ry = p.wheel > 0 ? 1.f : -1.f;
         return;
     }
     if (g_live && g_at.left) {
@@ -89,8 +103,6 @@ void pointer_tick(PadState& pad, bool menu, bool talk) {
     g_live = p.on;
     if (!p.on) return;
 
-    const uint32_t ui = rd32(kUi), page = ui && rd32(ui + kUiState) & 4 ? rd32(ui + kUiMenu) : 0;
-    const bool map = page && screen_open(42) && screen_open(44);
     if (p.right) g_b = 3;
     if (map) {
         const uint32_t root = screen_root(42), at = root ? find_pane(root, "Pa_Cursor_00", 16) : 0;
@@ -107,13 +119,7 @@ void pointer_tick(PadState& pad, bool menu, bool talk) {
             }
         }
         if (p.wheel) pad.ry = p.wheel > 0 ? 1.f : -1.f;
-    } else if (p.wheel && g_page == 0 && g_gap == 0) g_page = p.wheel > 0 ? -3 : 3;
-    if (g_page) {
-        if (page == 1) pad.rx = g_page > 0 ? 1.f : -1.f;
-        else pad.hold |= pad_button_bit(g_page > 0 ? PB_DOWN : PB_UP);
-        g_page += g_page > 0 ? -1 : 1;
-        if (!g_page) g_gap = 4;
-    } else if (g_gap) g_gap--;
+    } else turn_pages(pad, page, p.wheel);
     if (g_a && --g_a < 3) pad.hold |= pad_button_bit(PB_A);
     if (g_b) { g_b--; pad.hold |= pad_button_bit(PB_B); }
 }

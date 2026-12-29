@@ -43,7 +43,6 @@ AREAS = [
         (100, 'Anti-aliasing', 'SMAA, TAA and NVIDIA DLAA with a choice of model'),
         (100, 'Light and shadow', 'Corner shading, tiny sun shadows, shadow detail, glow, haze, sunbeams'),
         (100, 'Distance', 'Objects, grass and terrain further away'),
-        (100, 'Ray tracing', 'Sun shadows, reflections and bounced light'),
         (100, 'Colour', 'Exposure to tint, colour tables and colour vision filters'),
         (100, 'Wide and tall windows', 'The picture, the HUD and the menus'),
         (100, 'HDR', 'Built with presets and sliders; never seen on an HDR monitor'),
@@ -56,6 +55,7 @@ AREAS = [
         (100, 'Saves', 'Profiles, backups, older manual saves, import and export'),
         (100, 'Mirror Hyrule and free camera', 'With filters and photos'),
         (100, 'Benchmark and console', 'And a port for map apps'),
+        (100, 'Achievements', '42 goals reported to RecompLauncher; tested with a stand-in for the launcher'),
         (100, 'Menu in other languages', 'French, Spanish, German, Italian, Dutch, Russian and Japanese; no native speaker has read them yet'),
     ]),
     ('Mods', 5, [

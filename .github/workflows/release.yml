@@ -172,9 +172,54 @@ jobs:
           archive: false
           if-no-files-found: error
 
+  macos:
+    needs: version
+    runs-on: macos-15
+    timeout-minutes: 180
+    env:
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      PYTHON_URL: https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.13.18%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz
+      PYTHON_SHA: d48c41b0e03bb060c3a87e18b00e4b1947671fb0286fa6c9066e1637f40c82c8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install the compiler and libraries
+        run: |
+          brew update
+          brew install llvm lld ninja cmake sdl3 fmt glm boost glslang spirv-tools zstd openssl@3 jpeg-turbo libpng pugixml vulkan-headers molten-vk
+          "$(brew --prefix llvm)/bin/clang" --version | grep -E 'version (2[3-9]|[3-9][0-9])\.'
+
+      - name: Fetch Cemu and Dear ImGui
+        run: bash tools/fetch.sh
+
+      - name: Build
+        run: |
+          python3 tools/blank_code.py generated
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_C_COMPILER=/usr/bin/clang -DCMAKE_CXX_COMPILER=/usr/bin/clang++ -DCMAKE_OSX_DEPLOYMENT_TARGET=15.0 \
+            -DCMAKE_PREFIX_PATH="$(brew --prefix);$(brew --prefix openssl@3)"
+          cmake --build build -- -k 0
+
+      - name: Package
+        run: |
+          mkdir tools-dl
+          curl -fsSL --retry 3 -o tools-dl/python.tar.gz "$PYTHON_URL"
+          echo "$PYTHON_SHA  tools-dl/python.tar.gz" | shasum -a 256 -c -
+          tar -xzf tools-dl/python.tar.gz -C tools-dl
+          python3 tools/package_posix.py --build build --out dist --clang "$(brew --prefix llvm)/bin/clang++" \
+            --lld "$(brew --prefix lld)/bin/ld64.lld" --python tools-dl/python/bin/python3
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: dist/*.dmg
+          archive: false
+          if-no-files-found: error
+
   release:
     if: ${{ !cancelled() && inputs.publish != 'Build only' && needs.windows.result == 'success' }}
-    needs: [version, windows, linux]
+    needs: [version, windows, linux, macos]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -201,8 +246,10 @@ jobs:
           }
           have "$name-windows-x64.zip" || { echo "::error::The Windows package is missing"; exit 1; }
           linux=no
+          macos=no
           have "$name-linux-x86_64.AppImage" && linux=yes
           have "$name-linux-x64.tar.gz" && linux=yes
+          have "$name-macos-arm64.dmg" && macos=yes
           {
             printf '%s\n' \
               'You need the Wii U base game and the v1.5.0 update (v208). The DLC is optional. No game files are included.' \
@@ -213,6 +260,13 @@ jobs:
                 '- **Linux (experimental, not yet tested on a real graphics card):** make the AppImage executable and run it, or unpack the `.tar.gz` and run `SheikahRecomp`. It needs glibc 2.39 or newer and a Vulkan driver.'
             else
               printf '%s\n' '- **Linux:** not included in this release.'
+            fi
+            if [ "$macos" = yes ]; then
+              printf '%s\n' \
+                '- **macOS (experimental, never run):** for Apple Silicon with macOS 15 or newer. Open the `.dmg` and drag the app to Applications.' \
+                '  It is not notarised by Apple. Open it once, then allow it under System Settings, Privacy & Security, Open Anyway.'
+            else
+              printf '%s\n' '- **macOS:** not included in this release.'
             fi
           } > notes.md
           gh release create "v$VERSION" "${files[@]}" --target "$GITHUB_SHA" --title "Sheikah Recomp $VERSION" \

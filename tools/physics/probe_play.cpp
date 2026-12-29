@@ -4,7 +4,10 @@
 #define play_tick game_play_tick
 #include "game/play.cpp"
 #undef play_tick
+#include "input/keymouse.h"
 #include "probe.h"
+
+#include <SDL3/SDL_scancode.h>
 #include <map>
 #include <sstream>
 #include <thread>
@@ -180,7 +183,7 @@ void run_trials(PPCContext& ctx) {
         probe_out("RATE %s", now.name.c_str());
         return done(2);
     }
-    if (!s.in_control || s.traveling) { ready = t + 1; return; }
+    if (!running && (!s.in_control || s.traveling)) { ready = t + 1; return; }
     if (now.kind == Trial::Say) {
         if (now.actor == "arrive") {
             static double asked = 0, calm = 0;
@@ -244,6 +247,10 @@ void run_trials(PPCContext& ctx) {
             g_actors.clear();
         }
         else if (what.starts_with("trace ")) probe_trace(atoi(what.c_str() + 6));
+        else if (float yaw, pitch, seconds; sscanf(what.c_str(), "tilt %f %f %f", &yaw, &pitch, &seconds) == 3) {
+            if (yaw) keymouse_script(settings().stick_keys[yaw > 0 ? MK_TURN_RIGHT : MK_TURN_LEFT] = yaw > 0 ? SDL_SCANCODE_F13 : SDL_SCANCODE_F14, seconds);
+            if (pitch) keymouse_script(settings().stick_keys[pitch > 0 ? MK_GYRO_UP : MK_GYRO_DOWN] = pitch > 0 ? SDL_SCANCODE_F15 : SDL_SCANCODE_F16, seconds);
+        }
         else if (ProbeVec p; sscanf(what.c_str(), "put %f %f %f", &p.x, &p.y, &p.z) == 3) dev_actor_move(ctx, guest::player(), p.x, p.y, p.z);
         else if (char id[32]; sscanf(what.c_str(), "watch %31s %f %f %f %f", id, &p.x, &p.y, &p.z, &reach) == 5) probe_watch(now.name + "/" + id, p, reach);
         else if (ProbeVec v; sscanf(what.c_str(), "kick %f %f %f", &v.x, &v.y, &v.z) == 3) probe_kick({(float)s.x, (float)s.y, (float)s.z}, v);

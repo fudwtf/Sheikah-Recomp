@@ -1,4 +1,5 @@
 #include "play.h"
+#include "achievements.h"
 #include "input/actions.h"
 #include "input/keymouse.h"
 #include "play_dev.h"
@@ -28,6 +29,7 @@ bool play_log() {
 namespace guest {
 namespace {
 constexpr uint32_t kFindBool = 0x0322DE10, kFindS32 = 0x0322DE18;
+constexpr uint32_t kReadBool = 0x0320F994, kReadS32 = 0x0320F9B4;
 constexpr uint32_t kGetBool = 0x02E141CC, kGetS32 = 0x02E146A4, kSetS32 = 0x02E14848, kSetBool = 0x02E142DC;
 
 uint32_t handle(PPCContext& ctx, uint32_t find, uint32_t crc) {
@@ -47,6 +49,14 @@ bool flag_bool(PPCContext& ctx, uint32_t crc) {
 int flag_s32(PPCContext& ctx, uint32_t crc) {
     const uint32_t h = handle(ctx, kFindS32, crc);
     return h == ~0u ? 0 : (int)guest_call(ctx, kGetS32, {h, 0});
+}
+int flag_stored(PPCContext& ctx, uint32_t crc, bool number) {
+    static const uint32_t out = sys_alloc(8);
+    const uint32_t h = handle(ctx, number ? kFindS32 : kFindBool, crc);
+    if (h == ~0u) return 0;
+    wr32(out, 0);
+    guest_call(ctx, number ? kReadS32 : kReadBool, {rd32(rd32(rd32(kFlagManager) + 0x700)), out, h & 0xFFFFFF, 0});
+    return number ? (int)rd32(out) : g_mem[out];
 }
 void flag_set_s32(PPCContext& ctx, uint32_t crc, int value) {
     const uint32_t h = handle(ctx, kFindS32, crc);
@@ -713,6 +723,7 @@ void play_tick(PPCContext& ctx, PadState& pad) {
     for (auto& r : todo) {
         if (r.what == Request::Photo && g_photo.on) { photo_stop(); continue; }
         if (!world) { overlay_notify("Load a save first", 2000); continue; }
+        if (r.what != Request::Photo && r.what != Request::None) achievements_cheated();
         if (r.what == Request::Photo) { if (!g_game_menu && in_control()) photo_start(); }
         else if (r.what == Request::Item) item_change(ctx, r.to.name, r.count);
         else if (r.what == Request::Rupees) flag_set_s32(ctx, kFlagRupees, r.count);
@@ -789,6 +800,8 @@ void play_tick(PPCContext& ctx, PadState& pad) {
                  g_status.life, g_status.max_life, rdf32(rd32(kPlayerInfo) + 0x68), flag_s32(ctx, kFlagRupees), g_fps);
         }
     }
+
+    achievements_tick(ctx, world, world && in_control(), dt);
 
     std::lock_guard lk(g_mtx);
     g_status.in_world = world;

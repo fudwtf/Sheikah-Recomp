@@ -904,7 +904,7 @@ index a3bcb63..6f3741b 100644
  			WindowSystem::UpdateWindowTitles(false, false, 0.0);
  		}
 diff --git a/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp b/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp
-index f1556f8..73162df 100644
+index f1556f8..528f837 100644
 --- a/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp
 +++ b/src/Cafe/HW/Latte/Core/LatteRenderTarget.cpp
 @@ -18,6 +18,8 @@
@@ -963,7 +963,37 @@ index f1556f8..73162df 100644
  		coordScale[2] = sLatteRenderTargetState.currentGuestViewport.width;
  		coordScale[3] = sLatteRenderTargetState.currentGuestViewport.height;
  	}
-@@ -690,6 +707,8 @@ void LatteRenderTarget_itHLESwapScanBuffer()
+@@ -677,6 +694,20 @@ void LatteRenderTarget_trackUpdates()
+ 	}
+ }
+ 
++extern std::atomic<sint32> g_sheikahHurry;
++static bool s_sheikahUnseen = false;
++
++static bool SheikahUnseen()
++{
++	using Clock = std::chrono::steady_clock;
++	static Clock::time_point s_shown{};
++	const auto now = Clock::now();
++	if (g_sheikahHurry && now - s_shown < std::chrono::milliseconds(20))
++		return true;
++	s_shown = now;
++	return false;
++}
++
+ void LatteRenderTarget_itHLESwapScanBuffer()
+ {
+ 	performanceMonitor.cycle[performanceMonitor.cycleIndex].frameCounter++;
+@@ -685,11 +716,16 @@ void LatteRenderTarget_itHLESwapScanBuffer()
+ 	LattePerformanceMonitor_frameEnd();
+ 	FrameBenchmarkHelper::FrameEnd();
+ 	LatteGPUState.frameCounter++;
+-	g_renderer->SwapBuffers(true, true);
++	if (std::exchange(s_sheikahUnseen, false))
++		g_renderer->Flush();
++	else
++		g_renderer->SwapBuffers(true, true);
+ 
  	catchOpenGLError();
  	performanceMonitor.gpuTime_frameTime.beginMeasuring();
  
@@ -972,7 +1002,7 @@ index f1556f8..73162df 100644
  	LatteTC_CleanupUnusedTextures();
  	LatteSHRC_CleanupShaderStateCache();
  #ifdef ENABLE_OPENGL
-@@ -697,6 +716,7 @@ void LatteRenderTarget_itHLESwapScanBuffer()
+@@ -697,6 +733,7 @@ void LatteRenderTarget_itHLESwapScanBuffer()
  #endif
  	LatteQuery_CancelActiveGPU7Queries();
  	LatteBufferCache_notifySwapTVScanBuffer();
@@ -980,7 +1010,7 @@ index f1556f8..73162df 100644
  	LattePerformanceMonitor_frameBegin();
  }
  
-@@ -847,6 +867,11 @@ void LatteRenderTarget_getScreenImageArea(sint32* x, sint32* y, sint32* width, s
+@@ -847,6 +884,11 @@ void LatteRenderTarget_getScreenImageArea(sint32* x, sint32* y, sint32* width, s
  			scaledOutputX = _currentOutputImageWidth * h / std::max(_currentOutputImageHeight, 1);
  			scaledOutputY = h;
  		}
@@ -992,7 +1022,16 @@ index f1556f8..73162df 100644
  	}
  	else
  	{
-@@ -882,6 +907,15 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
+@@ -866,6 +908,8 @@ void LatteRenderTarget_getScreenImageArea(sint32* x, sint32* y, sint32* width, s
+ 
+ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPadView)
+ {
++	if (!isPadView && (s_sheikahUnseen = SheikahUnseen()))
++		return;
+ 	// make sure texture is updated to latest data in cache
+ 	LatteTexture_UpdateDataToLatest(textureView->baseTexture);
+ 	// mark source texture as still in use
+@@ -882,6 +926,15 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
  
  	LatteRenderTarget_getScreenImageArea(&imageX, &imageY, &imageWidth, &imageHeight, &fullscreenWidth, &fullscreenHeight, isPadView);
  
@@ -1008,7 +1047,7 @@ index f1556f8..73162df 100644
  	bool clearBackground = false;
  	if (imageWidth != fullscreenWidth || imageHeight != fullscreenHeight)
  		clearBackground = true;
-@@ -921,6 +955,20 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
+@@ -921,6 +974,20 @@ void LatteRenderTarget_copyToBackbuffer(LatteTextureView* textureView, bool isPa
  		}
  	}
  
@@ -1029,7 +1068,7 @@ index f1556f8..73162df 100644
  	if (shader == nullptr)
  	{
  		sint32 scaling_filter = downscaling ? GetConfig().downscale_filter : GetConfig().upscale_filter;
-@@ -982,6 +1030,10 @@ void LatteRenderTarget_itHLECopyColorBufferToScanBuffer(MPTR colorBufferPtr, uin
+@@ -982,6 +1049,10 @@ void LatteRenderTarget_itHLECopyColorBufferToScanBuffer(MPTR colorBufferPtr, uin
  		return;
  	}
  
@@ -1040,7 +1079,7 @@ index f1556f8..73162df 100644
  	auto getVPADScreenActive = [](size_t n) -> std::pair<bool, bool> {
  		auto controller = InputManager::instance().get_vpad_controller(n);
  		if (!controller)
-@@ -1052,10 +1104,10 @@ void LatteRenderTarget_updateViewport()
+@@ -1052,10 +1123,10 @@ void LatteRenderTarget_updateViewport()
  	sLatteRenderTargetState.currentGuestViewport.height = vpHeight;
  	if (sLatteRenderTargetState.renderTargetIsResized)
  	{
@@ -1055,7 +1094,7 @@ index f1556f8..73162df 100644
  	}
  	g_renderer->renderTarget_setViewport(vpX, vpY, vpWidth, vpHeight, nearZ, farZ, halfZ);
  }
-@@ -1069,10 +1121,15 @@ void LatteRenderTarget_updateScissorBox()
+@@ -1069,10 +1140,15 @@ void LatteRenderTarget_updateScissorBox()
  	uint32 scissorHeight = LatteGPUState.contextNew.PA_SC_GENERIC_SCISSOR_BR.get_BR_Y() - scissorY;
  	if( sLatteRenderTargetState.renderTargetIsResized )
  	{
@@ -1076,7 +1115,7 @@ index f1556f8..73162df 100644
  
  	if( scissorX != prevScissorX || scissorY != prevScissorY || scissorWidth != prevScissorWidth || scissorHeight != prevScissorHeight )
 diff --git a/src/Cafe/HW/Latte/Core/LatteShader.cpp b/src/Cafe/HW/Latte/Core/LatteShader.cpp
-index a25e771..3388016 100644
+index a25e771..2044e6a 100644
 --- a/src/Cafe/HW/Latte/Core/LatteShader.cpp
 +++ b/src/Cafe/HW/Latte/Core/LatteShader.cpp
 @@ -1,4 +1,6 @@
@@ -1122,7 +1161,7 @@ index a25e771..3388016 100644
  	auto& cache = LatteSHRC_GetCacheByType(shader->shaderType);
  	// remove from hashtable
  	auto baseIt = cache.find(shader->baseHash);
-@@ -191,12 +204,69 @@ void LatteSHRC_RemoveFromCaches(LatteDecompilerShader* shader)
+@@ -191,12 +204,67 @@ void LatteSHRC_RemoveFromCaches(LatteDecompilerShader* shader)
  		}
  	}
  	cemu_assert(removed);
@@ -1135,7 +1174,6 @@ index a25e771..3388016 100644
  
 +bool scene_shader(uint64 base, uint64 aux, bool vertex, std::string& source);
 +bool sheikah_effect_edit(uint8 effect, uint64 baseHash, std::string& source);
-+void sheikah_rt_edit(LatteDecompilerShader* shader, std::string& source);
 +
 +static SheikahShaderText sheikah_text_of(std::string_view source)
 +{
@@ -1175,7 +1213,6 @@ index a25e771..3388016 100644
 +	if (scene_shader(shader->baseHash, shader->auxHash, shader->shaderType == LatteConst::ShaderType::Vertex, source))
 +	{
 +		sheikah_effect_edit(shader->sheikahEffect, shader->baseHash, source);
-+		sheikah_rt_edit(shader, source);
 +		const SheikahShaderText text = sheikah_text_of(source);
 +		const auto same = std::find_if(aside.begin(), aside.end(), [&](const LatteDecompilerShader* s) { return sSheikahTexts[s] == text; });
 +		if (same != aside.end())
@@ -1192,7 +1229,7 @@ index a25e771..3388016 100644
  void LatteSHRC_RemoveFromCacheByHash(uint64 shader_base_hash, uint64 shader_aux_hash, LatteConst::ShaderType type)
  {
  	LatteDecompilerShader* shader = nullptr;
-@@ -207,12 +277,24 @@ void LatteSHRC_RemoveFromCacheByHash(uint64 shader_base_hash, uint64 shader_aux_
+@@ -207,12 +275,24 @@ void LatteSHRC_RemoveFromCacheByHash(uint64 shader_base_hash, uint64 shader_aux_
  	else if (type == LatteConst::ShaderType::Pixel)
  		shader = LatteSHRC_FindPixelShader(shader_base_hash, shader_aux_hash);
  	if (shader)
@@ -1217,7 +1254,7 @@ index a25e771..3388016 100644
  	if (shader->shader)
  		delete shader->shader;
  	shader->shader = nullptr;
-@@ -348,6 +430,7 @@ void LatteShader_CreateRendererShader(LatteDecompilerShader* shader, bool compil
+@@ -348,6 +428,7 @@ void LatteShader_CreateRendererShader(LatteDecompilerShader* shader, bool compil
  
  	// check if a custom shader is present
  	std::string shaderSrc;
@@ -1225,7 +1262,7 @@ index a25e771..3388016 100644
  
  	const std::string* customShaderSrc = GraphicPack2::FindCustomShaderSource(shader->baseHash, shader->auxHash, gpShaderType, g_renderer->GetType() == RendererAPI::Vulkan, g_renderer->GetType() == RendererAPI::Metal);
  	if (customShaderSrc)
-@@ -355,8 +438,18 @@ void LatteShader_CreateRendererShader(LatteDecompilerShader* shader, bool compil
+@@ -355,8 +436,17 @@ void LatteShader_CreateRendererShader(LatteDecompilerShader* shader, bool compil
  		shaderSrc.assign(*customShaderSrc);
  		shader->isCustomShader = true;
  	}
@@ -1235,7 +1272,6 @@ index a25e771..3388016 100644
  		shaderSrc.assign(shader->strBuf_shaderSource->c_str());
 +	if (sheikah_effect_edit(shader->sheikahEffect, shader->baseHash, shaderSrc))
 +		shader->isCustomShader = true;
-+	sheikah_rt_edit(shader, shaderSrc);
 +	if (sceneShader)
 +	{
 +		std::lock_guard textLock(sSheikahTextMutex);
@@ -1244,7 +1280,7 @@ index a25e771..3388016 100644
  
  	if (shaderType == RendererShader::ShaderType::kVertex &&
  		(shader->baseHash == 0x15bc7edf9de2ed30 || shader->baseHash == 0x83a697d61a3b9202 ||
-@@ -393,9 +486,16 @@ void LatteShader_FinishCompilation(LatteDecompilerShader* shader)
+@@ -393,9 +483,16 @@ void LatteShader_FinishCompilation(LatteDecompilerShader* shader)
  
  void LatteSHRC_RegisterShader(LatteDecompilerShader* shader, uint64 baseHash, uint64 auxHash)
  {
@@ -1261,7 +1297,7 @@ index a25e771..3388016 100644
  
  	auto it = cache.find(baseHash);
  	if (it == cache.end())
-@@ -445,6 +545,21 @@ LatteDecompilerShader* LatteSHRC_FindPixelShader(uint64 baseHash, uint64 auxHash
+@@ -445,6 +542,21 @@ LatteDecompilerShader* LatteSHRC_FindPixelShader(uint64 baseHash, uint64 auxHash
  	return LatteSHRC_Get(sPixelShaders, baseHash, auxHash);
  }
  
@@ -1283,7 +1319,7 @@ index a25e771..3388016 100644
  LatteFetchShader* LatteSHRC_GetOrCreateFetchShader()
  {
  	return LatteFetchShader::FindByGPUState();
-@@ -635,6 +750,17 @@ uint64 LatteSHRC_CalcGSAuxHash(LatteDecompilerShader* geometryShader)
+@@ -635,6 +747,17 @@ uint64 LatteSHRC_CalcGSAuxHash(LatteDecompilerShader* geometryShader)
  	return 0;
  }
  
@@ -1301,7 +1337,7 @@ index a25e771..3388016 100644
  uint64 LatteSHRC_CalcPSAuxHash(LatteDecompilerShader* pixelShader, uint32* contextRegisters)
  {
  	uint64 auxHash = 0;
-@@ -806,59 +932,9 @@ void LatteShader_GetDecompilerOptions(LatteDecompilerOptions& options, LatteCons
+@@ -806,59 +929,9 @@ void LatteShader_GetDecompilerOptions(LatteDecompilerOptions& options, LatteCons
  	options.strictMul = g_current_game_profile->GetAccurateShaderMul() != AccurateShaderMulOption::False;
  }
  
@@ -1361,7 +1397,7 @@ index a25e771..3388016 100644
  	// legacy decompiler
  	LatteDecompilerOptions options;
  	LatteShader_GetDecompilerOptions(options, LatteConst::ShaderType::Vertex, usesGeometryShader);
-@@ -867,6 +943,9 @@ LatteDecompilerShader* LatteShader_CompileSeparableVertexShader(uint64 baseHash,
+@@ -867,6 +940,9 @@ LatteDecompilerShader* LatteShader_CompileSeparableVertexShader(uint64 baseHash,
  	LatteDecompiler_DecompileVertexShader(_shaderBaseHash_vs, LatteGPUState.contextRegister, vertexShaderPtr, vertexShaderSize, fetchShader, options, &decompilerOutput);
  	LatteDecompilerShader* vertexShader = LatteShader_CreateShaderFromDecompilerOutput(decompilerOutput, baseHash, true, 0, LatteGPUState.contextRegister);
  	vsAuxHash = vertexShader->auxHash;
@@ -1371,7 +1407,7 @@ index a25e771..3388016 100644
  	if (vertexShader->hasError == false)
  	{
  		uint8* fsProgramCode = (uint8*)memory_getPointerFromPhysicalOffset(LatteGPUState.contextRegister[mmSQ_PGM_START_FS + 0] << 8);
-@@ -931,6 +1010,9 @@ LatteDecompilerShader* LatteShader_CompileSeparablePixelShader(uint64 baseHash,
+@@ -931,6 +1007,9 @@ LatteDecompilerShader* LatteShader_CompileSeparablePixelShader(uint64 baseHash,
  	LatteDecompiler_DecompilePixelShader(baseHash, LatteGPUState.contextRegister, pixelShaderPtr, pixelShaderSize, options, &decompilerOutput);
  	LatteDecompilerShader* pixelShader = LatteShader_CreateShaderFromDecompilerOutput(decompilerOutput, baseHash, true, 0, LatteGPUState.contextRegister);
  	psAuxHash = pixelShader->auxHash;
@@ -1381,7 +1417,7 @@ index a25e771..3388016 100644
  	LatteShader_DumpShader(_shaderBaseHash_ps, psAuxHash, pixelShader);
  	LatteShader_DumpRawShader(_shaderBaseHash_ps, psAuxHash, SHADER_DUMP_TYPE_PIXEL, pixelShaderPtr, pixelShaderSize);
  	LatteShader_CreateRendererShader(pixelShader, false);
-@@ -1009,6 +1091,27 @@ LatteDecompilerShader* LatteSHRC_GetOrCreatePixelShader(uint8* pixelShaderPtr, u
+@@ -1009,6 +1088,27 @@ LatteDecompilerShader* LatteSHRC_GetOrCreatePixelShader(uint8* pixelShaderPtr, u
  		psAuxHash = LatteSHRC_CalcPSAuxHash(itBaseShader->second, LatteGPUState.contextRegister);
  		pixelShader = LatteSHRC_GetFromChain(itBaseShader->second, _shaderBaseHash_ps, psAuxHash);
  	}
@@ -2728,6 +2764,27 @@ index 743ab67..a5f15d4 100644
  	sLatteThread.join();
  }
  
+diff --git a/src/Cafe/HW/Latte/Core/LatteTiming.cpp b/src/Cafe/HW/Latte/Core/LatteTiming.cpp
+index 60f4c52..9775428 100644
+--- a/src/Cafe/HW/Latte/Core/LatteTiming.cpp
++++ b/src/Cafe/HW/Latte/Core/LatteTiming.cpp
+@@ -8,6 +8,7 @@
+ #include "Cafe/CafeSystem.h"
+ 
+ sint32 s_customVsyncFrequency = -1;
++std::atomic<sint32> g_sheikahHurry{ 0 };
+ 
+ void LatteTiming_NotifyHostVSync();
+ 
+@@ -19,6 +20,8 @@ HRTick LatteTime_CalculateTimeBetweenVSync()
+ 	// 59.94 -> 60 * 0.999
+ 
+ 	HRTick tick = HighResolutionTimer::getFrequency();
++	if (const sint32 hurry = g_sheikahHurry)
++		return tick / (uint64)hurry;
+ 	if (s_customVsyncFrequency > 0)
+ 	{
+ 		tick /= (uint64)s_customVsyncFrequency;
 diff --git a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.cpp b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.cpp
 index 8b1348c..4c2735f 100644
 --- a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.cpp
@@ -2758,17 +2815,16 @@ index 8b1348c..4c2735f 100644
  	{
  		shader->textureUnitSamplerAssignment[i] = LATTE_DECOMPILER_SAMPLER_NONE;
 diff --git a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.h b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.h
-index 208ef2d..ee05b7a 100644
+index 208ef2d..4667927 100644
 --- a/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.h
 +++ b/src/Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.h
-@@ -148,6 +148,10 @@ struct LatteDecompilerShader
+@@ -148,6 +148,9 @@ struct LatteDecompilerShader
  	struct LatteFetchShader* compatibleFetchShader{};
  	// error tracking
  	bool hasError{false}; // if set, the shader cannot be used
 +	bool verifyOnFirstUse{false};
 +	uint64 swapRevision{0};
 +	uint8 sheikahEffect{0};
-+	bool sheikahCutout{false};
  	// compact resource lists for optimized access
  	struct QuickBufferEntry
  	{
@@ -3499,18 +3555,10 @@ index 86b4d75..9d7e410 100644
  	vkObjTex->m_allocation = allocationInfo;
  }
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.cpp
-index 15fd66e..27f11b3 100644
+index 15fd66e..20e0109 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.cpp
-@@ -1,6 +1,7 @@
- #include "Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h"
- #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
- #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h"
-+#include "rt.h"
- #include "config/ActiveSettings.h"
- #include "config/CemuConfig.h"
- #include "util/helpers/ConcurrentQueue.h"
-@@ -12,6 +13,7 @@
+@@ -12,6 +12,7 @@
  
  bool s_isLoadingShadersVk{ false };
  class FileCache* s_spirvCache{nullptr};
@@ -3518,16 +3566,10 @@ index 15fd66e..27f11b3 100644
  
  extern std::atomic_int g_compiled_shaders_total;
  extern std::atomic_int g_compiled_shaders_async;
-@@ -125,6 +127,33 @@ consteval TBuiltInResource GetDefaultBuiltInResource()
+@@ -125,6 +126,27 @@ consteval TBuiltInResource GetDefaultBuiltInResource()
  	return defaultResource;
  };
  
-+const TBuiltInResource* sheikah_shader_limits()
-+{
-+	static constexpr TBuiltInResource limits = GetDefaultBuiltInResource();
-+	return &limits;
-+}
-+
 +#if !BOOST_OS_WINDOWS
 +namespace os
 +{
@@ -3552,7 +3594,7 @@ index 15fd66e..27f11b3 100644
  class _ShaderVkThreadPool
  {
  public:
-@@ -133,7 +162,8 @@ public:
+@@ -133,7 +155,8 @@ public:
  		if (m_threadsActive.exchange(true))
  			return;
  		// create thread pool
@@ -3562,7 +3604,7 @@ index 15fd66e..27f11b3 100644
  		for (uint32 i = 0; i < threadCount; ++i)
  			s_threads.emplace_back(&_ShaderVkThreadPool::CompilerThreadFunc, this);
  	}
-@@ -157,6 +187,11 @@ public:
+@@ -157,6 +180,11 @@ public:
  	void CompilerThreadFunc()
  	{
  		SetThreadName("vkShaderComp");
@@ -3574,7 +3616,7 @@ index 15fd66e..27f11b3 100644
  		while (m_threadsActive.load(std::memory_order::relaxed))
  		{
  			s_compilationQueueCount.decrementWithWait();
-@@ -174,7 +209,11 @@ public:
+@@ -174,7 +202,11 @@ public:
  			job->m_compilationState.setValue(RendererShaderVk::COMPILATION_STATE::COMPILING);
  			s_compilationQueueMutex.unlock();
  			// compile
@@ -3586,12 +3628,12 @@ index 15fd66e..27f11b3 100644
  			++g_compiled_shaders_async;
  			// mark as compiled
  			cemu_assert_debug(job->m_compilationState.getValue() == RendererShaderVk::COMPILATION_STATE::COMPILING);
-@@ -207,12 +246,28 @@ RendererShaderVk::RendererShaderVk(ShaderType type, uint64 baseHash, uint64 auxH
+@@ -207,12 +239,25 @@ RendererShaderVk::RendererShaderVk(ShaderType type, uint64 baseHash, uint64 auxH
  	cemu_assert_debug(ShaderVkThreadPool.HasThreadsRunning()); // make sure .StartThreads() was called
  }
  
-+static std::mutex s_sheikahLimitedMutex;
-+static std::unordered_map<const RendererShaderVk*, VkShaderModule> s_sheikahLimited;
++static std::mutex s_sheikahOutputsMutex;
++static std::map<std::pair<const RendererShaderVk*, SheikahOutput>, VkShaderModule> s_sheikahOutputs;
 +static std::unordered_map<const RendererShaderVk*, std::vector<uint32>> s_sheikahOwnSpirv;
 +static std::unordered_map<const RendererShaderVk*, uint64> s_sheikahSalt;
 +static uint64 SheikahSourceSalt(const std::string& source);
@@ -3603,26 +3645,23 @@ index 15fd66e..27f11b3 100644
  
  	VkDevice vkDev = VulkanRenderer::GetInstance()->GetLogicalDevice();
 +	{
-+		std::lock_guard lk(s_sheikahLimitedMutex);
-+		if (const auto it = s_sheikahLimited.find(this); it != s_sheikahLimited.end())
-+		{
++		std::lock_guard lk(s_sheikahOutputsMutex);
++		for (auto it = s_sheikahOutputs.lower_bound({ this, SheikahOutput::Plain }); it != s_sheikahOutputs.end() && it->first.first == this; it = s_sheikahOutputs.erase(it))
 +			vkDestroyShaderModule(vkDev, it->second, nullptr);
-+			s_sheikahLimited.erase(it);
-+		}
 +		s_sheikahOwnSpirv.erase(this);
 +		s_sheikahSalt.erase(this);
 +	}
  	vkDestroyShaderModule(vkDev, m_shader_module, nullptr);
  }
  
-@@ -233,6 +288,16 @@ void RendererShaderVk::CreateVkShaderModule(std::span<uint32> spirvBuffer)
+@@ -233,6 +278,16 @@ void RendererShaderVk::CreateVkShaderModule(std::span<uint32> spirvBuffer)
  	createInfo.codeSize = spirvBuffer.size_bytes();
  	createInfo.pCode = spirvBuffer.data();
  
 +	if (m_isGameShader && m_type == ShaderType::kFragment)
 +	{
 +		const uint64 salt = SheikahSourceSalt(m_glslCode);
-+		std::lock_guard lk(s_sheikahLimitedMutex);
++		std::lock_guard lk(s_sheikahOutputsMutex);
 +		if (m_isGfxPackShader)
 +			s_sheikahOwnSpirv[this].assign(spirvBuffer.begin(), spirvBuffer.end());
 +		else if (salt)
@@ -3632,7 +3671,7 @@ index 15fd66e..27f11b3 100644
  	VulkanRenderer* vkr = (VulkanRenderer*)g_renderer.get();
  
  	VkDevice m_device = vkr->GetLogicalDevice();
-@@ -264,9 +329,141 @@ void RendererShaderVk::FinishCompilation()
+@@ -264,9 +319,222 @@ void RendererShaderVk::FinishCompilation()
  	m_glslCode.shrink_to_fit();
  }
  
@@ -3647,13 +3686,13 @@ index 15fd66e..27f11b3 100644
 +
 +static uint64 SheikahSourceSalt(const std::string& source)
 +{
-+	return sheikah_rt_salt(source) ^ (source.find("passParameterDefault") != std::string::npos ? 0x5D1C7A40B2E96F83ull : 0);
++	return source.find("passParameterDefault") != std::string::npos ? 0x5D1C7A40B2E96F83ull : 0;
 +}
 +
-+static std::vector<uint32> SheikahLimitOutput(const std::vector<uint32>& code)
++static std::vector<uint32> SheikahLimitOutput(const std::vector<uint32>& code, bool scaled)
 +{
-+	enum : uint32 { ExtInstImport = 11, ExtInst = 12, TypeFloat = 22, TypeVector = 23, TypePointer = 32, Constant = 43, ConstantComposite = 44, Function = 54, Variable = 59, Store = 62, Decorate = 71 };
-+	constexpr uint32 kLocation = 30, kOutput = 3, kNClamp = 81;
++	enum : uint32 { ExtInstImport = 11, ExtInst = 12, TypeFloat = 22, TypeVector = 23, TypePointer = 32, Constant = 43, ConstantComposite = 44, Function = 54, Variable = 59, Store = 62, Decorate = 71, CompositeExtract = 81, CompositeInsert = 82, FDiv = 136, VectorTimesScalar = 142 };
++	constexpr uint32 kLocation = 30, kOutput = 3, kNClamp = 81, kNMax = 80;
 +	uint32 library = 0, number = 0, colour = 0, pointer = 0, output = 0, next = code[3];
 +	std::unordered_set<uint32> first;
 +	for (size_t at = 5; at < code.size() && code[at] >> 16; at += code[at] >> 16)
@@ -3702,14 +3741,95 @@ index 15fd66e..27f11b3 100644
 +		const size_t to = out.size();
 +		if (op == Store && w[1] == output)
 +		{
-+			const uint32 limited = next++;
-+			out.insert(out.end(), { 8u << 16 | ExtInst, colour, limited, library, kNClamp, w[2], low, high });
++			uint32 limited = 0;
++			if (scaled)
++			{
++				uint32 part[4], most = one;
++				for (uint32 i = 0; i < 4; i++)
++					out.insert(out.end(), { 5u << 16 | CompositeExtract, number, part[i] = next++, w[2], i });
++				for (uint32 i = 0; i < 3; i++)
++				{
++					out.insert(out.end(), { 7u << 16 | ExtInst, number, next, library, kNMax, most, part[i] });
++					most = next++;
++				}
++				const uint32 share = next++, small = next++;
++				limited = next++;
++				out.insert(out.end(), { 5u << 16 | FDiv, number, share, one, most, 5u << 16 | VectorTimesScalar, colour, small, w[2], share,
++					6u << 16 | CompositeInsert, colour, limited, part[3], small, 3u });
++			}
++			else
++				out.insert(out.end(), { 8u << 16 | ExtInst, colour, limited = next++, library, kNClamp, w[2], low, high });
 +			out.insert(out.end(), w, w + (w[0] >> 16));
-+			out[to + 8 + 2] = limited;
++			out[out.size() - (w[0] >> 16) + 2] = limited;
 +		}
 +		else
 +			out.insert(out.end(), w, w + (w[0] >> 16));
 +	}
++	out[3] = next;
++	return out;
++}
++
++static std::vector<uint32> SheikahIntegerOutput(const std::vector<uint32>& code, bool isSigned)
++{
++	enum : uint32 { Name = 5, EntryPoint = 15, TypeInt = 21, TypeVector = 23, TypePointer = 32, Function = 54, Variable = 59, Store = 62, Decorate = 71, Bitcast = 124 };
++	constexpr uint32 kLocation = 30, kOutput = 3;
++	uint32 output = 0, integer = 0, vector = 0, next = code[3];
++	std::unordered_set<uint32> first;
++	const auto walk = [&](auto&& each) {
++		for (size_t at = 5; at < code.size() && code[at] >> 16; at += code[at] >> 16)
++			each(&code[at], code[at] & 0xFFFF, code[at] >> 16);
++	};
++	walk([&](const uint32* w, uint32 op, uint32) {
++		if (op == Decorate && w[2] == kLocation && w[3] == 0)
++			first.insert(w[1]);
++		else if (op == TypeInt && w[2] == 32 && w[3] == (isSigned ? 1u : 0u))
++			integer = w[1];
++		else if (op == TypeVector && integer && w[2] == integer && w[3] == 4)
++			vector = w[1];
++		else if (op == Variable && w[3] == kOutput && first.contains(w[2]))
++			output = w[2];
++	});
++	if (!output)
++		return {};
++	bool simple = true;
++	walk([&](const uint32* w, uint32 op, uint32 size) {
++		if (op == Name || op == EntryPoint || op == Decorate || op == Variable || (op == Store && w[1] == output && w[2] != output))
++			return;
++		if (op == Store || op == 61 || op == 65)
++			simple &= std::find(w + 1, w + size, output) == w + size;
++	});
++	if (!simple)
++		return {};
++	const bool newInteger = !integer, newVector = !vector;
++	if (newInteger)
++		integer = next++;
++	if (newVector)
++		vector = next++;
++	const uint32 pointer = next++;
++	std::vector<uint32> out(code.begin(), code.begin() + 5);
++	bool started = false;
++	walk([&](const uint32* w, uint32 op, uint32 size) {
++		if (op == Variable && w[2] == output)
++			return;
++		if (op == Function && !std::exchange(started, true))
++		{
++			if (newInteger)
++				out.insert(out.end(), { 4u << 16 | TypeInt, integer, 32u, isSigned ? 1u : 0u });
++			if (newVector)
++				out.insert(out.end(), { 4u << 16 | TypeVector, vector, integer, 4u });
++			out.insert(out.end(), { 4u << 16 | TypePointer, pointer, kOutput, vector, 4u << 16 | Variable, pointer, output, kOutput });
++		}
++		const size_t to = out.size();
++		if (op == Store && w[1] == output)
++		{
++			const uint32 bits = next++;
++			out.insert(out.end(), { 4u << 16 | Bitcast, vector, bits, w[2] });
++			out.insert(out.end(), w, w + size);
++			out[to + 4 + 2] = bits;
++		}
++		else
++			out.insert(out.end(), w, w + size);
++	});
 +	out[3] = next;
 +	return out;
 +}
@@ -3719,10 +3839,10 @@ index 15fd66e..27f11b3 100644
 +	using RendererShader::GenerateShaderPrecompiledCacheFilename;
 +};
 +
-+VkShaderModule& sheikah_limited_module(RendererShaderVk* shader)
++VkShaderModule& sheikah_output_module(RendererShaderVk* shader, SheikahOutput kind)
 +{
-+	std::lock_guard lk(s_sheikahLimitedMutex);
-+	const auto [it, added] = s_sheikahLimited.try_emplace(shader, VK_NULL_HANDLE);
++	std::lock_guard lk(s_sheikahOutputsMutex);
++	const auto [it, added] = s_sheikahOutputs.try_emplace({ shader, kind }, VK_NULL_HANDLE);
 +	if (added)
 +	{
 +		std::vector<uint32> code;
@@ -3739,7 +3859,7 @@ index 15fd66e..27f11b3 100644
 +				code.assign((const uint32*)kept.data(), (const uint32*)(kept.data() + kept.size()));
 +		}
 +		if (!code.empty())
-+			code = SheikahLimitOutput(code);
++			code = kind == SheikahOutput::Limited || kind == SheikahOutput::Scaled ? SheikahLimitOutput(code, kind == SheikahOutput::Scaled) : SheikahIntegerOutput(code, kind == SheikahOutput::Signed);
 +		if (!code.empty())
 +		{
 +			VkShaderModuleCreateInfo info{ VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO };
@@ -3774,7 +3894,7 @@ index 15fd66e..27f11b3 100644
  
  	// try to retrieve SPIR-V module from cache
  	if (s_isLoadingShadersVk && (m_isGameShader && !m_isGfxPackShader) && s_spirvCache && !compileWithDebugInfo)
-@@ -274,8 +471,9 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
+@@ -274,8 +542,9 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
  		cemu_assert_debug(m_baseHash != 0);
  		uint64 h1, h2;
  		GenerateShaderPrecompiledCacheFilename(m_type, m_baseHash, m_auxHash, h1, h2);
@@ -3785,7 +3905,7 @@ index 15fd66e..27f11b3 100644
  		{
  			// generate shader from cached SPIR-V buffer
  			CreateVkShaderModule(std::span<uint32>((uint32*)cacheFileData.data(), cacheFileData.size() / sizeof(uint32)));
-@@ -296,12 +494,32 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
+@@ -296,12 +565,32 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
  	case ShaderType::kGeometry:
  		state = EShLangGeometry;
  		break;
@@ -3819,7 +3939,7 @@ index 15fd66e..27f11b3 100644
  	Shader.setStrings(&cstr, 1);
  	Shader.setEnvInput(glslang::EShSourceGlsl, state, glslang::EShClientVulkan, 100);
  	Shader.setEnvClient(glslang::EShClientVulkan, glslang::EShTargetClientVersion::EShTargetVulkan_1_1);
-@@ -353,9 +571,9 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
+@@ -353,9 +642,9 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
  	spv::SpvBuildLogger logger;
  
  	glslang::SpvOptions spvOptions;
@@ -3831,7 +3951,7 @@ index 15fd66e..27f11b3 100644
  	if (compileWithDebugInfo)
  	{
  		spvOptions.generateDebugInfo = true;
-@@ -374,13 +592,25 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
+@@ -374,13 +663,25 @@ void RendererShaderVk::CompileInternal(bool isRenderThread)
  	//forceLogRemoveMe_printf("Shader GLSL-to-SPIRV compilation took %lfms Size %08x", timeDur, spirvBuffer.size()*4);
  
  	// store in cache, unless it got compiled with debug info or is a modified shader from a gfx pack
@@ -3857,7 +3977,7 @@ index 15fd66e..27f11b3 100644
  	CreateVkShaderModule(spirvBuffer);
  
  	// count compiled shader
-@@ -439,6 +669,9 @@ void RendererShaderVk::ShaderCacheLoading_begin(uint64 cacheTitleId)
+@@ -439,6 +740,9 @@ void RendererShaderVk::ShaderCacheLoading_begin(uint64 cacheTitleId)
  	uint32 spirvCacheMagic = GeneratePrecompiledCacheId();
  	const std::string cacheFilename = fmt::format("{:016x}_spirv.bin", cacheTitleId);
  	const fs::path cachePath = ActiveSettings::GetCachePath("shaderCache/precompiled/{}", cacheFilename);
@@ -3867,8 +3987,21 @@ index 15fd66e..27f11b3 100644
  	s_spirvCache = FileCache::Open(cachePath, true, spirvCacheMagic);
  	if (s_spirvCache == nullptr)
  		cemuLog_log(LogType::Force, "Unable to open SPIR-V cache {}", cacheFilename);
+diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h b/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h
+index e2e1169..985ce82 100644
+--- a/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h
++++ b/src/Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h
+@@ -7,6 +7,8 @@
+ #include "util/helpers/Semaphore.h"
+ #include "util/helpers/fspinlock.h"
+ 
++enum class SheikahOutput { Plain, Limited, Scaled, Unsigned, Signed };
++
+ class RendererShaderVk : public RendererShader
+ {
+ 	friend class VulkanRenderer;
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.cpp
-index b27aae0..a89ece9 100644
+index b27aae0..5b83022 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.cpp
 @@ -6,6 +6,7 @@
@@ -3879,10 +4012,25 @@ index b27aae0..a89ece9 100644
  
  SwapchainInfoVk::SwapchainInfoVk(bool mainWindow, Vector2i size) : mainWindow(mainWindow), m_desiredExtent(size)
  {
-@@ -26,14 +27,26 @@ SwapchainInfoVk::~SwapchainInfoVk()
+@@ -26,14 +27,43 @@ SwapchainInfoVk::~SwapchainInfoVk()
  		vkDestroySurfaceKHR(m_instance, m_surface, nullptr);
  }
  
++void SwapchainInfoVk::RenewSurface()
++{
++	if (m_surface != VK_NULL_HANDLE)
++		vkDestroySurfaceKHR(m_instance, m_surface, nullptr);
++	m_surface = VK_NULL_HANDLE;
++	auto& windowHandleInfo = mainWindow ? WindowSystem::GetWindowInfo().canvas_main : WindowSystem::GetWindowInfo().canvas_pad;
++	m_surface = VulkanRenderer::GetInstance()->CreateFramebufferSurface(m_instance, windowHandleInfo);
++}
++
++bool SwapchainInfoVk::HasSize() const
++{
++	VkSurfaceCapabilitiesKHR now{};
++	return m_surface == VK_NULL_HANDLE || vkGetPhysicalDeviceSurfaceCapabilitiesKHR(m_physicalDevice, m_surface, &now) != VK_SUCCESS || (now.currentExtent.width && now.currentExtent.height);
++}
++
 +const void* sheikah_latency_chain_info(const void* next);
 +void sheikah_latency_chain(VkSwapchainKHR chain);
 +
@@ -3897,6 +4045,8 @@ index b27aae0..a89ece9 100644
 +	m_drawFormat = m_hdr ? kSheikahDrawFormat : m_surfaceFormat.format;
 +	m_drawLayout = m_hdr ? kSheikahDrawLayout : VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
  	m_actualExtent = ChooseSwapExtent(details.capabilities);
++	if (m_actualExtent.width == 0 || m_actualExtent.height == 0)
++		throw std::runtime_error("the window has no size");
  
  	// use at least two swapchain images. fewer than that causes problems on some drivers
  	uint32_t image_count = std::max(2u, details.capabilities.minImageCount);
@@ -3907,21 +4057,28 @@ index b27aae0..a89ece9 100644
  	if(details.capabilities.maxImageCount > 0)
  		image_count = std::min(image_count, details.capabilities.maxImageCount);
  	if(image_count < 2)
-@@ -43,9 +56,13 @@ void SwapchainInfoVk::Create()
+@@ -43,9 +73,19 @@ void SwapchainInfoVk::Create()
  	create_info.oldSwapchain = nullptr;
  	create_info.imageUsage = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
  
-+	if (mainWindow)
++	const bool plain = m_failures % 4 == 2;
++	if (plain)
++		create_info.presentMode = VK_PRESENT_MODE_FIFO_KHR;
++	else if (mainWindow)
 +		create_info.pNext = sheikah_latency_chain_info(create_info.pNext);
  	VkResult result = vkCreateSwapchainKHR(m_logicalDevice, &create_info, nullptr, &m_swapchain);
  	if (result != VK_SUCCESS)
- 		UnrecoverableError("Error attempting to create a swapchain");
+-		UnrecoverableError("Error attempting to create a swapchain");
++	{
++		m_swapchain = VK_NULL_HANDLE;
++		throw std::runtime_error(fmt::format("vkCreateSwapchainKHR gave {} for {}x{}, {} images, present mode {}", (sint32)result, m_actualExtent.width, m_actualExtent.height, image_count, (sint32)create_info.presentMode));
++	}
 +	if (mainWindow)
 +		sheikah_latency_chain(m_swapchain);
  
  	result = vkGetSwapchainImagesKHR(m_logicalDevice, m_swapchain, &image_count, nullptr);
  	if (result != VK_SUCCESS)
-@@ -58,14 +75,14 @@ void SwapchainInfoVk::Create()
+@@ -58,14 +98,14 @@ void SwapchainInfoVk::Create()
  		UnrecoverableError("Error attempting to retrieve swapchain images");
  	// create default renderpass
  	VkAttachmentDescription colorAttachment = {};
@@ -3938,7 +4095,7 @@ index b27aae0..a89ece9 100644
  
  	VkAttachmentReference colorAttachmentRef = {};
  	colorAttachmentRef.attachment = 0;
-@@ -108,12 +125,16 @@ void SwapchainInfoVk::Create()
+@@ -108,12 +148,16 @@ void SwapchainInfoVk::Create()
  			UnrecoverableError("Failed to create imageviews for swapchain");
  	}
  
@@ -3956,7 +4113,7 @@ index b27aae0..a89ece9 100644
  		// create framebuffer
  		VkFramebufferCreateInfo framebufferInfo = {};
  		framebufferInfo.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
-@@ -184,6 +205,9 @@ void SwapchainInfoVk::Cleanup()
+@@ -184,6 +228,9 @@ void SwapchainInfoVk::Cleanup()
  	for (auto& framebuffer : m_swapchainFramebuffers)
  		vkDestroyFramebuffer(m_logicalDevice, framebuffer, nullptr);
  	m_swapchainFramebuffers.clear();
@@ -3966,7 +4123,7 @@ index b27aae0..a89ece9 100644
  
  
  	if (m_imageAvailableFence)
-@@ -194,6 +218,8 @@ void SwapchainInfoVk::Cleanup()
+@@ -194,6 +241,8 @@ void SwapchainInfoVk::Cleanup()
  	}
  	if (m_swapchain)
  	{
@@ -3975,7 +4132,20 @@ index b27aae0..a89ece9 100644
  		vkDestroySwapchainKHR(m_logicalDevice, m_swapchain, nullptr);
  		m_swapchain = VK_NULL_HANDLE;
  	}
-@@ -357,12 +383,12 @@ VkPresentModeKHR SwapchainInfoVk::ChoosePresentMode(const std::vector<VkPresentM
+@@ -240,8 +289,11 @@ bool SwapchainInfoVk::AcquireImage()
+ 	if (result < 0)
+ 	{
+ 		swapchainImageIndex = -1;
+-		if (result != VK_ERROR_OUT_OF_DATE_KHR)
++		if (result == VK_ERROR_DEVICE_LOST)
+ 			throw std::runtime_error(fmt::format("Failed to acquire next image: {}", result));
++		if (result != VK_ERROR_OUT_OF_DATE_KHR)
++			cemuLog_log(LogType::Force, "Vulkan: no next image, error {}", (sint32)result);
++		m_shouldRecreate = true;
+ 		return false;
+ 	}
+ 	m_currentSemaphore = acquireSemaphore;
+@@ -357,12 +409,12 @@ VkPresentModeKHR SwapchainInfoVk::ChoosePresentMode(const std::vector<VkPresentM
  	}
  	else if (vsyncState == VSync::SYNC_AND_LIMIT)
  	{
@@ -3995,10 +4165,21 @@ index b27aae0..a89ece9 100644
  	}
  
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.h b/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.h
-index 9f1199e..81422f7 100644
+index 9f1199e..53eabae 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.h
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/SwapchainInfoVk.h
-@@ -84,6 +84,13 @@ struct SwapchainInfoVk
+@@ -59,6 +59,10 @@ struct SwapchainInfoVk
+ 	bool mainWindow{};
+ 
+ 	bool m_shouldRecreate = false;
++	int m_failures = 0;
++	std::chrono::steady_clock::time_point m_retryAt{};
++	void RenewSurface();
++	bool HasSize() const;
+ 	VSync m_vsyncState = VSync::Immediate;
+ 	bool hasDefinedSwapchainImage{}; // indicates if the swapchain image is in a defined state
+ 
+@@ -84,6 +88,13 @@ struct SwapchainInfoVk
  
  	VkRenderPass m_swapchainRenderPass = nullptr;
  
@@ -4154,7 +4335,7 @@ index 64cbbb6..2a0d920 100644
  		m_thd = std::thread(&DeviceVsyncHandler::vsyncThread, this);
  	}
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp
-index b7dc500..7c5f942 100644
+index b7dc500..5161225 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.cpp
 @@ -11,6 +11,8 @@
@@ -4175,7 +4356,7 @@ index b7dc500..7c5f942 100644
  #if VULKAN_API_CPU_BENCHMARK != 0
  	#define VKFUNC_DEFINE_CUSTOM(__func) __func = VkWrapperFuncGenTest(__func, #__func)
  	#include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
-@@ -147,12 +151,18 @@ bool InitializeDeviceVulkan(VkDevice device)
+@@ -147,12 +151,19 @@ bool InitializeDeviceVulkan(VkDevice device)
  void* dlopen_vulkan_loader()
  {
  #if BOOST_OS_LINUX || BOOST_OS_BSD
@@ -4185,7 +4366,8 @@ index b7dc500..7c5f942 100644
 +	static constexpr const char* kNames[] = { "libvulkan.so.1", "libvulkan.so" };
  #elif BOOST_OS_MACOS
 -	void* vulkan_so = dlopen("libMoltenVK.dylib", RTLD_NOW);
-+	static constexpr const char* kNames[] = { "libMoltenVK.dylib" };
++	static constexpr const char* kNames[] = { "libvulkan.1.dylib", "libvulkan.dylib", "libMoltenVK.dylib",
++		"/opt/homebrew/lib/libvulkan.1.dylib", "/opt/homebrew/lib/libMoltenVK.dylib", "/usr/local/lib/libvulkan.1.dylib", "/usr/local/lib/libMoltenVK.dylib" };
  #endif
 +	const char* chosen = getenv("SDL_VULKAN_LIBRARY");
 +	void* vulkan_so = chosen && *chosen ? dlopen(chosen, RTLD_NOW) : nullptr;
@@ -4198,7 +4380,7 @@ index b7dc500..7c5f942 100644
  	return vulkan_so;
  }
  
-@@ -203,6 +213,8 @@ bool InitializeDeviceVulkan(VkDevice device)
+@@ -203,6 +214,8 @@ bool InitializeDeviceVulkan(VkDevice device)
  	#define VKFUNC_DEVICE_INIT
  	#include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
  
@@ -4208,7 +4390,7 @@ index b7dc500..7c5f942 100644
  	#define VKFUNC_DEFINE_CUSTOM(__func) __func = VkWrapperFuncGenTest(__func, #__func)
  	#include "Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h"
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h
-index f503c10..a4edb64 100644
+index f503c10..3375ee5 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanAPI.h
 @@ -130,7 +130,7 @@ VKFUNC_DEVICE(vkDestroyPipeline);
@@ -4220,6 +4402,15 @@ index f503c10..a4edb64 100644
  VKFUNC_INSTANCE(vkCreateXlibSurfaceKHR);
  VKFUNC_INSTANCE(vkCreateXcbSurfaceKHR);
  #ifdef HAS_WAYLAND
+@@ -142,7 +142,7 @@ VKFUNC_INSTANCE(vkCreateWaylandSurfaceKHR);
+ VKFUNC_INSTANCE(vkCreateWin32SurfaceKHR);
+ #endif
+ 
+-#if BOOST_OS_MACOS
++#if BOOST_OS_MACOS && !defined(SHEIKAH_RECOMP)
+ VKFUNC_INSTANCE(vkCreateMetalSurfaceEXT);
+ #endif
+ 
 @@ -192,6 +192,8 @@ VKFUNC_DEVICE(vkCmdEndRenderingKHR);
  // ext_attachment_feedback_loop_dynamic_state
  VKFUNC_DEVICE(vkCmdSetAttachmentFeedbackLoopEnableEXT);
@@ -4230,17 +4421,16 @@ index f503c10..a4edb64 100644
  VKFUNC_DEVICE(vkWaitForPresentKHR);
  
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.cpp
-index 7179087..c1bb5be 100644
+index 7179087..aa7b5ba 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.cpp
-@@ -1,4 +1,6 @@
+@@ -1,4 +1,5 @@
  #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.h"
-+#include "rt.h"
 +#include "pipeline_parts.h"
  #include "Cafe/HW/Latte/Core/FetchShader.h"
  #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.h"
  #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineStableCache.h"
-@@ -111,6 +113,47 @@ RendererShaderVk* rectsEmulationGS_generate(LatteDecompilerShader* vertexShader,
+@@ -111,6 +112,47 @@ RendererShaderVk* rectsEmulationGS_generate(LatteDecompilerShader* vertexShader,
  	return vkShader;
  }
  
@@ -4288,11 +4478,12 @@ index 7179087..c1bb5be 100644
  /* pipeline compiler and cache helper */
  
  extern std::atomic_int g_compiling_pipelines;
-@@ -335,6 +378,8 @@ void PipelineCompiler::CreateDescriptorSetLayout(VulkanRenderer* vkRenderer, Lat
+@@ -335,6 +377,9 @@ void PipelineCompiler::CreateDescriptorSetLayout(VulkanRenderer* vkRenderer, Lat
  		vkRenderer->UnrecoverableError(fmt::format("Failed to create descriptor set layout for shader {0:#x}", shader->baseHash).c_str());
  }
  
-+VkShaderModule& sheikah_limited_module(RendererShaderVk* shader);
++VkShaderModule& sheikah_output_module(RendererShaderVk* shader, SheikahOutput kind);
++static constexpr uint64 kSheikahBackdrop = 0xeceb065e07bcc3cf;
 +
  bool PipelineCompiler::InitShaderStages(VulkanRenderer* vkRenderer, RendererShaderVk* vkVertexShader, RendererShaderVk* vkPixelShader, RendererShaderVk* vkGeometryShader)
  {
@@ -4311,7 +4502,7 @@ index 7179087..c1bb5be 100644
  
  	if (vkPixelShader)
 -		shaderStages.emplace_back(vkRenderer->CreatePipelineShaderStageCreateInfo(VK_SHADER_STAGE_FRAGMENT_BIT, vkPixelShader->GetShaderModule(), "main"));
-+		shaderStages.emplace_back(vkRenderer->CreatePipelineShaderStageCreateInfo(VK_SHADER_STAGE_FRAGMENT_BIT, m_limitOutput ? sheikah_limited_module(vkPixelShader) : vkPixelShader->GetShaderModule(), "main"));
++		shaderStages.emplace_back(vkRenderer->CreatePipelineShaderStageCreateInfo(VK_SHADER_STAGE_FRAGMENT_BIT, m_output != SheikahOutput::Plain ? sheikah_output_module(vkPixelShader, m_output) : vkPixelShader->GetShaderModule(), "main"));
  
  	return true;
  }
@@ -4358,6 +4549,15 @@ index 7179087..c1bb5be 100644
  void PipelineCompiler::InitVertexInputState(const LatteContextRegister& latteRegister, LatteDecompilerShader* vertexShader, LatteFetchShader* fetchShader)
  {
  	vertexInputAttributeDescription.reserve(16);
+@@ -405,7 +494,7 @@ void PipelineCompiler::InitVertexInputState(const LatteContextRegister& latteReg
+ 		uint32 bufferStride = (latteRegister.GetRawView()[bufferBaseRegisterIndex + 2] >> 11) & 0xFFFF;
+ 
+ 		VkVertexInputBindingDescription entry{};
+-#if BOOST_OS_MACOS
++#if BOOST_OS_MACOS && !defined(SHEIKAH_RECOMP)
+ 		if (bufferStride % 4 != 0) {
+ 			bufferStride = bufferStride + (4-(bufferStride % 4));
+ 		}
 @@ -497,8 +586,8 @@ void PipelineCompiler::InitRasterizerState(const LatteContextRegister& latteRegi
  	uint32 cullBack = polygonControlReg.get_CULL_BACK();
  	uint32 polyOffsetFrontEnable = polygonControlReg.get_OFFSET_FRONT_ENABLED();
@@ -4382,15 +4582,21 @@ index 7179087..c1bb5be 100644
  		rasterizer.rasterizerDiscardEnable = false;
  
  	rasterizer.polygonMode = VK_POLYGON_MODE_FILL;
-@@ -708,14 +797,19 @@ void PipelineCompiler::InitDescriptorSetLayouts(VulkanRenderer* vkRenderer, Pipe
- 		vkObjPipeline->m_geometryDSL = descriptorSetLayout[descriptorSetLayoutCount];
- 		descriptorSetLayoutCount++;
+@@ -562,6 +651,12 @@ void PipelineCompiler::InitRasterizerState(const LatteContextRegister& latteRegi
+ 	multisampling.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
+ }
+ 
++static bool _IsVkSignedFormat(VkFormat fmt)
++{
++	return fmt == VK_FORMAT_R8_SINT || fmt == VK_FORMAT_R8G8_SINT || fmt == VK_FORMAT_R8G8B8A8_SINT || fmt == VK_FORMAT_R16_SINT || fmt == VK_FORMAT_R16G16_SINT ||
++		fmt == VK_FORMAT_R16G16B16A16_SINT || fmt == VK_FORMAT_R32_SINT || fmt == VK_FORMAT_R32G32_SINT || fmt == VK_FORMAT_R32G32B32A32_SINT;
++}
++
+ bool _IsVkIntegerFormat(VkFormat fmt)
+ {
+ 	return
+@@ -710,12 +805,12 @@ void PipelineCompiler::InitDescriptorSetLayouts(VulkanRenderer* vkRenderer, Pipe
  	}
-+	else if (pixelShader && sheikah_rt_reads(pixelShader->baseHash))
-+	{
-+		descriptorSetLayout[descriptorSetLayoutCount++] = sheikah_rt_set_layout(true);
-+		descriptorSetLayout[descriptorSetLayoutCount++] = sheikah_rt_set_layout(false);
-+	}
  }
  
 -void PipelineCompiler::InitDepthStencilState()
@@ -4406,7 +4612,7 @@ index 7179087..c1bb5be 100644
  
  	// setup VkPipelineDepthStencilStateCreateInfo
  	depthStencilState.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
-@@ -741,23 +835,23 @@ void PipelineCompiler::InitDepthStencilState()
+@@ -741,23 +836,23 @@ void PipelineCompiler::InitDepthStencilState()
  	depthStencilState.maxDepthBounds = 1.0f;
  
  	// get stencil control parameters
@@ -4446,7 +4652,7 @@ index 7179087..c1bb5be 100644
  
  	static const VkStencilOp stencilOpTable[8] = {
  		VK_STENCIL_OP_KEEP,
-@@ -820,6 +914,9 @@ void PipelineCompiler::InitDynamicState(PipelineInfo* pipelineInfo, bool usesBle
+@@ -820,6 +915,9 @@ void PipelineCompiler::InitDynamicState(PipelineInfo* pipelineInfo, bool usesBle
  		dynamicStates.emplace_back(VK_DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT);
  	}
  
@@ -4456,7 +4662,7 @@ index 7179087..c1bb5be 100644
  	dynamicState.sType = VK_STRUCTURE_TYPE_PIPELINE_DYNAMIC_STATE_CREATE_INFO;
  	dynamicState.dynamicStateCount = dynamicStates.size();
  	dynamicState.pDynamicStates = dynamicStates.data();
-@@ -846,8 +943,12 @@ bool PipelineCompiler::InitFromCurrentGPUState(PipelineInfo* pipelineInfo, const
+@@ -846,8 +944,12 @@ bool PipelineCompiler::InitFromCurrentGPUState(PipelineInfo* pipelineInfo, const
  	if (!vkRenderer->m_featureControl.deviceExtensions.nv_fill_rectangle && isPrimitiveRect)
  	{
  		cemu_assert(m_vkGeometryShader == nullptr); // todo - handle cases where the game already provides a GS
@@ -4470,7 +4676,7 @@ index 7179087..c1bb5be 100644
  	}
  
  	// ##########################################################################################################################################
-@@ -855,21 +956,31 @@ bool PipelineCompiler::InitFromCurrentGPUState(PipelineInfo* pipelineInfo, const
+@@ -855,17 +957,27 @@ bool PipelineCompiler::InitFromCurrentGPUState(PipelineInfo* pipelineInfo, const
  	pipelineInfo->primitiveMode = primitiveMode;
  	InitVertexInputState(latteRegister, pipelineInfo->vertexShader, pipelineInfo->fetchShader);
  	InitInputAssemblyState(primitiveMode);
@@ -4481,7 +4687,13 @@ index 7179087..c1bb5be 100644
  	InitRasterizerState(latteRegister, vkRenderer, isPrimitiveRect, usesDepthBias);
  	bool usesBlendConstants = false;
  	InitBlendState(latteRegister, pipelineInfo, usesBlendConstants, renderPassObj);
-+	m_limitOutput = m_vkPixelShader && colorBlendAttachments[0].blendEnable && renderPassObj->GetColorFormat(0) == VK_FORMAT_R16G16B16A16_SFLOAT && LatteMRT::GetColorBufferFormat(0, latteRegister) == Latte::E_GX2SURFFMT::R10_G10_B10_A2_UNORM;
++	const VkFormat firstTarget = renderPassObj->GetColorFormat(0);
++	if (m_vkPixelShader && _IsVkIntegerFormat(firstTarget))
++		m_output = _IsVkSignedFormat(firstTarget) ? SheikahOutput::Signed : SheikahOutput::Unsigned;
++	else if (m_vkPixelShader && colorBlendAttachments[0].blendEnable && firstTarget == VK_FORMAT_R16G16B16A16_SFLOAT && LatteMRT::GetColorBufferFormat(0, latteRegister) == Latte::E_GX2SURFFMT::R10_G10_B10_A2_UNORM)
++		m_output = SheikahOutput::Limited;
++	else if (m_vkPixelShader && m_vkPixelShader->BaseHash() == kSheikahBackdrop && firstTarget != VK_FORMAT_R16G16B16A16_SFLOAT)
++		m_output = SheikahOutput::Scaled;
  	InitDescriptorSetLayouts(vkRenderer, pipelineInfo, pipelineInfo->vertexShader, pipelineInfo->pixelShader, pipelineInfo->geometryShader);
  
  	// ##########################################################################################################################################
@@ -4492,17 +4704,7 @@ index 7179087..c1bb5be 100644
  	pipelineLayoutInfo.setLayoutCount = descriptorSetLayoutCount;
  	pipelineLayoutInfo.pSetLayouts = descriptorSetLayout;
  	pipelineLayoutInfo.pPushConstantRanges = nullptr;
- 	pipelineLayoutInfo.pushConstantRangeCount = 0;
-+	const VkPushConstantRange rtRange{ VK_SHADER_STAGE_VERTEX_BIT, 0, kSheikahRtPush };
-+	if (g_sheikahRt)
-+	{
-+		pipelineLayoutInfo.pPushConstantRanges = &rtRange;
-+		pipelineLayoutInfo.pushConstantRangeCount = 1;
-+	}
- 
- 	VkResult result = vkCreatePipelineLayout(vkRenderer->m_logicalDevice, &pipelineLayoutInfo, nullptr, &m_pipelineLayout);
- 	if (result != VK_SUCCESS)
-@@ -880,7 +991,7 @@ bool PipelineCompiler::InitFromCurrentGPUState(PipelineInfo* pipelineInfo, const
+@@ -880,7 +992,7 @@ bool PipelineCompiler::InitFromCurrentGPUState(PipelineInfo* pipelineInfo, const
  
  	// ###################################################
  
@@ -4511,7 +4713,7 @@ index 7179087..c1bb5be 100644
  
  	// ##########################################################################################################################################
  
-@@ -926,7 +1037,7 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
+@@ -926,7 +1038,7 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
  
  	if (shaderStages.empty())
  	{
@@ -4520,7 +4722,7 @@ index 7179087..c1bb5be 100644
  			return true; // invalid shaders, cannot compile
  	}
  
-@@ -934,8 +1045,10 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
+@@ -934,8 +1046,10 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
  	pipelineInfo.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO;
  	pipelineInfo.stageCount = shaderStages.size();
  	pipelineInfo.pStages = shaderStages.data();
@@ -4532,7 +4734,7 @@ index 7179087..c1bb5be 100644
  	pipelineInfo.pViewportState = &viewportState;
  	pipelineInfo.pDynamicState = &dynamicState;
  	pipelineInfo.pRasterizationState = &rasterizer;
-@@ -947,6 +1060,16 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
+@@ -947,6 +1061,16 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
  	pipelineInfo.subpass = 0;
  	pipelineInfo.basePipelineHandle = nullptr;
  	pipelineInfo.flags = 0;
@@ -4549,7 +4751,7 @@ index 7179087..c1bb5be 100644
  	if (!forceCompile)
  		pipelineInfo.flags |= VK_PIPELINE_CREATE_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_EXT;
  
-@@ -954,7 +1077,7 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
+@@ -954,7 +1078,7 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
  
  	VkPipelineCreationFeedbackCreateInfoEXT creationFeedbackInfo;
  	VkPipelineCreationFeedbackEXT creationFeedback;
@@ -4558,7 +4760,7 @@ index 7179087..c1bb5be 100644
  	if (vkRenderer->m_featureControl.deviceExtensions.pipeline_feedback)
  	{
  		creationFeedback = {};
-@@ -1007,10 +1130,14 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
+@@ -1007,10 +1131,14 @@ bool PipelineCompiler::Compile(bool forceCompile, bool isRenderThread, bool show
  	else if (result == VK_SUCCESS)
  	{
  		m_vkrObjPipeline->SetPipeline(pipeline);
@@ -4574,7 +4776,7 @@ index 7179087..c1bb5be 100644
  		cemu_assert_debug(false);
  		return true; // true indicates that caller should no longer attempt to compile this pipeline again
  	}
-@@ -1073,9 +1200,46 @@ bool PipelineCompiler::CalcRobustBufferAccessRequirement(LatteDecompilerShader*
+@@ -1073,9 +1201,46 @@ bool PipelineCompiler::CalcRobustBufferAccessRequirement(LatteDecompilerShader*
  	return requiresRobustBufferAcces;
  }
  
@@ -4621,7 +4823,7 @@ index 7179087..c1bb5be 100644
  
  static void compilePipeline_thread(sint32 threadIndex)
  {
-@@ -1083,15 +1247,26 @@ static void compilePipeline_thread(sint32 threadIndex)
+@@ -1083,15 +1248,26 @@ static void compilePipeline_thread(sint32 threadIndex)
  #ifdef _WIN32
  	// to avoid starving the main cpu and render threads the pipeline compile threads run at lower priority
  	// except for one thread which we always run at normal priority to prevent the opposite scenario where all compile threads are starved
@@ -4649,7 +4851,7 @@ index 7179087..c1bb5be 100644
  		delete request;
  	}
  }
-@@ -1133,10 +1308,13 @@ void PipelineCompiler::CompileThreadPool_Stop()
+@@ -1133,10 +1309,13 @@ void PipelineCompiler::CompileThreadPool_Stop()
  		if (pipelineCompiler)
  			delete pipelineCompiler;
  	}
@@ -4664,7 +4866,7 @@ index 7179087..c1bb5be 100644
  	s_pipelineCompileRequests.push(v);
  }
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.h b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.h
-index b504418..a9aa6a4 100644
+index b504418..99bc78e 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.h
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanPipelineCompiler.h
 @@ -6,7 +6,9 @@ class PipelineCompiler : public VKRMoveableRefCounter
@@ -4701,7 +4903,7 @@ index b504418..a9aa6a4 100644
  	bool m_requestRobustBufferAccess{false};
 +	bool m_linkable{false};
 +	bool m_pixelPartOnly{false};
-+	bool m_limitOutput{false};
++	SheikahOutput m_output{SheikahOutput::Plain};
 +	std::chrono::steady_clock::time_point m_queued{};
  
  	/* shader stages */
@@ -5126,10 +5328,10 @@ index 7cba293..e6d90c1 100644
  };
 \ No newline at end of file
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
-index 599190a..305d903 100644
+index 599190a..bc4e051 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRenderer.cpp
-@@ -3,12 +3,17 @@
+@@ -3,12 +3,16 @@
  #include "Cafe/HW/Latte/Renderer/Vulkan/LatteTextureVk.h"
  #include "Cafe/HW/Latte/Renderer/Vulkan/RendererShaderVk.h"
  #include "Cafe/HW/Latte/Renderer/Vulkan/VulkanTextureReadback.h"
@@ -5143,11 +5345,10 @@ index 599190a..305d903 100644
  #include "Cafe/HW/Latte/Core/LattePerformanceMonitor.h"
  #include "Cafe/HW/Latte/Core/LatteOverlay.h"
 +#include "dirty.h"
-+#include "rt.h"
  
  #include "Cafe/HW/Latte/LegacyShaderDecompiler/LatteDecompiler.h"
  
-@@ -38,6 +43,26 @@
+@@ -38,6 +42,56 @@
  
  extern std::atomic_int g_compiling_pipelines;
  
@@ -5171,10 +5372,40 @@ index 599190a..305d903 100644
 +VkSurfaceKHR sheikah_surface(VkInstance instance);
 +#endif
 +
++#if BOOST_OS_MACOS
++static bool SheikahListed(const std::vector<VkExtensionProperties>& all, const char* name)
++{
++	return std::any_of(all.begin(), all.end(), [&](const VkExtensionProperties& e) { return strcmp(e.extensionName, name) == 0; });
++}
++
++static void SheikahPortableInstance(VkInstanceCreateInfo& info, std::vector<const char*>& extensions)
++{
++	uint32_t count = 0;
++	vkEnumerateInstanceExtensionProperties(nullptr, &count, nullptr);
++	std::vector<VkExtensionProperties> all(count);
++	vkEnumerateInstanceExtensionProperties(nullptr, &count, all.data());
++	if (!SheikahListed(all, VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME))
++		return;
++	extensions.emplace_back(VK_KHR_PORTABILITY_ENUMERATION_EXTENSION_NAME);
++	info.flags |= VK_INSTANCE_CREATE_ENUMERATE_PORTABILITY_BIT_KHR;
++	info.ppEnabledExtensionNames = extensions.data();
++	info.enabledExtensionCount = (uint32_t)extensions.size();
++}
++
++static bool SheikahPortableDevice(VkPhysicalDevice device)
++{
++	uint32_t count = 0;
++	vkEnumerateDeviceExtensionProperties(device, nullptr, &count, nullptr);
++	std::vector<VkExtensionProperties> all(count);
++	vkEnumerateDeviceExtensionProperties(device, nullptr, &count, all.data());
++	return SheikahListed(all, VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
++}
++#endif
++
  const  std::vector<const char*> kOptionalDeviceExtensions =
  {
  	VK_EXT_DEPTH_RANGE_UNRESTRICTED_EXTENSION_NAME,
-@@ -52,7 +77,8 @@ const  std::vector<const char*> kOptionalDeviceExtensions =
+@@ -52,7 +106,8 @@ const  std::vector<const char*> kOptionalDeviceExtensions =
  	VK_EXT_DEPTH_CLIP_ENABLE_EXTENSION_NAME,
  	VK_EXT_PIPELINE_ROBUSTNESS_EXTENSION_NAME,
  	VK_EXT_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_EXTENSION_NAME,
@@ -5184,7 +5415,7 @@ index 599190a..305d903 100644
  };
  
  const std::vector<const char*> kRequiredDeviceExtensions =
-@@ -110,9 +136,11 @@ std::vector<VulkanRenderer::DeviceInfo> VulkanRenderer::GetDevices()
+@@ -110,9 +165,11 @@ std::vector<VulkanRenderer::DeviceInfo> VulkanRenderer::GetDevices()
  
  	std::vector<const char*> requiredExtensions;
  	requiredExtensions.clear();
@@ -5197,7 +5428,17 @@ index 599190a..305d903 100644
  	#elif BOOST_OS_LINUX || BOOST_OS_BSD
  	auto backend = WindowSystem::GetWindowInfo().window_main.backend;
  	if(backend == WindowSystem::WindowHandleInfo::Backend::X11)
-@@ -216,10 +244,11 @@ void VulkanRenderer::DetermineVendor()
+@@ -140,6 +197,9 @@ std::vector<VulkanRenderer::DeviceInfo> VulkanRenderer::GetDevices()
+ 	create_info.enabledExtensionCount = requiredExtensions.size();
+ 	create_info.ppEnabledLayerNames = nullptr;
+ 	create_info.enabledLayerCount = 0;
++#if BOOST_OS_MACOS
++	SheikahPortableInstance(create_info, requiredExtensions);
++#endif
+ 
+ 	VkInstance instance = nullptr;
+ 	try
+@@ -216,10 +276,11 @@ void VulkanRenderer::DetermineVendor()
  		m_vendor = GfxVendor::Mesa;
  
  	cemuLog_log(LogType::Force, "Using GPU: {}", properties.properties.deviceName);
@@ -5210,7 +5451,7 @@ index 599190a..305d903 100644
  
  		if(m_vendor == GfxVendor::Nvidia)
  		{
-@@ -273,6 +302,22 @@ void VulkanRenderer::GetDeviceFeatures()
+@@ -273,6 +334,22 @@ void VulkanRenderer::GetDeviceFeatures()
  		prevStruct = &pprf;
  	}
  
@@ -5233,7 +5474,7 @@ index 599190a..305d903 100644
  	VkPhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT attachmentFeedbackLoopDynamicStateFeature{};
  	if (m_featureControl.deviceExtensions.attachment_feedback_loop_dynamic_state)
  	{
-@@ -307,6 +352,14 @@ void VulkanRenderer::GetDeviceFeatures()
+@@ -307,6 +384,14 @@ void VulkanRenderer::GetDeviceFeatures()
  		prevStruct = &pfcp;
  	}
  
@@ -5248,7 +5489,7 @@ index 599190a..305d903 100644
  	VkPhysicalDeviceProperties2 prop2{};
  	prop2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2;
  	prop2.pNext = prevStruct;
-@@ -318,6 +371,8 @@ void VulkanRenderer::GetDeviceFeatures()
+@@ -318,6 +403,8 @@ void VulkanRenderer::GetDeviceFeatures()
  	m_featureControl.deviceExtensions.pipeline_creation_cache_control = pcc.pipelineCreationCacheControl;
  	m_featureControl.deviceExtensions.custom_border_color_without_format = m_featureControl.deviceExtensions.custom_border_color && bcf.customBorderColorWithoutFormat;
  	m_featureControl.shaderFloatControls.shaderRoundingModeRTEFloat32 = m_featureControl.deviceExtensions.shader_float_controls && pfcp.shaderRoundingModeRTEFloat32;
@@ -5257,18 +5498,26 @@ index 599190a..305d903 100644
  	if(!m_featureControl.shaderFloatControls.shaderRoundingModeRTEFloat32)
  		cemuLog_log(LogType::Force, "Shader round mode control not available on this device or driver. Some rendering issues might occur.");
  
-@@ -352,6 +407,10 @@ void VulkanRenderer::GetDeviceFeatures()
+@@ -352,6 +439,18 @@ void VulkanRenderer::GetDeviceFeatures()
  		m_featureControl.deviceExtensions.attachment_feedback_loop_layout = attachmentFeedbackLoopLayoutFeature.attachmentFeedbackLoopLayout == VK_TRUE;
  	if (m_featureControl.deviceExtensions.attachment_feedback_loop_dynamic_state && m_featureControl.deviceExtensions.attachment_feedback_loop_layout)
  		m_featureControl.deviceExtensions.attachment_feedback_loop_dynamic_state = attachmentFeedbackLoopDynamicStateFeature.attachmentFeedbackLoopDynamicState == VK_TRUE;
 +	if (vertexInputDynamicStateFeature.vertexInputDynamicState != VK_TRUE)
 +		m_featureControl.deviceExtensions.vertex_input_dynamic_state = false;
++#if BOOST_OS_WINDOWS
++	const uint32 intelDriver = m_vendor == GfxVendor::Intel ? prop2.properties.driverVersion : UINT32_MAX;
++	if (intelDriver < (101u << 14 | 3000u) && m_featureControl.deviceExtensions.vertex_input_dynamic_state)
++	{
++		m_featureControl.deviceExtensions.vertex_input_dynamic_state = false;
++		cemuLog_log(LogType::Force, "Intel driver {}.{}: vertex layouts stay in the pipelines", intelDriver >> 14, intelDriver & 0x3fff);
++	}
++#endif
 +	m_featureControl.deviceExtensions.pipeline_parts = partsFeature.graphicsPipelineLibrary && partsProperties.graphicsPipelineLibraryFastLinking && UseDynamicVertexInput();
 +	sheikah_parts_enable(m_featureControl.deviceExtensions.pipeline_parts);
  	if (!UseAttachmentFeedbackLoop())
  		cemuLog_log(LogType::Force, "VK_EXT_attachment_feedback_loop_layout(_dynamic_state) not supported");
  	// get limits
-@@ -363,8 +422,9 @@ void VulkanRenderer::GetDeviceFeatures()
+@@ -363,8 +462,9 @@ void VulkanRenderer::GetDeviceFeatures()
  }
  
  #if BOOST_OS_LINUX
@@ -5279,7 +5528,7 @@ index 599190a..305d903 100644
  
  int BreathOfTheWildChildProcessMain()
  {
-@@ -444,9 +504,10 @@ static void LinuxBreathOfTheWildWorkaround(VkInstance& instance, const VkInstanc
+@@ -444,9 +544,10 @@ static void LinuxBreathOfTheWildWorkaround(VkInstance& instance, const VkInstanc
  	int childID = fork();
  	if (childID == 0) // inside this if statement runs in child
  	{
@@ -5293,7 +5542,7 @@ index 599190a..305d903 100644
  	}
  
  	int childStatus = 0;
-@@ -486,7 +547,7 @@ static void LinuxBreathOfTheWildWorkaround(VkInstance& instance, const VkInstanc
+@@ -486,7 +587,7 @@ static void LinuxBreathOfTheWildWorkaround(VkInstance& instance, const VkInstanc
  		throw std::runtime_error(fmt::format("Unable to re-create a Vulkan instance after RADV/LLVM workaround: {}", err));
  	InitializeInstanceVulkan(instance);
  
@@ -5302,7 +5551,17 @@ index 599190a..305d903 100644
  
  }
  
-@@ -577,6 +638,18 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+@@ -536,6 +637,9 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+ 	create_info.enabledExtensionCount = enabledInstanceExtensions.size();
+ 	create_info.ppEnabledLayerNames = m_layerNames.data();
+ 	create_info.enabledLayerCount = m_layerNames.size();
++#if BOOST_OS_MACOS
++	SheikahPortableInstance(create_info, enabledInstanceExtensions);
++#endif
+ 
+ 	err = vkCreateInstance(&create_info, nullptr, &m_instance);
+ 
+@@ -577,6 +681,18 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
  
  	std::vector<VkPhysicalDevice> devices(device_count);
  	vkEnumeratePhysicalDevices(m_instance, &device_count, devices.data());
@@ -5321,7 +5580,7 @@ index 599190a..305d903 100644
  	for (const auto& device : devices)
  	{
  		if (IsDeviceSuitable(surface, device))
-@@ -650,9 +723,9 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+@@ -650,9 +766,9 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
  	deviceFeatures2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
  	vkGetPhysicalDeviceFeatures2(m_physicalDevice, &deviceFeatures2);
  
@@ -5334,7 +5593,7 @@ index 599190a..305d903 100644
  	//moltenVK supports logicOp via private api
  	deviceFeatures.logicOp = deviceFeatures2.features.logicOp;
  	if (!deviceFeatures.logicOp) {
-@@ -661,12 +734,12 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+@@ -661,12 +777,12 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
  		cemuLog_log(LogType::Force, "Install the privateapi variant of MoltenVK to get logicOp support on macOS");
  #endif
  	}
@@ -5353,7 +5612,28 @@ index 599190a..305d903 100644
  
  	if (m_featureControl.deviceExtensions.pipeline_robustness)
  	{
-@@ -745,6 +818,22 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+@@ -684,6 +800,20 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+ 
+ 	void* deviceExtensionFeatures = nullptr;
+ 
++#if BOOST_OS_MACOS
++	VkPhysicalDevicePortabilitySubsetFeaturesKHR portabilityFeatures{};
++	if (SheikahPortableDevice(m_physicalDevice))
++	{
++		portabilityFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
++		VkPhysicalDeviceFeatures2 offered{};
++		offered.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
++		offered.pNext = &portabilityFeatures;
++		vkGetPhysicalDeviceFeatures2(m_physicalDevice, &offered);
++		portabilityFeatures.pNext = deviceExtensionFeatures;
++		deviceExtensionFeatures = &portabilityFeatures;
++	}
++
++#endif
+ 	// enable VK_EXT_pipeline_creation_cache_control
+ 	VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT cacheControlFeature{};
+ 	if (m_featureControl.deviceExtensions.pipeline_creation_cache_control)
+@@ -745,6 +875,22 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
  		deviceExtensionFeatures = &attachmentFeedbackLoopDynamicStateFeature;
  		attachmentFeedbackLoopDynamicStateFeature.attachmentFeedbackLoopDynamicState = VK_TRUE;
  	}
@@ -5376,18 +5656,17 @@ index 599190a..305d903 100644
  
  	std::vector<const char*> used_extensions;
  	VkDeviceCreateInfo createInfo = CreateDeviceCreateInfo(queueCreateInfos, deviceFeatures, deviceExtensionFeatures, used_extensions);
-@@ -757,6 +846,10 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+@@ -757,6 +903,9 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
  	}
  
  	InitializeDeviceVulkan(m_logicalDevice);
 +	sheikah_latency_device(m_instance, m_logicalDevice);
 +	sheikah_dlss_device(m_instance, m_physicalDevice, m_logicalDevice);
 +	sheikah_vendor_device(m_instance, m_physicalDevice, m_logicalDevice);
-+	sheikah_rt_device(m_logicalDevice);
  
  	vkGetDeviceQueue(m_logicalDevice, m_indices.graphicsFamily, 0, &m_graphicsQueue);
  	vkGetDeviceQueue(m_logicalDevice, m_indices.graphicsFamily, 0, &m_presentQueue);
-@@ -833,8 +926,6 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
+@@ -833,8 +982,6 @@ VulkanRenderer::VulkanRenderer() : Renderer(RendererAPI::Vulkan)
  	m_textureReadbackBufferPtr = (uint8*)bufferPtr;
  
  	// transform feedback ringbuffer
@@ -5396,7 +5675,7 @@ index 599190a..305d903 100644
  
  	// occlusion query result buffer
  	if (!memoryManager->CreateBuffer(OCCLUSION_QUERY_POOL_SIZE * sizeof(uint64), VK_BUFFER_USAGE_TRANSFER_DST_BIT, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT | VK_MEMORY_PROPERTY_HOST_CACHED_BIT, m_occlusionQueries.bufferQueryResults, m_occlusionQueries.memoryQueryResults))
-@@ -873,6 +964,7 @@ VulkanRenderer::~VulkanRenderer()
+@@ -873,6 +1020,7 @@ VulkanRenderer::~VulkanRenderer()
  		  return i.second;
  		});
  		vkFreeDescriptorSets(m_logicalDevice, m_descriptorPool, freeVector.size(), freeVector.data());
@@ -5404,7 +5683,7 @@ index 599190a..305d903 100644
  	}
  
  	vkDestroyDescriptorPool(m_logicalDevice, m_descriptorPool, nullptr);
-@@ -891,13 +983,15 @@ VulkanRenderer::~VulkanRenderer()
+@@ -891,13 +1039,15 @@ VulkanRenderer::~VulkanRenderer()
  	// shut down imgui
  	ImGui_ImplVulkan_Shutdown();
  
@@ -5421,7 +5700,18 @@ index 599190a..305d903 100644
  	memoryManager->DeleteBuffer(m_occlusionQueries.bufferQueryResults, m_occlusionQueries.memoryQueryResults);
  	memoryManager->DeleteBuffer(m_bufferCache, m_bufferCacheMemory);
  
-@@ -1330,6 +1424,13 @@ VkDeviceCreateInfo VulkanRenderer::CreateDeviceCreateInfo(const std::vector<VkDe
+@@ -1299,6 +1449,10 @@ std::vector<VkDeviceQueueCreateInfo> VulkanRenderer::CreateQueueCreateInfos(cons
+ VkDeviceCreateInfo VulkanRenderer::CreateDeviceCreateInfo(const std::vector<VkDeviceQueueCreateInfo>& queueCreateInfos, const VkPhysicalDeviceFeatures& deviceFeatures, const void* deviceExtensionStructs, std::vector<const char*>& used_extensions) const
+ {
+ 	used_extensions = kRequiredDeviceExtensions;
++#if BOOST_OS_MACOS
++	if (SheikahPortableDevice(m_physicalDevice))
++		used_extensions.emplace_back(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
++#endif
+ 	if (m_featureControl.deviceExtensions.tooling_info)
+ 		used_extensions.emplace_back(VK_EXT_TOOLING_INFO_EXTENSION_NAME);
+ 	if (m_featureControl.deviceExtensions.depth_range_unrestricted)
+@@ -1330,6 +1484,13 @@ VkDeviceCreateInfo VulkanRenderer::CreateDeviceCreateInfo(const std::vector<VkDe
  	}
  	if (m_featureControl.deviceExtensions.pipeline_robustness)
  		used_extensions.emplace_back(VK_EXT_PIPELINE_ROBUSTNESS_EXTENSION_NAME);
@@ -5435,24 +5725,23 @@ index 599190a..305d903 100644
  	if (UseAttachmentFeedbackLoop())
  	{
  		used_extensions.emplace_back(VK_EXT_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_EXTENSION_NAME);
-@@ -1341,10 +1442,15 @@ VkDeviceCreateInfo VulkanRenderer::CreateDeviceCreateInfo(const std::vector<VkDe
+@@ -1341,10 +1502,14 @@ VkDeviceCreateInfo VulkanRenderer::CreateDeviceCreateInfo(const std::vector<VkDe
  	createInfo.pQueueCreateInfos = queueCreateInfos.data();
  	createInfo.queueCreateInfoCount = (uint32_t)queueCreateInfos.size();
  	createInfo.pEnabledFeatures = &deviceFeatures;
 +	sheikah_latency_extensions(m_physicalDevice, m_featureControl.deviceExtensions.present_wait, used_extensions);
 +	sheikah_dlss_extensions(m_instance, m_physicalDevice, used_extensions);
 +	sheikah_vendor_extensions(m_instance, m_physicalDevice, used_extensions);
-+	sheikah_rt_extensions(m_physicalDevice, used_extensions);
  	createInfo.enabledExtensionCount = used_extensions.size();
  	createInfo.ppEnabledExtensionNames = used_extensions.data();
  
 -	createInfo.pNext = deviceExtensionStructs;
-+	createInfo.pNext = sheikah_vendor_features(sheikah_rt_features(sheikah_dlss_features(sheikah_latency_features(deviceExtensionStructs))));
++	createInfo.pNext = sheikah_vendor_features(sheikah_dlss_features(sheikah_latency_features(deviceExtensionStructs)));
 +	createInfo.pEnabledFeatures = sheikah_vendor_basics(&deviceFeatures);
  
  	if (!m_layerNames.empty())
  	{
-@@ -1434,7 +1540,9 @@ bool VulkanRenderer::CheckDeviceExtensionSupport(const VkPhysicalDevice device,
+@@ -1434,7 +1599,9 @@ bool VulkanRenderer::CheckDeviceExtensionSupport(const VkPhysicalDevice device,
  	info.deviceExtensions.pipeline_robustness = isExtensionAvailable(VK_EXT_PIPELINE_ROBUSTNESS_EXTENSION_NAME);
  	info.deviceExtensions.attachment_feedback_loop_layout = isExtensionAvailable(VK_EXT_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_EXTENSION_NAME);
  	info.deviceExtensions.attachment_feedback_loop_dynamic_state = isExtensionAvailable(VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_EXTENSION_NAME);
@@ -5462,7 +5751,7 @@ index 599190a..305d903 100644
  	info.deviceExtensions.present_wait = isExtensionAvailable(VK_KHR_PRESENT_WAIT_EXTENSION_NAME) && isExtensionAvailable(VK_KHR_PRESENT_ID_EXTENSION_NAME);
  
  	// check for validation layers and frame debuggers
-@@ -1445,7 +1553,7 @@ bool VulkanRenderer::CheckDeviceExtensionSupport(const VkPhysicalDevice device,
+@@ -1445,7 +1612,7 @@ bool VulkanRenderer::CheckDeviceExtensionSupport(const VkPhysicalDevice device,
  		uint32_t toolCount = 0;
  		if (vkGetPhysicalDeviceToolPropertiesEXT(device, &toolCount, nullptr) == VK_SUCCESS)
  		{
@@ -5471,7 +5760,7 @@ index 599190a..305d903 100644
  			if (toolCount > 0 && vkGetPhysicalDeviceToolPropertiesEXT(device, &toolCount, toolProperties.data()) == VK_SUCCESS)
  			{
  				for (auto& itr : toolProperties)
-@@ -1488,9 +1596,11 @@ std::vector<const char*> VulkanRenderer::CheckInstanceExtensionSupport(FeatureCo
+@@ -1488,9 +1655,11 @@ std::vector<const char*> VulkanRenderer::CheckInstanceExtensionSupport(FeatureCo
  
  	// build list of required extensions
  	std::vector<const char*> requiredInstanceExtensions;
@@ -5484,7 +5773,7 @@ index 599190a..305d903 100644
  	#elif BOOST_OS_LINUX || BOOST_OS_BSD
  	auto backend = WindowSystem::GetWindowInfo().window_main.backend;
  	if(backend == WindowSystem::WindowHandleInfo::Backend::X11)
-@@ -1533,6 +1643,8 @@ std::vector<const char*> VulkanRenderer::CheckInstanceExtensionSupport(FeatureCo
+@@ -1533,6 +1702,8 @@ std::vector<const char*> VulkanRenderer::CheckInstanceExtensionSupport(FeatureCo
  	info.instanceExtensions.debug_utils = isExtensionAvailable(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
  	if (info.instanceExtensions.debug_utils)
  		enabledInstanceExtensions.emplace_back(VK_EXT_DEBUG_UTILS_EXTENSION_NAME);
@@ -5493,7 +5782,7 @@ index 599190a..305d903 100644
  	return enabledInstanceExtensions;
  }
  
-@@ -1578,7 +1690,7 @@ VkSurfaceKHR VulkanRenderer::CreateWinSurface(VkInstance instance, HWND hwindow)
+@@ -1578,7 +1749,7 @@ VkSurfaceKHR VulkanRenderer::CreateWinSurface(VkInstance instance, HWND hwindow)
  }
  #endif
  
@@ -5502,7 +5791,7 @@ index 599190a..305d903 100644
  VkSurfaceKHR VulkanRenderer::CreateXlibSurface(VkInstance instance, Display* dpy, Window window)
  {
      VkXlibSurfaceCreateInfoKHR sci{};
-@@ -1642,6 +1754,8 @@ VkSurfaceKHR VulkanRenderer::CreateFramebufferSurface(VkInstance instance, Windo
+@@ -1642,6 +1813,8 @@ VkSurfaceKHR VulkanRenderer::CreateFramebufferSurface(VkInstance instance, Windo
  {
  #if BOOST_OS_WINDOWS
  	return CreateWinSurface(instance, static_cast<HWND>(windowInfo.surface));
@@ -5511,7 +5800,7 @@ index 599190a..305d903 100644
  #elif BOOST_OS_LINUX || BOOST_OS_BSD
  	if(windowInfo.backend == WindowSystem::WindowHandleInfo::Backend::X11)
  		return CreateXlibSurface(instance, static_cast<Display*>(windowInfo.display), reinterpret_cast<Window>(windowInfo.surface));
-@@ -1811,14 +1925,14 @@ void VulkanRenderer::ImguiInit()
+@@ -1811,14 +1984,14 @@ void VulkanRenderer::ImguiInit()
  	VkRenderPass prevRenderPass = m_imguiRenderPass;
  
  	VkAttachmentDescription colorAttachment = {};
@@ -5529,16 +5818,18 @@ index 599190a..305d903 100644
  
  	VkAttachmentReference colorAttachmentRef = {};
  	colorAttachmentRef.attachment = 0;
-@@ -1847,7 +1961,7 @@ void VulkanRenderer::ImguiInit()
+@@ -1846,8 +2019,8 @@ void VulkanRenderer::ImguiInit()
+ 	info.Queue = m_presentQueue;
  	info.PipelineCache = m_pipeline_cache;
  	info.DescriptorPool = m_descriptorPool;
- 	info.MinImageCount = m_mainSwapchainInfo->m_swapchainImages.size();
+-	info.MinImageCount = m_mainSwapchainInfo->m_swapchainImages.size();
 -	info.ImageCount = info.MinImageCount;
++	info.MinImageCount = std::max<size_t>(m_mainSwapchainInfo->m_swapchainImages.size(), 2);
 +	info.ImageCount = std::max(info.MinImageCount, 16u);
  
  	ImGui_ImplVulkan_Init(&info, m_imguiRenderPass);
  
-@@ -2044,6 +2158,8 @@ void VulkanRenderer::QueryAvailableFormats()
+@@ -2044,6 +2217,8 @@ void VulkanRenderer::QueryAvailableFormats()
  	}
  }
  
@@ -5547,7 +5838,7 @@ index 599190a..305d903 100644
  bool VulkanRenderer::ImguiBegin(bool mainWindow)
  {
  	if (!Renderer::ImguiBegin(mainWindow))
-@@ -2056,9 +2172,16 @@ bool VulkanRenderer::ImguiBegin(bool mainWindow)
+@@ -2056,9 +2231,16 @@ bool VulkanRenderer::ImguiBegin(bool mainWindow)
  
  	draw_endRenderPass();
  	m_state.currentPipeline = VK_NULL_HANDLE;
@@ -5565,7 +5856,7 @@ index 599190a..305d903 100644
  	ImGui_UpdateWindowInformation(mainWindow);
  	ImGui::NewFrame();
  	return true;
-@@ -2067,6 +2190,9 @@ bool VulkanRenderer::ImguiBegin(bool mainWindow)
+@@ -2067,6 +2249,9 @@ bool VulkanRenderer::ImguiBegin(bool mainWindow)
  void VulkanRenderer::ImguiEnd()
  {
  	ImGui::Render();
@@ -5575,7 +5866,7 @@ index 599190a..305d903 100644
  	ImGui_ImplVulkan_RenderDrawData(ImGui::GetDrawData(), m_state.currentCommandBuffer);
  	vkCmdEndRenderPass(m_state.currentCommandBuffer);
  
-@@ -2117,7 +2243,7 @@ bool VulkanRenderer::BeginFrame(bool mainWindow)
+@@ -2117,7 +2302,7 @@ bool VulkanRenderer::BeginFrame(bool mainWindow)
  	auto& chainInfo = GetChainInfo(mainWindow);
  
  	VkClearColorValue clearColor{ 0, 0, 0, 0 };
@@ -5584,7 +5875,7 @@ index 599190a..305d903 100644
  
  	// mark current swapchain image as well defined
  	chainInfo.hasDefinedSwapchainImage = true;
-@@ -2200,6 +2326,7 @@ void VulkanRenderer::WaitForNextFinishedCommandBuffer()
+@@ -2200,6 +2385,7 @@ void VulkanRenderer::WaitForNextFinishedCommandBuffer()
  
  void VulkanRenderer::SubmitCommandBuffer(VkSemaphore signalSemaphore, VkSemaphore waitSemaphore)
  {
@@ -5592,7 +5883,7 @@ index 599190a..305d903 100644
  	draw_endRenderPass();
  
  	occlusionQuery_notifyEndCommandBuffer();
-@@ -2314,6 +2441,27 @@ void VulkanRenderer::WaitCommandBufferFinished(uint64 commandBufferId)
+@@ -2314,6 +2500,27 @@ void VulkanRenderer::WaitCommandBufferFinished(uint64 commandBufferId)
  		WaitForNextFinishedCommandBuffer();
  }
  
@@ -5620,7 +5911,7 @@ index 599190a..305d903 100644
  void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  {
  	SetThreadName("vkDriverPlCache");
-@@ -2340,7 +2488,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2340,7 +2547,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  		m_pipeline_cache_semaphore.wait();
  		if (m_destructionRequested)
  			return;
@@ -5629,7 +5920,7 @@ index 599190a..305d903 100644
  		{
  			if (m_destructionRequested)
  				return;
-@@ -2349,14 +2497,27 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2349,14 +2556,27 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  
  		// always prioritize the compiler threads over this thread
  		// avoid calling stalling lock() since it will block other threads from entering even when the lock is currently held in shared mode
@@ -5660,7 +5951,7 @@ index 599190a..305d903 100644
  			res = vkGetPipelineCacheData(m_logicalDevice, m_pipeline_cache, &size, cacheData.data());
  			m_pipeline_cache_semaphore.reset();
  			m_pipeline_cache_save_mutex.unlock();
-@@ -2364,11 +2525,19 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2364,11 +2584,19 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  			if (res == VK_SUCCESS)
  			{
  
@@ -5681,7 +5972,7 @@ index 599190a..305d903 100644
  
  					cache_size = size;
  					cemuLog_logDebug(LogType::Force, "pipeline cache saved");
-@@ -2388,6 +2557,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
+@@ -2388,6 +2616,7 @@ void VulkanRenderer::PipelineCacheSaveThread(size_t cache_size)
  			m_pipeline_cache_semaphore.reset();
  			m_pipeline_cache_save_mutex.unlock();
  		}
@@ -5689,7 +5980,7 @@ index 599190a..305d903 100644
  	}
  }
  
-@@ -2870,7 +3040,9 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
+@@ -2870,7 +3099,9 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
  	multisampling.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
  
  	VkPipelineColorBlendAttachmentState colorBlendAttachment{};
@@ -5700,7 +5991,7 @@ index 599190a..305d903 100644
  	colorBlendAttachment.blendEnable = VK_FALSE;
  
  	VkPipelineColorBlendStateCreateInfo colorBlending{};
-@@ -2930,7 +3102,7 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
+@@ -2930,7 +3161,7 @@ VkPipeline VulkanRenderer::backbufferBlit_createGraphicsPipeline(VkDescriptorSet
  
  bool VulkanRenderer::AcquireNextSwapchainImage(bool mainWindow)
  {
@@ -5709,7 +6000,7 @@ index 599190a..305d903 100644
  		return false;
  
  	if(!mainWindow && m_destroyPadSwapchainNextAcquire.test())
-@@ -2967,6 +3139,7 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
+@@ -2967,6 +3198,7 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
  	if (mainWindow)
  	{
  		ImGui_ImplVulkan_Shutdown();
@@ -5717,31 +6008,47 @@ index 599190a..305d903 100644
  		WindowSystem::GetWindowPhysSize(size.x, size.y);
  	}
  	else
-@@ -2975,12 +3148,19 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
+@@ -2975,25 +3207,54 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
  	}
  
  	chainInfo.swapchainImageIndex = -1;
 +	const VkFormat drawFormat = chainInfo.m_drawFormat;
  	chainInfo.Cleanup();
  	chainInfo.m_desiredExtent = size;
++	std::exception_ptr failure;
  	if(!skipCreate)
  	{
- 		chainInfo.Create();
- 	}
+-		chainInfo.Create();
++		try
++		{
++			if (chainInfo.m_failures % 4 == 3 || chainInfo.m_surface == VK_NULL_HANDLE)
++				chainInfo.RenewSurface();
++			chainInfo.Create();
++		}
++		catch (const std::exception&)
++		{
++			failure = std::current_exception();
++		}
++	}
 +	if (chainInfo.m_drawFormat != drawFormat)
 +	{
 +		for (auto& i : m_backbufferBlitPipelineCache)
 +			vkDestroyPipeline(m_logicalDevice, i.second, nullptr);
 +		m_backbufferBlitPipelineCache.clear();
-+	}
+ 	}
  
  	if (mainWindow)
  		ImguiInit();
-@@ -2989,11 +3169,19 @@ void VulkanRenderer::RecreateSwapchain(bool mainWindow, bool skipCreate)
++	if (failure)
++		std::rethrow_exception(failure);
+ }
+ 
  bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
  {
  	auto& chainInfo = GetChainInfo(mainWindow);
 -	bool stateChanged = chainInfo.m_shouldRecreate;
++	if (std::chrono::steady_clock::now() < chainInfo.m_retryAt)
++		return false;
 +	bool stateChanged = chainInfo.m_shouldRecreate || !chainInfo.IsValid();
  
  	const auto configValue =  (VSync)GetConfig().vsync.GetValue();
@@ -5758,7 +6065,37 @@ index 599190a..305d903 100644
  
  	int width, height;
  	if (mainWindow)
-@@ -3022,6 +3210,10 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
+@@ -3006,15 +3267,27 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
+ 
+ 	if(stateChanged)
+ 	{
++		if (!chainInfo.HasSize())
++		{
++			chainInfo.m_shouldRecreate = true;
++			chainInfo.m_retryAt = std::chrono::steady_clock::now() + std::chrono::milliseconds(30);
++			return false;
++		}
+ 		try
+ 		{
+ 			RecreateSwapchain(mainWindow);
+ 		}
+-		catch (std::exception&)
++		catch (const std::exception& ex)
+ 		{
+-			cemu_assert_debug(false);
++			if (chainInfo.m_failures < 5)
++				cemuLog_log(LogType::Force, "Vulkan: no picture in the window yet, trying again: {}", ex.what());
++			chainInfo.m_failures++;
++			chainInfo.m_retryAt = std::chrono::steady_clock::now() + std::chrono::milliseconds(100);
+ 			return false;
+ 		}
++		if (chainInfo.m_failures > 0)
++			cemuLog_log(LogType::Force, "Vulkan: the window has a picture again after {} tries", chainInfo.m_failures);
++		chainInfo.m_failures = 0;
+ 	}
+ 
+ 	chainInfo.m_shouldRecreate = false;
+@@ -3022,6 +3295,10 @@ bool VulkanRenderer::UpdateSwapchainProperties(bool mainWindow)
  	return true;
  }
  
@@ -5769,7 +6106,7 @@ index 599190a..305d903 100644
  void VulkanRenderer::SwapBuffer(bool mainWindow)
  {
  	if(!AcquireNextSwapchainImage(mainWindow))
-@@ -3033,10 +3225,19 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3033,10 +3310,19 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  	{
  		// set the swapchain image to a defined state
  		VkClearColorValue clearColor{ 0, 0, 0, 0 };
@@ -5790,7 +6127,7 @@ index 599190a..305d903 100644
  
  	VkSemaphore presentSemaphore = chainInfo.m_presentSemaphores[chainInfo.swapchainImageIndex];
  	SubmitCommandBuffer(presentSemaphore); // submit all command and signal semaphore
-@@ -3044,8 +3245,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3044,8 +3330,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  	cemu_assert_debug(m_numSubmittedCmdBuffers > 0);
  
  	// wait for the previous frame to finish rendering
@@ -5804,7 +6141,7 @@ index 599190a..305d903 100644
  
  	chainInfo.WaitAvailableFence();
  
-@@ -3062,7 +3266,24 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+@@ -3062,7 +3351,24 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
  
  	// if present_wait is available and enabled, add frame markers to present requests
  	// and limit the number of queued present operations
@@ -5830,7 +6167,23 @@ index 599190a..305d903 100644
  	{
  		presentId.sType = VK_STRUCTURE_TYPE_PRESENT_ID_KHR;
  		presentId.swapchainCount = 1;
-@@ -3137,10 +3358,10 @@ void VulkanRenderer::ClearColorbuffer(bool padView)
+@@ -3079,11 +3385,11 @@ void VulkanRenderer::SwapBuffer(bool mainWindow)
+ 	}
+ 
+ 	VkResult result = vkQueuePresentKHR(m_presentQueue, &presentInfo);
+-	if (result < 0 && result != VK_ERROR_OUT_OF_DATE_KHR)
+-	{
++	if (result == VK_ERROR_DEVICE_LOST)
+ 		throw std::runtime_error(fmt::format("Failed to present image: {}", result));
+-	}
+-	if(result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR)
++	if (result < 0 && result != VK_ERROR_OUT_OF_DATE_KHR)
++		cemuLog_log(LogType::Force, "Vulkan: a picture was not shown, error {}", (sint32)result);
++	if (result < 0 || result == VK_SUBOPTIMAL_KHR)
+ 		chainInfo.m_shouldRecreate = true;
+ 
+ 	if(result >= 0)
+@@ -3137,10 +3443,10 @@ void VulkanRenderer::ClearColorbuffer(bool padView)
  		return;
  
  	VkClearColorValue clearColor{ 0, 0, 0, 0 };
@@ -5843,7 +6196,7 @@ index 599190a..305d903 100644
  {
  	draw_endRenderPass();
  
-@@ -3149,7 +3370,7 @@ void VulkanRenderer::ClearColorImageRaw(VkImage image, uint32 sliceIndex, uint32
+@@ -3149,7 +3455,7 @@ void VulkanRenderer::ClearColorImageRaw(VkImage image, uint32 sliceIndex, uint32
  	subresourceRange.baseMipLevel = mipIndex;
  	subresourceRange.levelCount = 1;
  	subresourceRange.baseArrayLayer = sliceIndex;
@@ -5852,7 +6205,7 @@ index 599190a..305d903 100644
  
  	barrier_image<SYNC_OP::ANY_TRANSFER | SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE, SYNC_OP::ANY_TRANSFER>(image, subresourceRange, inputLayout, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL);
  
-@@ -3201,7 +3422,7 @@ void VulkanRenderer::ClearColorImage(LatteTextureVk* vkTexture, uint32 sliceInde
+@@ -3201,7 +3507,7 @@ void VulkanRenderer::ClearColorImage(LatteTextureVk* vkTexture, uint32 sliceInde
  	imageObj->flagForCurrentCommandBuffer();
  
  	VkImageLayout inputLayout = vkTexture->GetImageLayout(subresourceRange);
@@ -5861,7 +6214,7 @@ index 599190a..305d903 100644
  	vkTexture->SetImageLayout(subresourceRange, outputLayout);
  }
  
-@@ -3213,6 +3434,7 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
+@@ -3213,6 +3519,7 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
  	auto& chainInfo = GetChainInfo(!padView);
  	LatteTextureViewVk* texViewVk = (LatteTextureViewVk*)texView;
  	draw_endRenderPass();
@@ -5869,7 +6222,7 @@ index 599190a..305d903 100644
  
  	// barrier for input texture
  	VkMemoryBarrier memoryBarrier{};
-@@ -3223,6 +3445,62 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
+@@ -3223,6 +3530,62 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
  	memoryBarrier.dstAccessMask = VK_ACCESS_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_SHADER_READ_BIT;
  	vkCmdPipelineBarrier(m_state.currentCommandBuffer, srcStage, dstStage, 0, 1, &memoryBarrier, 0, nullptr, 0, nullptr);
  
@@ -5932,7 +6285,7 @@ index 599190a..305d903 100644
  	auto pipeline = backbufferBlit_createGraphicsPipeline(m_swapchainDescriptorSetLayout, padView, shader);
  
  	VkRenderPassBeginInfo renderPassInfo = {};
-@@ -3246,11 +3524,52 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
+@@ -3246,11 +3609,52 @@ void VulkanRenderer::DrawBackbufferQuad(LatteTextureView* texView, RendererOutpu
  	scissor.extent = chainInfo.getExtent();
  	vkCmdSetScissor(m_state.currentCommandBuffer, 0, 1, &scissor);
  
@@ -5987,7 +6340,7 @@ index 599190a..305d903 100644
  	{
  		VkClearAttachment clearAttachment{};
  		clearAttachment.clearValue = {0,0,0,0};
-@@ -3362,6 +3681,21 @@ VkDescriptorSet VulkanRenderer::backbufferBlit_createDescriptorSet(VkDescriptorS
+@@ -3362,6 +3766,21 @@ VkDescriptorSet VulkanRenderer::backbufferBlit_createDescriptorSet(VkDescriptorS
  	return result;
  }
  
@@ -6009,7 +6362,7 @@ index 599190a..305d903 100644
  void VulkanRenderer::renderTarget_setViewport(float x, float y, float width, float height, float nearZ, float farZ, bool halfZ)
  {
  	// the Vulkan renderer handles halfZ in the vertex shader
-@@ -3413,12 +3747,18 @@ void VulkanRenderer::rendertarget_bindFramebufferObject(LatteCachedFBO* cfbo)
+@@ -3413,12 +3832,18 @@ void VulkanRenderer::rendertarget_bindFramebufferObject(LatteCachedFBO* cfbo)
  
  void* VulkanRenderer::texture_acquireTextureUploadBuffer(uint32 size)
  {
@@ -6030,7 +6383,7 @@ index 599190a..305d903 100644
  }
  
  TextureDecoder* VulkanRenderer::texture_chooseDecodedFormat(Latte::E_GX2SURFFMT format, bool isDepth, Latte::E_DIM dim, uint32 width, uint32 height)
-@@ -3724,6 +4064,19 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
+@@ -3724,6 +4149,19 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
  		}
  	}
  
@@ -6050,7 +6403,7 @@ index 599190a..305d903 100644
  	// make sure all write operations to the src image have finished
  	barrier_image<SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER, SYNC_OP::ANY_TRANSFER>(srcVk, region.srcSubresource, VK_IMAGE_LAYOUT_GENERAL);
  	// make sure all read and write operations to the dst image have finished
-@@ -3736,6 +4089,28 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
+@@ -3736,6 +4174,28 @@ void VulkanRenderer::texture_copyImageSubData(LatteTexture* src, sint32 srcMip,
  	barrier_image<SYNC_OP::ANY_TRANSFER, SYNC_OP::IMAGE_READ | SYNC_OP::IMAGE_WRITE | SYNC_OP::ANY_TRANSFER>(dstVk, region.dstSubresource, dstVk->GetDefaultLayout());
  }
  
@@ -6079,7 +6432,7 @@ index 599190a..305d903 100644
  LatteTextureReadbackInfo* VulkanRenderer::texture_createReadback(LatteTextureView* textureView)
  {
  	auto* result = new LatteTextureReadbackInfoVk(m_logicalDevice, textureView);
-@@ -3854,6 +4229,8 @@ void VulkanRenderer::buffer_bindUniformBuffer(LatteConst::ShaderType shaderType,
+@@ -3854,6 +4314,8 @@ void VulkanRenderer::buffer_bindUniformBuffer(LatteConst::ShaderType shaderType,
  	}
  }
  
@@ -6088,7 +6441,7 @@ index 599190a..305d903 100644
  void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
  {
  	m_importedMemBaseAddress = 0x10000000;
-@@ -3871,13 +4248,23 @@ void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
+@@ -3871,13 +4333,23 @@ void VulkanRenderer::bufferCache_init(const sint32 bufferSize)
  		}
  	}
  	*/
@@ -6114,7 +6467,7 @@ index 599190a..305d903 100644
  
  	VKRSynchronizedRingAllocator& vkMemAllocator = memoryManager->getStagingAllocator();
  
-@@ -3886,26 +4273,61 @@ void VulkanRenderer::bufferCache_upload(uint8* buffer, sint32 size, uint32 buffe
+@@ -3886,26 +4358,61 @@ void VulkanRenderer::bufferCache_upload(uint8* buffer, sint32 size, uint32 buffe
  
  	vkMemAllocator.FlushReservation(uploadResv);
  
@@ -6187,7 +6540,7 @@ index 599190a..305d903 100644
  
  	bool isOverlapping = (srcOffset + size) > dstOffset && (srcOffset) < (dstOffset + size);
  	cemu_assert_debug(!isOverlapping);
-@@ -3916,7 +4338,7 @@ void VulkanRenderer::bufferCache_copy(uint32 srcOffset, uint32 dstOffset, uint32
+@@ -3916,7 +4423,7 @@ void VulkanRenderer::bufferCache_copy(uint32 srcOffset, uint32 dstOffset, uint32
  	bufferCopy.size = size;
  	vkCmdCopyBuffer(m_state.currentCommandBuffer, m_bufferCache, m_bufferCache, 1, &bufferCopy);
  
@@ -6196,7 +6549,7 @@ index 599190a..305d903 100644
  }
  
  void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uint32 dstOffset, uint32 size)
-@@ -3933,20 +4355,16 @@ void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uin
+@@ -3933,20 +4440,16 @@ void VulkanRenderer::bufferCache_copyStreamoutToMainBuffer(uint32 srcOffset, uin
  	else
  		dstBuffer = m_bufferCache;
  
@@ -6221,7 +6574,7 @@ index 599190a..305d903 100644
  }
  
  void VulkanRenderer::AppendOverlayDebugInfo()
-@@ -4015,8 +4433,15 @@ VKRObjectTexture::VKRObjectTexture()
+@@ -4015,8 +4518,15 @@ VKRObjectTexture::VKRObjectTexture()
  	performanceMonitor.vk.numImages.increment();
  }
  
@@ -6237,7 +6590,7 @@ index 599190a..305d903 100644
  	auto vkr = VulkanRenderer::GetInstance();
  	if (m_allocation)
  	{
-@@ -4037,6 +4462,7 @@ VKRObjectTextureView::VKRObjectTextureView(VKRObjectTexture* tex, VkImageView vi
+@@ -4037,6 +4547,7 @@ VKRObjectTextureView::VKRObjectTextureView(VKRObjectTexture* tex, VkImageView vi
  
  VKRObjectTextureView::~VKRObjectTextureView()
  {
@@ -6411,7 +6764,7 @@ index d975e11..5e96a93 100644
  
  private:
 diff --git a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRendererCore.cpp b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRendererCore.cpp
-index 512ebee..4ab0106 100644
+index 512ebee..9126364 100644
 --- a/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRendererCore.cpp
 +++ b/src/Cafe/HW/Latte/Renderer/Vulkan/VulkanRendererCore.cpp
 @@ -3,7 +3,9 @@
@@ -6424,12 +6777,11 @@ index 512ebee..4ab0106 100644
  #include "Cafe/HW/Latte/Core/LattePerformanceMonitor.h"
  #include "Cafe/HW/Latte/Core/LatteShader.h"
  #include "Cafe/HW/Latte/Core/FetchShader.h"
-@@ -11,8 +13,31 @@
+@@ -11,8 +13,29 @@
  #include "Cafe/OS/libs/gx2/GX2.h"
  #include "imgui/imgui_impl_vulkan.h"
  #include "Cafe/GameProfile/GameProfile.h"
 +#include "dirty.h"
-+#include "rt.h"
  #include "util/helpers/helpers.h"
  
 +void sheikah_taa_jitter(VkCommandBuffer cmd, LatteDecompilerShader* vs, LatteTextureView* depth, const VkViewport& vp);
@@ -6447,7 +6799,6 @@ index 512ebee..4ab0106 100644
 +void sheikah_late_hidden();
 +void sheikah_late_miss(bool waits, bool shadersReady);
 +bool sheikah_pipeline_wait(VKRObjectPipeline* pipeline, uint32 frame);
-+bool sheikah_rt_remade(uint64 shader);
 +void sheikah_mirror_apply(VkCommandBuffer cmd, LatteTextureView* color);
 +bool sheikah_light_wants(uint64 psHash);
 +bool sheikah_light_apply(VkCommandBuffer cmd, LatteTextureView* color);
@@ -6456,7 +6807,7 @@ index 512ebee..4ab0106 100644
  extern bool hasValidFramebufferAttached;
  
  // includes only states that may change during minimal drawcalls
-@@ -21,14 +46,17 @@ uint64 VulkanRenderer::draw_calculateMinimalGraphicsPipelineHash(const LatteFetc
+@@ -21,14 +44,17 @@ uint64 VulkanRenderer::draw_calculateMinimalGraphicsPipelineHash(const LatteFetc
  	uint64 stateHash = 0;
  
  	// fetch shader
@@ -6480,7 +6831,7 @@ index 512ebee..4ab0106 100644
  	stateHash = std::rotl<uint64>(stateHash, 7);
  
  	stateHash += lcr.GetRawView()[mmVGT_PRIMITIVE_TYPE];
-@@ -64,17 +92,17 @@ uint64 VulkanRenderer::draw_calculateGraphicsPipelineHash(const LatteFetchShader
+@@ -64,17 +90,17 @@ uint64 VulkanRenderer::draw_calculateGraphicsPipelineHash(const LatteFetchShader
  	uint32* ctxRegister = lcr.GetRawView();
  
  	if (vertexShader)
@@ -6501,7 +6852,7 @@ index 512ebee..4ab0106 100644
  
  	stateHash = std::rotl<uint64>(stateHash, 13);
  
-@@ -203,13 +231,25 @@ bool VulkanRenderer::IsAsyncPipelineAllowed(uint32 numIndices)
+@@ -203,13 +229,25 @@ bool VulkanRenderer::IsAsyncPipelineAllowed(uint32 numIndices)
  	// small index count (3,4,5,6) is often associated with full-viewport quads (which are considered essential due to often being used to generate persistent textures)
  	if (numIndices <= 6)
  	{
@@ -6528,7 +6879,7 @@ index 512ebee..4ab0106 100644
  // create graphics pipeline for current state
  PipelineInfo* VulkanRenderer::draw_createGraphicsPipeline(uint32 indexCount)
  {
-@@ -224,6 +264,14 @@ PipelineInfo* VulkanRenderer::draw_createGraphicsPipeline(uint32 indexCount)
+@@ -224,6 +262,14 @@ PipelineInfo* VulkanRenderer::draw_createGraphicsPipeline(uint32 indexCount)
  
  	// create PipelineInfo
  	auto vkFBO = (CachedFBOVk*)(VulkanRenderer::GetInstance()->m_state.activeFBO);
@@ -6543,7 +6894,7 @@ index 512ebee..4ab0106 100644
  	PipelineInfo* pipelineInfo = new PipelineInfo(minimalStateHash, pipelineHash, fetchShader, vertexShader, pixelShader, geometryShader);
  
  	// register pipeline
-@@ -236,26 +284,27 @@ PipelineInfo* VulkanRenderer::draw_createGraphicsPipeline(uint32 indexCount)
+@@ -236,26 +282,27 @@ PipelineInfo* VulkanRenderer::draw_createGraphicsPipeline(uint32 indexCount)
  	PipelineCompiler* pipelineCompiler = new PipelineCompiler();
  
  	bool requiresRobustBufferAccess = PipelineCompiler::CalcRobustBufferAccessRequirement(vertexShader, pixelShader, geometryShader);
@@ -6557,8 +6908,7 @@ index 512ebee..4ab0106 100644
  	// use heuristics based on parameter patterns to determine if the current drawcall is essential (non-skipable)
  	bool allowAsyncCompile = false;
  	if (GetConfig().async_compile)
--		allowAsyncCompile = IsAsyncPipelineAllowed(indexCount);
-+		allowAsyncCompile = IsAsyncPipelineAllowed(indexCount) && !(pixelShader && sheikah_rt_remade(pixelShader->baseHash));
+ 		allowAsyncCompile = IsAsyncPipelineAllowed(indexCount);
 +	const bool shadersReady = (!vertexShader->shader || vertexShader->shader->IsCompiled()) && (!pixelShader || !pixelShader->shader || pixelShader->shader->IsCompiled());
 +	sheikah_late_miss(!allowAsyncCompile, shadersReady);
 +	static const bool s_list = getenv("SHEIKAH_LATE_LIST") != nullptr;
@@ -6583,7 +6933,7 @@ index 512ebee..4ab0106 100644
  	}
  	else
  	{
-@@ -401,6 +450,8 @@ void VulkanRenderer::uniformData_updateUniformVars(uint32 shaderStageIndex, Latt
+@@ -401,6 +448,8 @@ void VulkanRenderer::uniformData_updateUniformVars(uint32 shaderStageIndex, Latt
  	if (shader->uniform.loc_remapped >= 0)
  	{
  		LatteBufferCache_LoadRemappedUniforms(shader, GET_UNIFORM_DATA_PTR(shader->uniform.loc_remapped), true, (1<<LATTE_NUM_MAX_UNIFORM_BUFFERS)-1);
@@ -6592,7 +6942,7 @@ index 512ebee..4ab0106 100644
  	}
  	if (shader->uniform.loc_uniformRegister >= 0)
  	{
-@@ -466,6 +517,8 @@ void VulkanRenderer::uniformData_updateUniformVarsIncremental(uint32 shaderStage
+@@ -466,6 +515,8 @@ void VulkanRenderer::uniformData_updateUniformVarsIncremental(uint32 shaderStage
  	{
  		cemu_assert_debug(shader->uniformMode == LATTE_DECOMPILER_UNIFORM_MODE_REMAPPED);
  		hasChange = LatteBufferCache_LoadRemappedUniforms(shader, GET_UNIFORM_DATA_PTR(shader->uniform.loc_remapped), aluConstDirty, uniformBufferDirtyMask);
@@ -6601,7 +6951,7 @@ index 512ebee..4ab0106 100644
  	}
  	if (shader->uniform.loc_uniformRegister >= 0 && aluConstDirty)
  	{
-@@ -498,6 +551,13 @@ void VulkanRenderer::uniformData_updateUniformVarsIncremental(uint32 shaderStage
+@@ -498,6 +549,13 @@ void VulkanRenderer::uniformData_updateUniformVarsIncremental(uint32 shaderStage
  	}
  }
  
@@ -6615,7 +6965,7 @@ index 512ebee..4ab0106 100644
  void VulkanRenderer::draw_prepareDynamicOffsetsForDescriptorSet(uint32 shaderStageIndex, uint32* dynamicOffsets, sint32& numDynOffsets, const PipelineInfo* pipeline_info)
  {
  	numDynOffsets = 0;
-@@ -518,7 +578,8 @@ void VulkanRenderer::draw_prepareDynamicOffsetsForDescriptorSet(uint32 shaderSta
+@@ -518,7 +576,8 @@ void VulkanRenderer::draw_prepareDynamicOffsetsForDescriptorSet(uint32 shaderSta
  
  uint64 VulkanRenderer::GetDescriptorSetStateHash(LatteDecompilerShader* shader)
  {
@@ -6625,7 +6975,7 @@ index 512ebee..4ab0106 100644
  
  	const sint32 textureCount = shader->resourceMapping.getTextureCount();
  
-@@ -741,6 +802,8 @@ VkDescriptorSetInfo* VulkanRenderer::draw_getOrCreateDescriptorSet(PipelineInfo*
+@@ -741,6 +800,8 @@ VkDescriptorSetInfo* VulkanRenderer::draw_getOrCreateDescriptorSet(PipelineInfo*
  			// apply relative lod bias from graphic pack
  			if (baseTexture->overwriteInfo.hasRelativeLodBias)
  				iLodBias += baseTexture->overwriteInfo.relativeLodBias;
@@ -6634,7 +6984,7 @@ index 512ebee..4ab0106 100644
  			// apply absolute lod bias from graphic pack
  			if (baseTexture->overwriteInfo.hasLodBias)
  				iLodBias = baseTexture->overwriteInfo.lodBias;
-@@ -772,6 +835,13 @@ VkDescriptorSetInfo* VulkanRenderer::draw_getOrCreateDescriptorSet(PipelineInfo*
+@@ -772,6 +833,13 @@ VkDescriptorSetInfo* VulkanRenderer::draw_getOrCreateDescriptorSet(PipelineInfo*
  				samplerInfo.maxLod = (float)iMaxLOD / 64.0f;
  			}
  
@@ -6648,7 +6998,7 @@ index 512ebee..4ab0106 100644
  			auto filterMin = samplerWords->WORD0.get_XY_MIN_FILTER();
  			cemu_assert_debug(filterMin != Latte::LATTE_SQ_TEX_SAMPLER_WORD0_0::E_XY_FILTER::BICUBIC); // todo
  			samplerInfo.minFilter = (filterMin == Latte::LATTE_SQ_TEX_SAMPLER_WORD0_0::E_XY_FILTER::POINT || filterMin == Latte::LATTE_SQ_TEX_SAMPLER_WORD0_0::E_XY_FILTER::ANISO_POINT) ? VK_FILTER_NEAREST : VK_FILTER_LINEAR;
-@@ -970,7 +1040,7 @@ VkDescriptorSetInfo* VulkanRenderer::draw_getOrCreateDescriptorSet(PipelineInfo*
+@@ -970,7 +1038,7 @@ VkDescriptorSetInfo* VulkanRenderer::draw_getOrCreateDescriptorSet(PipelineInfo*
  
  	if (shader->resourceMapping.tfStorageBindingPoint >= 0)
  	{
@@ -6657,7 +7007,7 @@ index 512ebee..4ab0106 100644
  		tfStorageBufferInfo.offset = 0; // offset is calculated in shader
  		tfStorageBufferInfo.range = VK_WHOLE_SIZE;
  
-@@ -1001,6 +1071,19 @@ void VulkanRenderer::SurfaceSync(Latte::E_COHER_CNTL coher, MPTR address, uint32
+@@ -1001,6 +1069,19 @@ void VulkanRenderer::SurfaceSync(Latte::E_COHER_CNTL coher, MPTR address, uint32
  		m_state.colorBufferSyncPending = true;
  }
  
@@ -6677,7 +7027,7 @@ index 512ebee..4ab0106 100644
  void VulkanRenderer::sync_inputTexturesChanged(bool withinFeedbackLoopRenderPass)
  {
  	bool writeFlushRequired = withinFeedbackLoopRenderPass; // feedback loop still requires us to emit a barrier
-@@ -1075,7 +1158,7 @@ void VulkanRenderer::sync_inputTexturesChanged(bool withinFeedbackLoopRenderPass
+@@ -1075,7 +1156,7 @@ void VulkanRenderer::sync_inputTexturesChanged(bool withinFeedbackLoopRenderPass
  			memoryBarrier.dstAccessMask |= VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT;
  		}
  
@@ -6686,7 +7036,7 @@ index 512ebee..4ab0106 100644
  		vkCmdPipelineBarrier(m_state.currentCommandBuffer, srcStage, dstStage, dependencyFlags, 1, &memoryBarrier, 0, nullptr, 0, nullptr);
  
  		performanceMonitor.vk.numDrawBarriersPerFrame.increment();
-@@ -1201,6 +1284,9 @@ void VulkanRenderer::draw_setRenderPass()
+@@ -1201,6 +1282,9 @@ void VulkanRenderer::draw_setRenderPass()
  	CachedFBOVk* fboVk = m_state.activeFBO;
  	// note - vertex/geometry self dependency needs renderpass split
  
@@ -6696,7 +7046,7 @@ index 512ebee..4ab0106 100644
  	auto& currentSelfDependencyInfo = m_state.m_curRenderpassSelfDependencyInfo;
  	if (m_state.descriptorSetsChanged || m_state.activeRenderpassFBO != fboVk)
  	{
-@@ -1214,6 +1300,9 @@ void VulkanRenderer::draw_setRenderPass()
+@@ -1214,6 +1298,9 @@ void VulkanRenderer::draw_setRenderPass()
  	bool selfDependencyNeedsPassSplit = currentSelfDependencyInfo.HasSelfDependency() && !feedbackLoopHandlesSelfDependency;
  	bool overridePassReuse = selfDependencyNeedsPassSplit && (GetConfig().vk_accurate_barriers || m_state.activePipelineInfo->neverSkipAccurateBarrier);
  
@@ -6706,7 +7056,7 @@ index 512ebee..4ab0106 100644
  	if (!overridePassReuse && m_state.activeRenderpassFBO == fboVk)
  	{
  		if (m_state.descriptorSetsChanged || feedbackLoopHandlesSelfDependency)
-@@ -1262,6 +1351,7 @@ void VulkanRenderer::draw_setRenderPass()
+@@ -1262,6 +1349,7 @@ void VulkanRenderer::draw_setRenderPass()
  	vkObjFramebuffer->flagForCurrentCommandBuffer();
  
  	performanceMonitor.vk.numBeginRenderpassPerFrame.increment();
@@ -6714,7 +7064,7 @@ index 512ebee..4ab0106 100644
  }
  
  void VulkanRenderer::draw_endRenderPass()
-@@ -1297,10 +1387,20 @@ void VulkanRenderer::draw_handleSpecialState5()
+@@ -1297,10 +1385,20 @@ void VulkanRenderer::draw_handleSpecialState5()
  		vpWidth, vpHeight);
  }
  
@@ -6735,7 +7085,7 @@ index 512ebee..4ab0106 100644
  	bool streamoutEnable = LatteGPUState.contextRegister[mmVGT_STRMOUT_EN] != 0;
  
  	// update shader state
-@@ -1353,6 +1453,20 @@ void VulkanRenderer::draw_beginSequence()
+@@ -1353,6 +1451,10 @@ void VulkanRenderer::draw_beginSequence()
  
  	if (rasterizerEnable == false && streamoutEnable == false)
  		m_state.drawSequenceSkip = true;
@@ -6743,20 +7093,10 @@ index 512ebee..4ab0106 100644
 +		m_state.drawSequenceSkip = true;
 +	if (LatteDecompilerShader* ps = LatteSHRC_GetActivePixelShader(); ps && m_state.activeFBO && sheikah_effect_skip(LatteSHRC_GetActiveVertexShader(), ps, m_state.activeFBO->colorBuffer[0].texture, m_state.boundTexture + LATTE_CEMU_PS_TEX_UNIT_BASE))
 +		m_state.drawSequenceSkip = true;
-+	if (g_sheikahRt)
-+	{
-+		sheikah_rt_frame(m_state.currentCommandBuffer);
-+		LatteDecompilerShader* ps = LatteSHRC_GetActivePixelShader();
-+		if (const uint64 hash = ps ? ps->baseHash : 0; !m_state.drawSequenceSkip && sheikah_rt_wants(hash, m_state.activeFBO))
-+		{
-+			draw_endRenderPass();
-+			sheikah_rt_passes(m_state.currentCommandBuffer, hash, m_state.activeFBO, m_state.boundTexture + LATTE_CEMU_PS_TEX_UNIT_BASE);
-+		}
-+	}
  }
  
  void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance, uint32 instanceCount, uint32 count, MPTR indexDataMPTR, Latte::LATTE_VGT_DMA_INDEX_TYPE::E_INDEX_TYPE indexType, const LatteDrawcallContext& drawcallContext)
-@@ -1383,14 +1497,20 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
+@@ -1383,14 +1485,20 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
  	LatteDecompilerShader* pixelShader = LatteSHRC_GetActivePixelShader();
  	LatteDecompilerShader* geometryShader = LatteSHRC_GetActiveGeometryShader();
  
@@ -6785,7 +7125,7 @@ index 512ebee..4ab0106 100644
  
  	// process index data
  	const LattePrimitiveMode primitiveMode = static_cast<LattePrimitiveMode>(LatteGPUState.contextRegister[mmVGT_PRIMITIVE_TYPE]);
-@@ -1441,6 +1561,12 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
+@@ -1441,6 +1549,12 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
  		// synchronize vertex and uniform cache and update buffer bindings
  		uint8 stageUniformModifiedMask = 0;
  		LatteBufferCache_Sync(indexMax + baseVertex, baseInstance, instanceCount, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, stageUniformModifiedMask);
@@ -6798,7 +7138,7 @@ index 512ebee..4ab0106 100644
  	}
  
  	PipelineInfo* pipeline_info = draw_getOrCreateGraphicsPipeline(count);
-@@ -1450,6 +1576,7 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
+@@ -1450,6 +1564,7 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
  	if (vkObjPipeline->GetPipeline() == VK_NULL_HANDLE)
  	{
  		// invalid/uninitialized pipeline
@@ -6806,7 +7146,7 @@ index 512ebee..4ab0106 100644
  		m_state.activeVertexDS = nullptr;
  		return;
  	}
-@@ -1461,19 +1588,22 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
+@@ -1461,19 +1576,22 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
  	m_state.activeGeometryDS = geometryDS;
  	m_state.descriptorSetsChanged = true;
  
@@ -6830,18 +7170,15 @@ index 512ebee..4ab0106 100644
  		if (pipeline_info->usesDepthBias)
  			draw_updateDepthBias(false);
  	}
-@@ -1514,6 +1644,10 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
+@@ -1514,6 +1632,7 @@ void VulkanRenderer::draw_execute_first(uint32 baseVertex, uint32 baseInstance,
  		draw_prepareDynamicOffsetsForDescriptorSet(VulkanRendererConst::SHADER_STAGE_INDEX_GEOMETRY, dynamicOffsets, numDynOffsets, pipeline_info);
  		vkCmdBindDescriptorSets(m_state.currentCommandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, vkObjPipeline->m_pipelineLayout, 2, 1, &geometryDS->m_vkObjDescriptorSet->descriptorSet, numDynOffsets, dynamicOffsets);
  	}
 +	sheikah_taa_jitter(m_state.currentCommandBuffer, LatteSHRC_GetActiveVertexShader(), m_state.activeFBO->depthBuffer.texture, m_state.currentViewport);
-+	if (g_sheikahRt)
-+		sheikah_rt_draw(m_state.currentCommandBuffer, vkObjPipeline->m_pipelineLayout, LatteSHRC_GetActiveVertexShader(), LatteSHRC_GetActivePixelShader(), LatteSHRC_GetActiveGeometryShader(),
-+			m_state.activeFBO, baseVertex, baseInstance, instanceCount, count, indexType == Latte::LATTE_VGT_DMA_INDEX_TYPE::E_INDEX_TYPE::AUTO ? nullptr : memory_getPointerFromVirtualOffset(indexDataMPTR), (uint32)indexType);
  	// draw
  	if (hostIndexType != INDEX_TYPE::NONE)
  		vkCmdDrawIndexed(m_state.currentCommandBuffer, hostIndexCount, instanceCount, 0, baseVertex, baseInstance);
-@@ -1608,6 +1742,7 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
+@@ -1608,6 +1727,7 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
  	{
  		// synchronize vertex and uniform cache and update buffer bindings
  		LatteBufferCache_Sync(indexMax + baseVertex, baseInstance, instanceCount, drawcallContext.vertexBufferDirtyMask, drawcallContext.vsUniformBufferDirtyMask, drawcallContext.psUniformBufferDirtyMask, drawcallContext.gsUniformBufferDirtyMask, stageUniformModifiedMask, true);
@@ -6849,7 +7186,7 @@ index 512ebee..4ab0106 100644
  	}
  
  	m_state.descriptorSetsChanged = false;
-@@ -1639,10 +1774,18 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
+@@ -1639,10 +1759,18 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
  	if (vkObjPipeline->GetPipeline() == VK_NULL_HANDLE)
  	{
  		// invalid/uninitialized pipeline
@@ -6868,7 +7205,7 @@ index 512ebee..4ab0106 100644
  	VkDescriptorSetInfo *vertexDS = nullptr, *pixelDS = nullptr, *geometryDS = nullptr;
  	if (m_state.activeVertexDS)
  	{
-@@ -1655,19 +1798,22 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
+@@ -1655,19 +1783,22 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
  		cemu_assert(false); // should never happen unless draw_prepareDescriptorSets can fail?
  	}
  
@@ -6892,18 +7229,15 @@ index 512ebee..4ab0106 100644
  		if (pipeline_info->usesDepthBias)
  			draw_updateDepthBias(false);
  	}
-@@ -1737,6 +1883,10 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
+@@ -1737,6 +1868,7 @@ void VulkanRenderer::draw_execute_continued(uint32 baseVertex, uint32 baseInstan
  		vkCmdBindDescriptorSets(m_state.currentCommandBuffer, VK_PIPELINE_BIND_POINT_GRAPHICS, vkObjPipeline->m_pipelineLayout, 2, 1, &geometryDS->m_vkObjDescriptorSet->descriptorSet, numDynOffsets, dynamicOffsets);
  	}
  
 +	sheikah_taa_jitter(m_state.currentCommandBuffer, LatteSHRC_GetActiveVertexShader(), m_state.activeFBO->depthBuffer.texture, m_state.currentViewport);
-+	if (g_sheikahRt)
-+		sheikah_rt_draw(m_state.currentCommandBuffer, vkObjPipeline->m_pipelineLayout, LatteSHRC_GetActiveVertexShader(), LatteSHRC_GetActivePixelShader(), LatteSHRC_GetActiveGeometryShader(),
-+			m_state.activeFBO, baseVertex, baseInstance, instanceCount, count, indexType == Latte::LATTE_VGT_DMA_INDEX_TYPE::E_INDEX_TYPE::AUTO ? nullptr : memory_getPointerFromVirtualOffset(indexDataMPTR), (uint32)indexType);
  	// draw
  	if (hostIndexType != INDEX_TYPE::NONE)
  		vkCmdDrawIndexed(m_state.currentCommandBuffer, hostIndexCount, instanceCount, 0, baseVertex, baseInstance);
-@@ -1826,6 +1976,61 @@ void VulkanRenderer::draw_updateUniformBuffersDirectAccess(LatteDecompilerShader
+@@ -1826,6 +1958,61 @@ void VulkanRenderer::draw_updateUniformBuffersDirectAccess(LatteDecompilerShader
  void VulkanRenderer::draw_endSequence()
  {
  	LatteDecompilerShader* pixelShader = LatteSHRC_GetActivePixelShader();
@@ -7154,7 +7488,7 @@ index 4234954..c2787ce 100644
  #define NFP_STATE_NONE			(0)
  #define NFP_STATE_INIT			(1)
 diff --git a/src/Cafe/OS/libs/snd_core/ax_mix.cpp b/src/Cafe/OS/libs/snd_core/ax_mix.cpp
-index 02483cf..63896b0 100644
+index 02483cf..c479166 100644
 --- a/src/Cafe/OS/libs/snd_core/ax_mix.cpp
 +++ b/src/Cafe/OS/libs/snd_core/ax_mix.cpp
 @@ -4,6 +4,8 @@
@@ -7166,7 +7500,12 @@ index 02483cf..63896b0 100644
  
  namespace snd_core
  {
-@@ -866,6 +868,14 @@ namespace snd_core
+@@ -862,10 +864,19 @@ namespace snd_core
+ 		float tmpSampleBuffer[AX_SAMPLES_MAX];
+ 		while (internalVoice)
+ 		{
++			const bool playing = internalVoice->playbackState != 0;
+ 			AXVoiceMix_DecodeSamples(internalVoice, tmpSampleBuffer, sampleCount);
  			AXVoiceMix_ApplyADSR(internalVoice, tmpSampleBuffer, sampleCount);
  			AXVoiceMix_ApplyBiquad(internalVoice, tmpSampleBuffer, sampleCount);
  			AXVoiceMix_ApplyLowPass(internalVoice, tmpSampleBuffer, sampleCount);
@@ -7175,13 +7514,13 @@ index 02483cf..63896b0 100644
 +				const uint32 at = ((uint32)_swapEndianU16(voiceOffsets.currentOffsetPtrHigh) << 16) | _swapEndianU16(voiceOffsets.currentOffsetPtrLow);
 +				const uint16 format = _swapEndianU16(voiceOffsets.format);
 +				const uint32 bytes = format == AX_FORMAT_ADPCM ? at >> 1 : format == AX_FORMAT_PCM16 ? at << 1 : at;
-+				if (internalVoice->playbackState)
++				if (playing)
 +					sheikah_audio_voice((uint32)internalVoice->index, (bytes & 0x1FFFFFFF) | ((uint32)_swapEndianU16(voiceOffsets.ptrHighExtension) << 29), tmpSampleBuffer, (int)sampleCount);
 +			}
  			AXVoiceMix_MixIntoBuses(internalVoice, tmpSampleBuffer, sampleCount, sampleCount);
  			// next
  			internalVoice = internalVoice->nextToProcess.GetPtr();
-@@ -953,7 +963,8 @@ namespace snd_core
+@@ -953,7 +964,8 @@ namespace snd_core
  			memset(__AXMixBufferTV, 0, sizeof(float) * sampleCount * 6);
  		}
  		// Mix aux into TV main bus
@@ -7214,6 +7553,19 @@ index 820115d..8187428 100644
  	return fileCache;
  }
  
+diff --git a/src/Common/cpu_features.cpp b/src/Common/cpu_features.cpp
+index 00566db..4033cf5 100644
+--- a/src/Common/cpu_features.cpp
++++ b/src/Common/cpu_features.cpp
+@@ -67,6 +67,8 @@ CPUFeaturesImpl::CPUFeaturesImpl()
+ 	cpuidex(cpuInfo, 0x7, 0);
+ 	x86.avx2 = ((cpuInfo[1] >> 5) & 1) != 0;
+ 	x86.bmi2 = ((cpuInfo[1] >> 8) & 1) != 0;
++	if (const char* off = getenv("SHEIKAH_NO_AVX2"); off && *off)
++		x86.avx = x86.avx2 = x86.bmi2 = false;
+ 	// PEXT is slow on older AMD CPUs
+ 	cpuid(cpuInfo, 0);
+ 	const bool isIntel = cpuInfo[1] == 0x756E6547 && cpuInfo[3] == 0x49656E69 && cpuInfo[2] == 0x6C65746E; // "GenuineIntel"
 diff --git a/src/Common/platform.h b/src/Common/platform.h
 index 08462a9..d9e6f84 100644
 --- a/src/Common/platform.h
@@ -7256,6 +7608,19 @@ index 6dbdbc2..82ac7ef 100644
  #endif
  
  #if defined(_MSC_VER)
+diff --git a/src/Common/socket.h b/src/Common/socket.h
+index af0805c..62900ca 100644
+--- a/src/Common/socket.h
++++ b/src/Common/socket.h
+@@ -8,7 +8,7 @@ typedef int socklen_t;
+ 
+ #define GETLASTERR WSAGetLastError()
+ 
+-#elif BOOST_OS_UNIX
++#elif BOOST_OS_UNIX || BOOST_OS_MACOS
+ 
+ #include <sys/socket.h>
+ #include <netinet/in.h>
 diff --git a/src/Common/unix/platform.h b/src/Common/unix/platform.h
 index dc17edc..315a88a 100644
 --- a/src/Common/unix/platform.h
@@ -7268,6 +7633,28 @@ index dc17edc..315a88a 100644
  #include <shared_mutex>
  
  class SlimRWLock
+diff --git a/src/config/CemuConfig.h b/src/config/CemuConfig.h
+index 48c396f..949cdc7 100644
+--- a/src/config/CemuConfig.h
++++ b/src/config/CemuConfig.h
+@@ -204,7 +204,7 @@ enum class CrashDump
+ 	Full
+ };
+ ENABLE_ENUM_ITERATORS(CrashDump, CrashDump::Disabled, CrashDump::Full);
+-#elif BOOST_OS_UNIX
++#elif BOOST_OS_UNIX || BOOST_OS_MACOS
+ enum class CrashDump
+ {
+ 	Disabled,
+@@ -370,7 +370,7 @@ struct fmt::formatter<CrashDump> : formatter<string_view> {
+ 		return formatter<string_view>::format(name, ctx);
+ 	}
+ };
+-#elif BOOST_OS_UNIX
++#elif BOOST_OS_UNIX || BOOST_OS_MACOS
+ template <>
+ struct fmt::formatter<CrashDump> : formatter<string_view> {
+ 	template <typename FormatContext>
 diff --git a/src/imgui/imgui_impl_vulkan.cpp b/src/imgui/imgui_impl_vulkan.cpp
 index f9a2316..f841de3 100644
 --- a/src/imgui/imgui_impl_vulkan.cpp

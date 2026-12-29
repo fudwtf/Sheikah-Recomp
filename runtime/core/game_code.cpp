@@ -8,7 +8,11 @@
 const PPCGame* g_ppc_game = nullptr;
 
 namespace {
+#ifdef __APPLE__
+constexpr const char* kLibrary = "game.dylib";
+#else
 constexpr const char* kLibrary = "game.so";
+#endif
 
 bool made_for_this_version(const fs::path& folder) {
     std::ifstream f(folder / "work" / "build.stamp");

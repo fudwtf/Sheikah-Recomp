@@ -1,7 +1,10 @@
 #pragma once
+#include <algorithm>
 #include <atomic>
+#include <cctype>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <ctime>
 #include <filesystem>
 #include <string>
@@ -16,6 +19,9 @@ namespace os {
 #if defined(_WIN32)
 constexpr const char* kName = "Windows";
 constexpr const char* kBin = "Recycle Bin";
+#elif defined(__APPLE__)
+constexpr const char* kName = "macOS";
+constexpr const char* kBin = "Trash";
 #else
 constexpr const char* kName = "Linux";
 constexpr const char* kBin = "Trash";

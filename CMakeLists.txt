@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(SheikahRecomp VERSION 0.1.4 LANGUAGES C CXX)
+project(SheikahRecomp VERSION 0.1.5 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -50,8 +50,14 @@ else()
   target_compile_definitions(game PRIVATE PPC_SEPARATE_GAME=1)
   target_compile_options(game PRIVATE -fPIC -fvisibility=hidden -nostdinc++ -nostdlibinc
     "SHELL:-isystem \"${CMAKE_SOURCE_DIR}/runtime/include/alone\"")
-  target_compile_options(game PRIVATE -fno-plt)
-  target_link_options(game PRIVATE -nostdlib -fuse-ld=lld -Wl,-Bsymbolic -Wl,--gc-sections)
+  if(APPLE)
+    set_target_properties(game PROPERTIES SUFFIX ".dylib")
+    target_link_options(game PRIVATE -nostdlib "LINKER:-undefined,dynamic_lookup")
+    target_link_libraries(game PRIVATE System)
+  else()
+    target_compile_options(game PRIVATE -fno-plt)
+    target_link_options(game PRIVATE -nostdlib -fuse-ld=lld -Wl,-Bsymbolic -Wl,--gc-sections)
+  endif()
 endif()
 target_include_directories(${_guest} PRIVATE runtime/include "${SHEIKAH_GENERATED_DIR}")
 target_compile_options(${_guest} PRIVATE ${SHEIKAH_GUEST_OPT} ${SHEIKAH_GUEST_ARCH} -g0 -fwrapv -fno-strict-aliasing
@@ -68,6 +74,7 @@ add_executable(SheikahRecomp
   runtime/core/companion.cpp
   runtime/core/console.cpp
   runtime/core/hardware.cpp
+  runtime/core/launcher_line.cpp
   runtime/core/loader.cpp
   runtime/core/log.cpp
   runtime/core/main.cpp
@@ -101,6 +108,7 @@ add_executable(SheikahRecomp
   runtime/mods/mods.cpp
   runtime/mods/ukmm_records.cpp
   runtime/game/ground_colours.cpp
+  runtime/game/achievements.cpp
   runtime/game/play.cpp
   runtime/game/play_dev.cpp
   runtime/game/play_devices.cpp
@@ -133,8 +141,12 @@ else()
   target_sources(SheikahRecomp PRIVATE runtime/core/game_code.cpp runtime/os/os_posix.cpp runtime/os/crash_posix.cpp)
   target_compile_definitions(SheikahRecomp PRIVATE PPC_SEPARATE_GAME=1 PPC_RUNTIME=1 SHEIKAH_RES_DIR="${CMAKE_SOURCE_DIR}/runtime/res")
   target_link_libraries(SheikahRecomp PRIVATE JPEG::JPEG ${CMAKE_DL_LIBS})
-  target_link_options(SheikahRecomp PRIVATE -fuse-ld=lld -static-libgcc -static-libstdc++ "-Wl,--dynamic-list=${CMAKE_SOURCE_DIR}/cmake/game_symbols.txt")
-  set(CMAKE_INSTALL_RPATH "$ORIGIN/lib")
+  if(APPLE)
+    set(CMAKE_INSTALL_RPATH "@executable_path/../Frameworks")
+  else()
+    target_link_options(SheikahRecomp PRIVATE -fuse-ld=lld -static-libgcc -static-libstdc++ "-Wl,--dynamic-list=${CMAKE_SOURCE_DIR}/cmake/game_symbols.txt")
+    set(CMAKE_INSTALL_RPATH "$ORIGIN/lib")
+  endif()
   set_target_properties(SheikahRecomp PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "${CMAKE_INSTALL_RPATH}")
   add_dependencies(SheikahRecomp game)
 endif()
@@ -255,6 +267,8 @@ if(SHEIKAH_BUILDER)
     target_compile_definitions(SheikahBuilder PRIVATE SHEIKAH_RES_DIR="${CMAKE_SOURCE_DIR}/runtime/res")
     target_link_libraries(SheikahBuilder PRIVATE ${CMAKE_DL_LIBS})
     set_target_properties(SheikahBuilder PROPERTIES BUILD_WITH_INSTALL_RPATH ON INSTALL_RPATH "${CMAKE_INSTALL_RPATH}")
-    target_link_options(SheikahBuilder PRIVATE -fuse-ld=lld -static-libgcc -static-libstdc++)
+    if(NOT APPLE)
+      target_link_options(SheikahBuilder PRIVATE -fuse-ld=lld -static-libgcc -static-libstdc++)
+    endif()
   endif()
 endif()

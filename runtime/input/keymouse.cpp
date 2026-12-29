@@ -330,7 +330,7 @@ void keymouse_event(const SDL_Event& e, bool menu) {
         if (menu) break;
         dev_fly_wheel(e.wheel.y);
         std::lock_guard lk(g_mtx);
-        if (g_pointer.on || g_wheel_zooms) { g_pointer.wheel += e.wheel.y; break; }
+        if (g_pointer.on || g_wheel_in_menu) { g_pointer.wheel += e.wheel.y; break; }
         const int code = e.wheel.y > 0 ? kWheelUp : kWheelDown;
         if (e.wheel.y) { press(code); let_go(code); }
         break;

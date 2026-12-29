@@ -515,6 +515,8 @@ bool latte_init(void* hwnd, int width, int height, const char* cache_dir)
 	using Backend = WindowSystem::WindowHandleInfo::Backend;
 #if BOOST_OS_WINDOWS
 	constexpr Backend backend = Backend::Windows;
+#elif BOOST_OS_MACOS
+	constexpr Backend backend = Backend::Cocoa;
 #else
 	constexpr Backend backend = Backend::X11;
 #endif

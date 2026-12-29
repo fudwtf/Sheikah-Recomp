@@ -16,8 +16,14 @@
 #include <sys/mman.h>
 #include <sys/types.h>
 #include <unistd.h>
+#ifdef __APPLE__
+#include <mach/mach.h>
+#include <sys/sysctl.h>
+#include <sys/ucontext.h>
+#else
 #include <sys/syscall.h>
 #include <ucontext.h>
+#endif
 
 namespace {
 constexpr int kStopped = 134;
@@ -40,7 +46,11 @@ const char* signal_name(int s) {
 
 uint64_t place_of(void* context) {
     const auto* c = (const ucontext_t*)context;
-#if defined(__aarch64__)
+#if defined(__APPLE__) && defined(__aarch64__)
+    return (uint64_t)__darwin_arm_thread_state64_get_pc(c->uc_mcontext->__ss);
+#elif defined(__APPLE__)
+    return c->uc_mcontext->__ss.__rip;
+#elif defined(__aarch64__)
     return c->uc_mcontext.pc;
 #else
     return (uint64_t)c->uc_mcontext.gregs[REG_RIP];
@@ -137,10 +147,17 @@ void mem_init() {
 void mem_commit(uint32_t, uint32_t) {}
 
 bool crash_debugged() {
+#ifdef __APPLE__
+    kinfo_proc about{};
+    size_t n = sizeof about;
+    int what[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, getpid()};
+    return !sysctl(what, 4, &about, &n, nullptr, 0) && (about.kp_proc.p_flag & P_TRACED);
+#else
     std::ifstream f("/proc/self/status");
     for (std::string line; std::getline(f, line);)
         if (line.rfind("TracerPid:", 0) == 0) return atoi(line.c_str() + 10) != 0;
     return false;
+#endif
 }
 
 void crash_end(int code) { _exit(code); }
@@ -178,6 +195,19 @@ void crash_keep_log() {
 void crash_test_heap() { abort(); }
 void crash_test_fail() { __builtin_trap(); }
 
+#ifdef __APPLE__
+void crash_test_hang(unsigned long keep) {
+    thread_act_array_t all = nullptr;
+    mach_msg_type_number_t count = 0;
+    if (task_threads(mach_task_self(), &all, &count) != KERN_SUCCESS) return;
+    for (mach_msg_type_number_t i = 0; i < count; i++) {
+        thread_identifier_info_data_t about{};
+        mach_msg_type_number_t n = THREAD_IDENTIFIER_INFO_COUNT;
+        if (thread_info(all[i], THREAD_IDENTIFIER_INFO, (thread_info_t)&about, &n) == KERN_SUCCESS && about.thread_id != keep && about.thread_id != os::thread_id())
+            thread_suspend(all[i]);
+    }
+}
+#else
 void crash_test_hang(unsigned long keep) {
     struct sigaction stop{};
     stop.sa_handler = [](int) { for (;;) pause(); };
@@ -189,4 +219,5 @@ void crash_test_hang(unsigned long keep) {
         if (id && id != keep && id != os::thread_id()) syscall(SYS_tgkill, getpid(), (pid_t)id, SIGUSR2);
     }
 }
+#endif
 #endif

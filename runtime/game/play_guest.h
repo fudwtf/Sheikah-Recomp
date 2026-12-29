@@ -44,6 +44,7 @@ uint32_t screen_root(int id);
 
 bool flag_bool(PPCContext& ctx, uint32_t crc);
 int flag_s32(PPCContext& ctx, uint32_t crc);
+int flag_stored(PPCContext& ctx, uint32_t crc, bool number);
 void flag_set_s32(PPCContext& ctx, uint32_t crc, int value);
 void flag_set_bool(PPCContext& ctx, uint32_t crc, bool value);
 }

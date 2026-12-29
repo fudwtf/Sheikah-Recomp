@@ -169,6 +169,16 @@ bool our_loose_moves(PPCContext& ctx) { notice(ctx.r[18]); return on_loose_move(
 bool our_step_begins(PPCContext& ctx) { before_step(); return on_world_step(ctx); }
 bool our_step_ended(PPCContext& ctx) { after_step(ctx.r[31]); return on_world_stepped(ctx); }
 
+bool our_hinge(PPCContext& ctx) {
+    const uint32_t body = rd32(ctx.r[29] + 0x14), entity = rd32(body + 0x70);
+    if (g_kick_left && entity && far(vec(entity + 0x120), g_kick_at) < 3) {
+        logf("probe: hinged body %08X kicked at %.2f, speed was %.2f", body, rdf32(entity + 0x124), rdf32(entity + 0x1B4));
+        put(entity + 0x1B0, g_kick);
+        g_kick_left = 0;
+    }
+    return on_hinge_speed<0x03488BE0, true>(ctx);
+}
+
 bool frame_begins(PPCContext& ctx) {
     const bool left = on_frame(ctx);
     g_clock += g_pace.over1 / 30;
@@ -719,6 +729,7 @@ void tweaks_start(const Tweaks& t) {
     if (getenv("PROBE_NO_TURN")) for (uint32_t at : {0x0348B888u, 0x0348B8B0u}) site(at, nullptr);
     site(0x037FFAE8, g_real_pack ? step_begins : our_step_begins);
     site(0x037FFAFC, g_real_pack ? step_ended : our_step_ended);
+    if (!g_real_pack) site(0x034859A8, our_hinge);
     site(0x040CA654, g_real_pack ? spun_moves : our_spun_moves);
     site(0x040CA8E8, g_real_pack ? loose_moves : our_loose_moves);
 }

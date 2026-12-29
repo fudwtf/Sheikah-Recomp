@@ -1,7 +1,6 @@
 #include "Common/precompiled.h"
 
 #include "core/bridge.h"
-#include "picture/rt.h"
 #include "vk.h"
 #include "pipeline_parts.h"
 #include "Cafe/HW/Latte/Core/LatteShader.h"
@@ -54,12 +53,6 @@ namespace
 		info.flags = VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT;
 		info.setLayoutCount = (uint32)sets.size();
 		info.pSetLayouts = sets.begin();
-		const VkPushConstantRange range{ VK_SHADER_STAGE_VERTEX_BIT, 0, kSheikahRtPush };
-		if (g_sheikahRt)
-		{
-			info.pPushConstantRanges = &range;
-			info.pushConstantRangeCount = 1;
-		}
 		VkPipelineLayout layout = VK_NULL_HANDLE;
 		return vkCreatePipelineLayout(sheikah_vk::device(), &info, nullptr, &layout) == VK_SUCCESS ? layout : VK_NULL_HANDLE;
 	}
@@ -109,14 +102,14 @@ namespace
 
 	bool suits(const PipelineCompiler& c)
 	{
-		return s_on && c.m_vkVertexShader && c.m_vkPixelShader && !c.rasterizer.rasterizerDiscardEnable && !sheikah_rt_reads(c.m_vkPixelShader->BaseHash());
+		return s_on && c.m_vkVertexShader && c.m_vkPixelShader && !c.rasterizer.rasterizerDiscardEnable;
 	}
 
 	VkPipeline pixel_part(PipelineCompiler& c, const VkGraphicsPipelineCreateInfo& whole, bool* missed = nullptr)
 	{
 		std::string key = "p";
 		add_shader(key, c.m_vkPixelShader);
-		add(key, c.m_limitOutput);
+		add(key, c.m_output);
 		add(key, c.m_renderPassObj->m_hashForPipeline);
 		add(key, *whole.pDepthStencilState);
 		add(key, c.m_requestRobustBufferAccess);

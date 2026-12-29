@@ -2,8 +2,8 @@
 
 <p align="center"><a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a></p>
 
-Play the Wii U version of **The Legend of Zelda: Breath of the Wild** as a normal Windows program. There is also an
-experimental version for Linux.
+Play the Wii U version of **The Legend of Zelda: Breath of the Wild** as a normal Windows program. There are also
+experimental versions for Linux and macOS.
 
 The game's code is translated to C++ once, on your PC and from your own copy, and compiled like any other program. Cemu's
 graphics code draws the picture with Vulkan.
@@ -27,12 +27,12 @@ graphics code draws the picture with Vulkan.
 
 The table shows what is built, not what has been tested. The open world, the bosses and the ending have been seen in the game. Every
 shrine and the four Divine Beasts were loaded and checked at the entrance, not played through. Not tested yet: the whole story in one
-go, real EUR and JPN copies, AMD and Intel graphics cards, real controllers, HDR monitors, Linux on a real graphics card, and a
-comparison with a real Wii U.
+go, real EUR and JPN copies, AMD and Intel graphics cards, real controllers, HDR monitors, Linux on a real graphics card, macOS
+on any Mac, and a comparison with a real Wii U.
 
 ## Features
 
-- **Graphics:** any frame rate from 30 up, 50 to 200% resolution, wide screens, field of view, ray tracing, HDR, and presets from Low to Extreme
+- **Graphics:** any frame rate from 30 up, 50 to 200% resolution, wide screens, field of view, HDR, and presets from Low to Extreme
 - **Upscaling:** DLSS, FSR 3, FSR 1 and XeSS, with frame generation
 - **Controls:** keyboard and mouse like in a PC game, controllers with rumble, motion aiming, and button icons that match your controller
 - **Gameplay:** quick menus, HUD options, a free camera, and cheats that stay off until you want them
@@ -46,8 +46,9 @@ comparison with a real Wii U.
 |---|---|
 | Windows 10 and 11 | `SheikahRecomp-…-windows-x64.zip` |
 | Linux, experimental | `SheikahRecomp-…-linux-x86_64.AppImage` or `SheikahRecomp-…-linux-x64.tar.gz` |
+| macOS 15 or newer on Apple Silicon, experimental | `SheikahRecomp-…-macos-arm64.dmg` |
 
-You need a processor with SSE 4.2 and a graphics card with Vulkan. Linux also needs glibc 2.39 or newer.
+On Windows and Linux you need a processor with SSE 4.2 and a graphics card with Vulkan. Linux also needs glibc 2.39 or newer.
 
 ### Windows
 
@@ -60,6 +61,12 @@ You need a processor with SSE 4.2 and a graphics card with Vulkan. Linux also ne
 
 1. Make the AppImage executable and run it, or unpack the `.tar.gz` and run `SheikahRecomp`.
 2. Sheikah Builder opens the first time. Follow steps 2 to 4 above.
+
+### macOS
+
+1. Open the `.dmg` and drag the app to Applications.
+2. Open it once. Apple has not checked it, so macOS stops it: allow it under **System Settings → Privacy & Security → Open Anyway**.
+3. Sheikah Builder opens the first time. Follow steps 2 to 4 above.
 
 DLSS, FSR 3, XeSS and frame generation are Windows only.
 
@@ -74,7 +81,7 @@ They can be anywhere and can have any name. Each one is a folder with `code`, `c
 ```
 
 Sheikah Builder looks in Downloads, Documents, on the desktop, in Cemu's folder, and in folders such as `Games`, `Roms` or `Wii U` on
-every drive (on Linux, in your home folder and on mounted drives). Your files are only read, never changed.
+every drive (on Linux and macOS, in your home folder and on mounted drives). Your files are only read, never changed.
 
 ## Playing
 
@@ -128,18 +135,19 @@ time the game loads; **Load Now** does that right away.
 
 ### Where things are
 
-| | Windows | Linux |
-|---|---|---|
-| Settings, saves, screenshots, logs | `%APPDATA%\SheikahRecomp` | `~/.local/share/SheikahRecomp` |
-| Mods | `mods` beside the program | `~/.local/share/SheikahRecomp/mods` |
+| | Windows | Linux | macOS |
+|---|---|---|---|
+| Settings, saves, screenshots, logs | `%APPDATA%\SheikahRecomp` | `~/.local/share/SheikahRecomp` | `~/Library/Application Support/SheikahRecomp` |
+| Mods | `mods` beside the program | `~/.local/share/SheikahRecomp/mods` | `mods` in the same folder |
 
 With RecompLauncher, all of this is in the `recompdata` folder inside the game's folder.
+Started from it, the game also reports achievements to the launcher, and to nobody else. Cheats make them casual.
 
 If something goes wrong, **Tools → Create Bug Report** collects the logs. `SheikahRecomp --help` lists the command line options.
 
 ## Building it yourself
 
-`.github/workflows/release.yml` has the full list of packages and every step for both systems.
+`.github/workflows/release.yml` has the full list of packages and every step for all three systems.
 
 **Windows**, with [MSYS2](https://www.msys2.org/) in the UCRT64 shell:
 
